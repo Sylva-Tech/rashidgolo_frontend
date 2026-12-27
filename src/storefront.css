@@ -56,3 +56,33 @@
 .account-panel{left:auto;right:0;min-width:150px}
 }
 @media(max-width:420px){.header-inner{gap:4px}.header .brand .logo-image{max-width:75px}.header .brand{font-size:.78rem}.header .brand small{font-size:.42rem;letter-spacing:.07em}.account-menu>summary{font-size:.68rem;padding:7px 2px;gap:2px}.account-menu>summary svg{width:12px}.header-cart{padding:6px 3px}.header-cart span{display:none}.header .mobile-menu{width:33px;min-width:33px;padding:0}.header .mobile-menu svg{width:20px}.public-site .hero-layout{gap:18px;padding-block:22px}.public-site .home-sections .section{padding:22px 0}.public-site .category-tile{min-height:62px;padding:8px}}
+
+/* Clear brand lockup and customer account */
+.header .brand{display:flex;align-items:center;gap:12px;min-width:0;color:#fff;text-decoration:none;font-size:1.05rem;font-weight:800;line-height:1.15;white-space:normal}
+.header .brand>span:last-child{display:flex;flex-direction:column;gap:5px;min-width:0;letter-spacing:.01em}
+.header .brand small{display:block;color:#d9b96d;font-size:.66rem;font-weight:700;letter-spacing:.19em;line-height:1.2}
+.header .brand .logo-image{display:block;width:auto;max-width:96px;height:auto;max-height:66px;object-fit:contain;flex:0 0 auto}
+.header .brand .brand-logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border:1px solid #b58a3c;border-radius:50%;color:#e8c77e;font-size:.7rem}
+.footer .brand .logo-image{max-width:82px;max-height:64px}
+.account-menu-action{display:block;width:100%;padding:10px 12px;text-align:left;border:0;background:transparent;color:#eee9de;font:inherit;font-size:.8rem;cursor:pointer;border-radius:3px}
+.account-menu-action:hover{background:#383020;color:#ffd17b}
+.account-panel-divider{display:block;height:1px;background:#494235;margin:5px 7px}
+.account-menu-status{display:block;padding:10px 12px;color:#ddd;font-size:.78rem}
+.customer-page{max-width:760px;margin:38px auto;padding:0 18px 54px;color:#28251f}
+.customer-card{background:#fff;border:1px solid #e4dfd4;border-radius:8px;padding:clamp(22px,4vw,38px);box-shadow:0 8px 28px #17130b0c}
+.customer-eyebrow{color:#9a702b;font-size:.72rem;font-weight:800;letter-spacing:.16em}
+.customer-card h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.12;margin:12px 0;color:#25231e}
+.customer-card h2{font-size:1.15rem;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid #e9e3d8;color:#383126}
+.customer-card p{line-height:1.6;color:#69645a}
+.customer-field{display:grid;gap:7px;margin:14px 0;font-size:.88rem;font-weight:650;color:#403b32}
+.customer-card form{margin:16px 0}
+.customer-error{padding:10px 12px;background:#fff0ed;color:#9a291a!important;border-radius:4px}
+.customer-success{padding:10px 12px;background:#edf8ef;color:#246c36!important;border-radius:4px}
+.customer-switch{margin-top:20px!important}.customer-switch a,.customer-back{color:#9a5b10;font-weight:700}
+.customer-back{display:inline-block;margin-top:8px}
+.customer-address,.customer-order{display:grid;gap:5px;padding:12px 0;border-bottom:1px solid #eee9df;color:#514b40}
+.customer-address button,.customer-signout{justify-self:start;border:1px solid #c8bda9;background:#fff;padding:8px 12px;border-radius:4px;color:#6d4c1b;cursor:pointer}
+.customer-order{grid-template-columns:1fr auto auto;align-items:center}
+.customer-signout{margin-top:28px;background:#2a2822;color:#fff;border-color:#2a2822}
+@media(max-width:600px){.header .brand{gap:7px;font-size:.9rem}.header .brand .logo-image{max-width:62px;max-height:52px}.header .brand small{font-size:.55rem;letter-spacing:.12em}.customer-page{margin:20px auto}.customer-order{grid-template-columns:1fr auto}.customer-order small{grid-column:1/-1}}
+@media(max-width:420px){.header .brand .logo-image{max-width:54px;max-height:48px}.header .brand{font-size:.78rem}.header .brand small{font-size:.49rem;letter-spacing:.09em}}
