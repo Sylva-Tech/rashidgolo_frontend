@@ -2,24 +2,9 @@ import { createServer } from 'vite';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import dotenv from 'dotenv';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-dotenv.config({ path: resolve(root, '../Backend/.env') });
 const outDir = resolve(root, 'dist');
-let mongoose;
-let Product; let Category; let Service; let Advertisement; let TickerMessage; let WebsiteSettings;
-try {
-  mongoose = (await import('mongoose')).default;
-  ({ default: Product } = await import('../../Backend/src/models/Product.js'));
-  ({ default: Category } = await import('../../Backend/src/models/Category.js'));
-  ({ default: Service } = await import('../../Backend/src/models/Service.js'));
-  ({ default: Advertisement } = await import('../../Backend/src/models/Advertisement.js'));
-  ({ default: TickerMessage } = await import('../../Backend/src/models/TickerMessage.js'));
-  ({ default: WebsiteSettings } = await import('../../Backend/src/models/WebsiteSettings.js'));
-} catch (error) {
-  throw new Error(`Unable to load MongoDB models for prerendering: ${error.message}`);
-}
 
 const slugify = (value) => String(value).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const fallbackCategories = [
@@ -31,7 +16,17 @@ const fallbackProducts = fallbackCategories.map((category, index) => ({
 }));
 let initialData = { products: fallbackProducts, categories: fallbackCategories, services: [], ads: [], ticker: [], settings: null };
 if (process.env.MONGODB_URI) {
+  let mongoose;
   try {
+    mongoose = (await import('mongoose')).default;
+    const [{ default: Product }, { default: Category }, { default: Service }, { default: Advertisement }, { default: TickerMessage }, { default: WebsiteSettings }] = await Promise.all([
+      import('../../Backend/src/models/Product.js'),
+      import('../../Backend/src/models/Category.js'),
+      import('../../Backend/src/models/Service.js'),
+      import('../../Backend/src/models/Advertisement.js'),
+      import('../../Backend/src/models/TickerMessage.js'),
+      import('../../Backend/src/models/WebsiteSettings.js')
+    ]);
     await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 7000 });
     const now = new Date();
     const [products, categories, services, ads, ticker, settings] = await Promise.all([
@@ -44,9 +39,9 @@ if (process.env.MONGODB_URI) {
     ]);
     initialData = JSON.parse(JSON.stringify({ products, categories, services, ads, ticker, settings }));
   } catch (error) {
-    console.warn(`Prerender: database snapshot not available (${error.message}); generating the verified placeholder catalogue.`);
+    console.warn(`Prerender: database snapshot unavailable (${error.message}); generating the placeholder catalogue.`);
   } finally {
-    if (mongoose.connection.readyState) await mongoose.disconnect();
+    if (mongoose?.connection.readyState) await mongoose.disconnect();
   }
 }
 
