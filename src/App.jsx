@@ -24,6 +24,14 @@ const useCart = () => useContext(CartContext) || { items: [], addItem: () => {},
 const categoryName = (item) => typeof item.category === 'string' ? item.category : item.category?.name || 'Equipment';
 const categorySlug = (item) => typeof item.category === 'string' ? item.category.toLowerCase().replace(/[^a-z0-9]+/g, '-') : item.category?.slug || '';
 
+function AccountMenuLinks() {
+ const [user,setUser]=useState(null),[checked,setChecked]=useState(false),navigate=useNavigate();
+ useEffect(()=>{let active=true;api('/customer/me').then(r=>{if(active)setUser(r.user);}).catch(()=>{if(active)setUser(null);}).finally(()=>{if(active)setChecked(true);});return()=>{active=false;};},[]);
+ const signOut=async()=>{try{await api('/customer/logout',{method:'POST'});}finally{setUser(null);navigate('/login');}};
+ if(!checked)return <span className="account-menu-status">Checking account…</span>;
+ return user?<><Link to="/account">My account · {user.name}</Link><button type="button" className="account-menu-action" onClick={signOut}>Sign out</button></>:<><Link to="/login">Sign in</Link><Link to="/register">Create a new account</Link></>;
+}
+
 function Header({ ticker, settings, categories = [] }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -46,7 +54,7 @@ function Header({ ticker, settings, categories = [] }) {
         <details className="nav-dropdown" onKeyDown={closeOnEscape}><summary>Services <ChevronDown size={15}/></summary><div className="nav-dropdown-panel"><Link to="/services">All services</Link><Link to="/lipa-mdogo-mdogo">Lipa Mdogo Mdogo</Link><Link to="/booking">Request a visit</Link></div></details>
         <NavLink to="/about">About</NavLink><NavLink to="/contact">Contact</NavLink>
       </nav>
-      <details className="account-menu" onKeyDown={closeOnEscape}><summary aria-label="Customer account"><span>My Account</span><ChevronDown size={15}/></summary><div className="account-panel"><Link to="/account">My Account</Link><Link to="/login">Sign in</Link><Link to="/register">Create account</Link><Link to="/cart">My cart</Link></div></details>
+      <details className="account-menu" onKeyDown={closeOnEscape}><summary aria-label="Customer account"><span>My Account</span><ChevronDown size={15}/></summary><div className="account-panel"><AccountMenuLinks/><Link to="/cart">My cart</Link><span className="account-panel-divider"/><Link to="/admin/login">Staff / Admin sign in</Link><Link to="/admin/forgot-password">Admin password reset</Link></div></details>
       <a className="header-call" href={CALL_LINK()}><Phone size={15} /> <span>{settings?.localPhone || '0208 264 705'}</span></a>
       <Link className="header-cart" to="/cart" aria-label={`View quote cart with ${cartCount} items`}><ShoppingCart size={18}/><span>Cart</span><b>{cartCount}</b></Link>
       <button className="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="store-navigation" onClick={() => setOpen((value) => !value)}>{open ? <X /> : <Menu />}</button>
