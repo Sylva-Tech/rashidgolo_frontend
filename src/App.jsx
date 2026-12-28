@@ -125,8 +125,8 @@ function money(value) {
 }
 function productImage(product) { return (product?.images?.find((image) => image.isPrimary) || product?.images?.[0])?.url || product?.image || ''; }
 function validOffer(product) { const price=Number(product?.price),original=Number(product?.originalPrice);return Number.isFinite(price)&&price>0&&Number.isFinite(original)&&original>price; }
-function LiveProductPanel({ products = [] }) {
- const slides=products.filter(p=>p.status==='published'&&(productImage(p)||p.name)).slice(0,12);
+function LiveProductPanel({ products = [], config = {} }) {
+ const source=config.productIds?.length?config.productIds.map(id=>products.find(p=>(p._id||p.slug)===id)).filter(Boolean):products;const slides=source.filter(p=>p.status==='published'&&(productImage(p)||p.name)).slice(0,12);
  const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[reduced,setReduced]=useState(false),touch=useRef(0);
  useEffect(()=>{const query=window.matchMedia('(prefers-reduced-motion: reduce)'),sync=()=>setReduced(query.matches);sync();query.addEventListener?.('change',sync);return()=>query.removeEventListener?.('change',sync);},[]);
  useEffect(()=>{if(slides.length<2||paused||reduced)return;const timer=window.setInterval(()=>setIndex(n=>(n+1)%slides.length),6000);return()=>window.clearInterval(timer);},[slides.length,paused,reduced]);
@@ -137,9 +137,9 @@ function LiveProductPanel({ products = [] }) {
   <div className="rg-slide-controls"><button type="button" aria-label="Previous product" onClick={()=>change(-1)} disabled={slides.length<2}><ChevronLeft/></button><div className="rg-dots" aria-label="Choose product slide">{slides.map((p,i)=><button type="button" key={p._id||p.slug} className={i===index?'active':''} aria-label={'Show product '+(i+1)+': '+p.name} aria-current={i===index?'true':undefined} onClick={()=>setIndex(i)}/>)}</div><button type="button" aria-label="Next product" onClick={()=>change(1)} disabled={slides.length<2}><ChevronRight/></button><button type="button" className="rg-pause" onClick={()=>setPaused(v=>!v)} aria-pressed={paused}>{paused?'Play':'Pause'}</button></div>
  </section>;
 }
-function FlipProductPanel({ products = [] }) {
- const slides=products.filter(p=>p.status==='published').slice(0,10),[index,setIndex]=useState(0),[flipped,setFlipped]=useState(false);
- useEffect(()=>{if(slides.length<2)return;const timer=window.setInterval(()=>{setIndex(n=>(n+1)%slides.length);setFlipped(false);},9000);return()=>window.clearInterval(timer);},[slides.length]);
+function FlipProductPanel({ products = [], config = {} }) {
+ const source=config.productIds?.length?config.productIds.map(id=>products.find(p=>(p._id||p.slug)===id)).filter(Boolean):products;const slides=source.filter(p=>p.status==='published').slice(0,10),[index,setIndex]=useState(0),[flipped,setFlipped]=useState(false);
+ useEffect(()=>{if(slides.length<2)return;const timer=window.setInterval(()=>{setIndex(n=>(n+1)%slides.length);setFlipped(false);},Math.max(3000,Math.min(60000,Number(config.intervalMs)||9000)));return()=>window.clearInterval(timer);},[slides.length,config.intervalMs]);
  const product=slides[index];
  return <section className="rg-panel rg-flip-panel"><div className="rg-panel-heading"><span>DISCOVER SOMETHING NEW</span><h2>Product spotlight</h2></div>
  {product?<button type="button" className={'rg-flip-card '+(flipped?'is-flipped':'')} onClick={()=>setFlipped(v=>!v)} aria-label={flipped?'Show product photo and price':'Flip for product details and WhatsApp order'}>
@@ -148,9 +148,9 @@ function FlipProductPanel({ products = [] }) {
  <div className="rg-flip-nav"><button type="button" aria-label="Previous spotlight product" onClick={()=>{setIndex(n=>(n-1+slides.length)%slides.length);setFlipped(false);}} disabled={slides.length<2}><ChevronLeft/></button><span>{slides.length?String(index+1)+' / '+slides.length:'No products yet'}</span><button type="button" aria-label="Next spotlight product" onClick={()=>{setIndex(n=>(n+1)%slides.length);setFlipped(false);}} disabled={slides.length<2}><ChevronRight/></button></div>
  </section>;
 }
-function ShopPlanner({ products = [] }) {
+function ShopPlanner({ products = [], config = {} }) {
  const [kind,setKind]=useState('Barbershop'),[chosen,setChosen]=useState({}),[quantities,setQuantities]=useState({});
- const suitable=products.filter(p=>p.status==='published'),selected=suitable.filter(p=>chosen[p._id||p.slug]);
+ const source=config.productIds?.length?config.productIds.map(id=>products.find(p=>(p._id||p.slug)===id)).filter(Boolean):products;const suitable=source.filter(p=>p.status==='published'),selected=suitable.filter(p=>chosen[p._id||p.slug]);
  const pricedTotal=selected.reduce((sum,p)=>{const price=Number(p.price);return p.priceOnRequest===false&&Number.isFinite(price)&&price>0?sum+price*(Number(quantities[p._id||p.slug]||1)):sum;},0);
  const deposit=pricedTotal*.10,balance=pricedTotal-deposit,days=Math.ceil(balance/300);
  const toggle=(p)=>{const id=p._id||p.slug;setChosen(v=>({...v,[id]:!v[id]}));};
@@ -163,14 +163,14 @@ function ShopPlanner({ products = [] }) {
  </section>;
 }
 function HomePage({ products, categories, services, ads, settings, loading }) {
- const [categoryOpen,setCategoryOpen]=useState(false),categoryRef=useRef(null);
+ const [categoryOpen,setCategoryOpen]=useState(false),categoryRef=useRef(null);const panels=settings?.homePanels||{},live=panels.liveBanner||{},flip=panels.flipBanner||{},planner=panels.shopPlanner||{},categoryConfig=panels.categories||{};
  const featured=products.filter(p=>p.featured&&p.status==='published'),slideProducts=featured.length?featured:products.filter(p=>p.status==='published'),spotlight=products.filter(p=>p.status==='published');
  const sectionOrder=(key)=>settings?.sections?.find(s=>s.key===key)?.order||99,sectionVisible=(key)=>settings?.sections?.find(s=>s.key===key)?.visible!==false;
  useEffect(()=>{const close=e=>{if(categoryRef.current&&!categoryRef.current.contains(e.target))setCategoryOpen(false);},escape=e=>{if(e.key==='Escape')setCategoryOpen(false);};document.addEventListener('pointerdown',close);document.addEventListener('keydown',escape);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',escape);};},[]);
  return <>
  <Seo title="Barber Chairs & Salon Equipment in Nairobi | Rashid Golo Beauty Company" description="Shop barber chairs, salon equipment and spa supplies at Rashid Golo Beauty Company on Moi Avenue, Nairobi. Wholesale, retail and countrywide delivery." path="/"/>
- <div className="home-sections"><section className="rg-home" style={{order:sectionOrder('hero')}}><div className="container rg-three-panels"><LiveProductPanel products={slideProducts}/><FlipProductPanel products={spotlight}/><ShopPlanner products={spotlight}/></div></section>
- <div className="rg-category-disclosure" ref={categoryRef}><div className="container"><button type="button" className="rg-category-toggle" aria-expanded={categoryOpen} onClick={()=>setCategoryOpen(v=>!v)}>Shop by category <ChevronDown className={categoryOpen?'rotated':''} size={17}/></button>{categoryOpen&&<div className="rg-category-menu">{categories.map(cat=><Link key={cat._id||cat.slug} to={'/categories/'+cat.slug} onClick={()=>setCategoryOpen(false)}>{cat.name}<ChevronRight size={15}/></Link>)}<Link to="/products" onClick={()=>setCategoryOpen(false)}>All products <ArrowRight size={15}/></Link></div>}</div></div>
+ <div className="home-sections"><section className="rg-home" style={{order:sectionOrder('hero')}}><div className="container rg-three-panels">{live.enabled!==false&&<LiveProductPanel products={slideProducts} config={live}/ >}{flip.enabled!==false&&<FlipProductPanel products={spotlight} config={flip}/ >}{planner.enabled!==false&&<ShopPlanner products={spotlight} config={planner}/>}</div></section>
+ {categoryConfig.enabled!==false&&<div className="rg-category-disclosure" ref={categoryRef}><div className="container"><button type="button" className="rg-category-toggle" aria-expanded={categoryOpen} onClick={()=>setCategoryOpen(v=>!v)}>Shop by category <ChevronDown className={categoryOpen?'rotated':''} size={17}/></button>{categoryOpen&&<div className="rg-category-menu">{categories.map(cat=><Link key={cat._id||cat.slug} to={'/categories/'+cat.slug} onClick={()=>setCategoryOpen(false)}>{cat.name}<ChevronRight size={15}/></Link>)}<Link to="/products" onClick={()=>setCategoryOpen(false)}>All products <ArrowRight size={15}/></Link></div>}</div></div>}
  <AdPlacement ads={ads} placement="below-hero"/>
  {sectionVisible('benefits')&&<div className="benefit-strip" style={{order:sectionOrder('benefits')}}><div className="container benefit-grid"><div><span className="benefit-icon"><ShieldCheck/></span><span><b>Wholesale & retail</b><small>Supply for business and personal use</small></span></div><div><span className="benefit-icon"><Truck/></span><span><b>Countrywide delivery</b><small>Ask about delivery to your location</small></span></div><div><span className="benefit-icon"><Clock3/></span><span><b>Lipa Mdogo Mdogo</b><small>10% deposit · KSh 300 per day</small></span></div></div></div>}
  {sectionVisible('featured')&&<section className="section products-section" style={{order:sectionOrder('featured')}}><div className="container"><SectionHeading eyebrow="Selected for you" title="Featured products" subtitle="Featured products from our catalogue. Contact us to confirm current details." link="Browse catalogue"/><ProductGrid products={featured.length?featured:products.slice(0,4)} loading={loading}/></div></section>}
