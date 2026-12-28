@@ -138,7 +138,7 @@ function LiveProductPanel({ products = [], config = {} }) {
  </section>;
 }
 function FlipProductPanel({ products = [], config = {} }) {
- const source=config.productIds?.length?config.productIds.map(id=>products.find(p=>(p._id||p.slug)===id)).filter(Boolean):products;const slides=source.filter(p=>p.status==='published').slice(0,10),[index,setIndex]=useState(0),[flipped,setFlipped]=useState(false);
+ const source=config.productIds?.length?config.productIds.map(id=>products.find(p=>(p._id||p.slug)===id)).filter(Boolean):products;const slides=source.filter(p=>p.status==='published').slice(0,10),[index,setIndex]=useState(0),[flipped,setFlipped]=useState(false),[reduced,setReduced]=useState(false);
  useEffect(()=>{const query=window.matchMedia('(prefers-reduced-motion: reduce)'),sync=()=>setReduced(query.matches);sync();query.addEventListener?.('change',sync);return()=>query.removeEventListener?.('change',sync);},[]);
  useEffect(()=>{if(slides.length<2||reduced)return;const timer=window.setInterval(()=>{setIndex(n=>(n+1)%slides.length);setFlipped(false);},Math.max(3000,Math.min(60000,Number(config.intervalMs)||9000)));return()=>window.clearInterval(timer);},[slides.length,config.intervalMs,reduced]);
  const product=slides[index];
