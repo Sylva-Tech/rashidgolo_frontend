@@ -1,4 +1,4 @@
-const API_BASE = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000/api/v1' : 'https://rashidgolo.onrender.com/api/v1')).replace(/\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000/api/v1' : 'https://api.rashidgolo.co.ke/api/v1')).replace(/\/$/, '');
 
 export async function api(path, options = {}) {
   let response;
