@@ -1,6 +1,6 @@
 import ProductSheetImport from './ProductSheetImport';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
 import { UserRound, ArrowRight, ArrowUpRight, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, Menu, MessageCircle, Minus, Phone, Plus, Search, Scissors, ShieldCheck, ShoppingCart, Trash2, Truck, X } from 'lucide-react';
 import { api, track } from './lib/api.js';
 import { Seo } from './Seo.jsx';
