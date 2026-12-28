@@ -86,3 +86,15 @@
 .customer-signout{margin-top:28px;background:#2a2822;color:#fff;border-color:#2a2822}
 @media(max-width:600px){.header .brand{gap:7px;font-size:.9rem}.header .brand .logo-image{max-width:62px;max-height:52px}.header .brand small{font-size:.55rem;letter-spacing:.12em}.customer-page{margin:20px auto}.customer-order{grid-template-columns:1fr auto}.customer-order small{grid-column:1/-1}}
 @media(max-width:420px){.header .brand .logo-image{max-width:54px;max-height:48px}.header .brand{font-size:.78rem}.header .brand small{font-size:.49rem;letter-spacing:.09em}}
+
+/* Customer sign-in and registration */
+.customer-auth{max-width:none;margin:0;padding:48px 18px 64px;background:linear-gradient(135deg,#f7f3eb,#fff);display:grid;place-items:center;min-height:65vh}
+.customer-auth .customer-card{width:min(100%,460px);padding:32px;border-radius:14px;box-shadow:0 14px 44px #30220d16}
+.customer-auth .customer-card h1{font-size:clamp(1.8rem,5vw,2.25rem);letter-spacing:-.035em}
+.customer-auth .customer-field input{min-height:48px;box-sizing:border-box}
+.customer-auth .customer-field input:focus{outline:2px solid #bd812e;outline-offset:1px}
+.customer-auth .customer-show{display:flex;align-items:center;gap:8px;font-size:.85rem;margin:12px 0}
+.customer-auth button:disabled{opacity:.65;cursor:wait}
+.customer-auth .customer-switch{border-top:1px solid #e9e3d8;padding-top:16px}
+.customer-auth small{display:block;color:#625b50;margin-bottom:12px}
+@media(max-width:600px){.customer-auth{padding:24px 12px 40px}.customer-auth .customer-card{padding:22px 18px}}
