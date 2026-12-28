@@ -129,7 +129,7 @@ function LiveProductPanel({ products = [], config = {} }) {
  const source=config.productIds?.length?config.productIds.map(id=>products.find(p=>(p._id||p.slug)===id)).filter(Boolean):products;const slides=source.filter(p=>p.status==='published'&&(productImage(p)||p.name)).slice(0,12);
  const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[reduced,setReduced]=useState(false),touch=useRef(0);
  useEffect(()=>{const query=window.matchMedia('(prefers-reduced-motion: reduce)'),sync=()=>setReduced(query.matches);sync();query.addEventListener?.('change',sync);return()=>query.removeEventListener?.('change',sync);},[]);
- useEffect(()=>{if(slides.length<2||paused||reduced)return;const timer=window.setInterval(()=>setIndex(n=>(n+1)%slides.length),6000);return()=>window.clearInterval(timer);},[slides.length,paused,reduced]);
+ useEffect(()=>{if(slides.length<2||paused||reduced)return;const timer=window.setInterval(()=>setIndex(n=>(n+1)%slides.length),Math.max(3000,Math.min(60000,Number(config.intervalMs)||6000)));return()=>window.clearInterval(timer);},[slides.length,paused,reduced,config.intervalMs]);
  const product=slides[index],change=(delta)=>setIndex(n=>(n+delta+slides.length)%slides.length);
  return <section className="rg-panel rg-live-panel" aria-label="Live product banner" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={e=>{touch.current=e.touches[0].clientX;}} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(Math.abs(dx)>45)change(dx<0?1:-1);}}>
   <div className="rg-panel-heading"><span>FEATURED FINDS</span><h2>Live product offers</h2></div>
