@@ -332,3 +332,19 @@
 @media(max-width:1050px){.rg-three-panels{grid-template-columns:minmax(0,1.35fr) minmax(220px,.9fr)}.rg-planner-panel{grid-column:1/-1;min-height:0}.rg-plan-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:260px}.rg-plan-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.rg-home{padding:15px 0}.rg-three-panels{grid-template-columns:minmax(0,1fr);gap:12px}.rg-panel{min-height:0;padding:14px}.rg-live-content{grid-template-columns:minmax(0,1fr);gap:12px}.rg-live-photo{height:220px}.rg-live-copy h3{font-size:1.25rem}.rg-flip-card{min-height:310px}.rg-flip-front>img{height:225px}.rg-plan-list{grid-template-columns:1fr;max-height:280px}.rg-plan-summary{grid-template-columns:1fr}.rg-category-menu{position:static;min-width:0;grid-template-columns:1fr;padding:6px;border-radius:6px}.rg-category-disclosure .container{width:calc(100% - 28px)}}
 @media(prefers-reduced-motion:reduce){.rg-flip-inner,.rg-category-toggle svg{transition:none!important}.rg-flip-card:hover .rg-flip-inner{transform:none}.rg-flip-card.is-flipped .rg-flip-inner{transform:rotateY(180deg)}}
+
+/* Floating support controls: compact, separated and non-obstructive */
+.floating-actions{right:16px;bottom:16px;gap:8px}
+.float-whatsapp{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
+.float-whatsapp span{display:none}
+.golo-widget{right:16px;bottom:76px;gap:8px}
+.golo-toggle{min-height:42px;padding:9px 13px;box-shadow:0 3px 12px #0005}
+@media(max-width:650px){.floating-actions{right:12px;bottom:12px}.float-whatsapp{width:44px;height:44px}.golo-widget{right:12px;bottom:68px}.golo-toggle{font-size:.75rem;padding:8px 11px}.golo-panel{max-height:calc(100dvh - 145px)}}
+.staff-permission-card{padding:16px 0;border-top:1px solid #3b3932}
+.staff-permission-card>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px}
+.staff-permission-card>header span{color:#aaa;font-size:.78rem}
+.staff-active-toggle{display:flex;align-items:center;gap:8px;margin:8px 0;color:#e6d8b8}
+.staff-permission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.staff-permission-grid label{display:flex;align-items:center;gap:7px;color:#ddd4c2;font-size:.75rem;overflow-wrap:anywhere}
+.staff-permission-grid input,.staff-active-toggle input{accent-color:#d4af37}
+@media(max-width:700px){.staff-permission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
