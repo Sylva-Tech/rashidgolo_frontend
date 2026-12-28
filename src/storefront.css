@@ -216,3 +216,11 @@
 .golo-human{font-size:.72rem;text-align:center;color:#17683b;padding:0 .5rem .65rem}
 .golo-widget :focus-visible,.footer-connect :focus-visible{outline:3px solid #F97316;outline-offset:2px}
 @media(max-width:640px){.footer-connect{flex-direction:column;gap:1.25rem}.golo-widget{right:.65rem;bottom:5.8rem}.golo-panel{width:calc(100vw - 1.3rem)}}
+
+/* Footer order: social and payment row, policies, copyright. */
+.public-site .footer-connect{display:flex;flex-direction:row;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem 2rem}
+.public-site .footer-connect>section:last-child{text-align:right}
+.public-site .footer-payments{justify-content:flex-end}
+.public-site .footer-policy-links{margin-top:0}
+.public-site .footer-bottom{padding-top:0}
+@media(max-width:640px){.public-site .footer-connect{gap:1rem}.public-site .footer-connect>section:last-child{margin-left:auto}.public-site .footer-social,.public-site .footer-payments{gap:.3rem}.public-site .footer-payments a{padding:.3rem;font-size:.7rem}.public-site .footer-social a,.public-site .footer-social span{width:32px;height:32px}}
