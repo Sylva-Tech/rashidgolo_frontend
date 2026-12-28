@@ -1,11 +1,12 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000/api/v1';
+const API_BASE = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000/api/v1' : 'https://rashidgolo.onrender.com/api/v1')).replace(/\/$/, '');
 
 export async function api(path, options = {}) {
-  const response = await fetch(`${API_BASE}${path}`, {
+  let response;
+  try { response = await fetch(`${API_BASE}${path}`, {
     credentials: 'include',
     headers: { ...(options.body && !(options.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}), ...options.headers },
     ...options
-  });
+  }); } catch (cause) { const error = new Error('Unable to connect to the store. Please check your internet connection and try again.'); error.cause = cause; throw error; }
   const payload = response.status === 204 ? null : await response.json().catch(() => null);
   if (!response.ok) { const error = new Error(payload?.message || `Request failed (${response.status})`); error.status = response.status; throw error; }
   if (path.startsWith('/customer/') && ['POST','PATCH','DELETE'].includes(options.method)) window.dispatchEvent(new Event('customer-session-change'));
