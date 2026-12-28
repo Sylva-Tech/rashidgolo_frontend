@@ -162,3 +162,14 @@
 .public-site .header-cart{min-width:36px;padding:5px}
 .public-site .header-search{padding-left:12px}
 }
+
+/* Company information and policy pages */
+.public-site .footer-policy-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 28px;padding:22px 16px;border-top:1px solid rgba(212,175,55,.2);text-align:center}
+.public-site .footer-policy-links a{color:var(--gold,#d4af37);text-decoration:none;font-weight:500;font-size:.9rem}
+.public-site .footer-policy-links a:hover,.public-site .footer-policy-links a:focus-visible{text-decoration:underline}
+.public-site .footer-bottom{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;text-align:center}
+.public-site .narrow h2,.public-site .payment-disclaimer h2{font-size:1.25rem;margin:28px 0 10px;color:var(--gold,#d4af37)}
+.public-site .narrow p{line-height:1.75;margin:0 0 16px}
+.public-site .payment-disclaimer{text-align:left;line-height:1.65;margin-top:28px}
+.public-site .payment-disclaimer li{margin-bottom:10px}
+@media(max-width:600px){.public-site .footer-policy-links{gap:12px 20px}.public-site .footer-policy-links a{font-size:.85rem}}
