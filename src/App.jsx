@@ -54,7 +54,7 @@ function Header({ ticker, settings, categories = [] }) {
         <details className="nav-dropdown" onKeyDown={closeOnEscape}><summary>Services <ChevronDown size={15}/></summary><div className="nav-dropdown-panel"><Link to="/services">All services</Link><Link to="/lipa-mdogo-mdogo">Lipa Mdogo Mdogo</Link><Link to="/booking">Request a visit</Link></div></details>
         <NavLink to="/about">About</NavLink><NavLink to="/contact">Contact</NavLink><Link className="nav-staff" to="/admin/login">Staff sign in</Link>
       </nav>
-      <details className="account-menu" onKeyDown={closeOnEscape}><summary aria-label="Customer account"><UserRound size={19}/><span>My Account</span><ChevronDown size={15}/></summary><div className="account-panel"><AccountMenuLinks/><Link to="/cart">My cart</Link><span className="account-panel-divider"/></div></details>
+      <details className="account-menu" onKeyDown={closeOnEscape}><summary aria-label="Customer account"><UserRound size={19}/><span>My Account</span><ChevronDown size={15}/></summary><div className="account-panel"><AccountMenuLinks/></div></details>
       <a className="header-call" href={CALL_LINK()}><Phone size={15} /> <span>{settings?.localPhone || '0208 264 705'}</span></a>
       <Link className="header-cart" to="/cart" aria-label={`View quote cart with ${cartCount} items`}><ShoppingCart size={18}/><span>Cart</span><b>{cartCount}</b></Link>
       <button className="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="store-navigation" onClick={() => setOpen((value) => !value)}>{open ? <X /> : <Menu />}</button>
