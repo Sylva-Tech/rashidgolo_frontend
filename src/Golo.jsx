@@ -43,6 +43,6 @@ export default function Golo({ whatsappUrl }) {
       <form onSubmit={submit}><input value={input} onChange={e => setInput(e.target.value)} placeholder="Ask Golo…" aria-label="Ask Golo" maxLength={300}/><button type="submit" aria-label="Send message"><Send size={19}/></button></form>
       <a className="golo-human" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Need a person? Contact us on WhatsApp</a>
     </section>}
-    <button type="button" className="golo-toggle" aria-expanded={open} aria-controls={open ? 'golo-panel' : undefined} onClick={() => setOpen(value => !value)}>{open ? <X size={22}/> : <MessageCircle size={22}/>}<span>Golo</span></button>
+    <button type="button" className="golo-toggle" aria-expanded={open} aria-controls={open ? 'golo-panel' : undefined} onClick={() => setOpen(value => !value)}>{open ? <X size={22}/> : <MessageCircle size={22}/>}<span>Golo · WhatsApp</span></button>
   </div>;
 }
