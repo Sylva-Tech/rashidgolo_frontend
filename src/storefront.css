@@ -98,3 +98,19 @@
 .customer-auth .customer-switch{border-top:1px solid #e9e3d8;padding-top:16px}
 .customer-auth small{display:block;color:#625b50;margin-bottom:12px}
 @media(max-width:600px){.customer-auth{padding:24px 12px 40px}.customer-auth .customer-card{padding:22px 18px}}
+
+/* Marketplace-style navigation, adapted to Rashid Golo branding */
+.public-site .header{background:#171713;color:#fff;border-bottom:1px solid #42321b}
+.public-site .header-inner{max-width:1240px;margin:auto;grid-template-columns:minmax(150px,1fr) minmax(220px,2.2fr) auto auto;gap:10px 18px;padding:14px 0}
+.public-site .header-search{height:46px;border:1px solid #b88a42;border-radius:6px;overflow:hidden;background:#fff;color:#24221d}
+.public-site .header-search input{background:#fff;color:#24221d;min-width:0}
+.public-site .header-search button{background:#d77b19;color:#fff;border:0;min-width:46px;height:100%}
+.public-site .account-menu>summary,.public-site .header-cart{min-height:44px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.public-site .nav{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:8px;border-top:1px solid #39352b;padding-top:7px}
+.public-site .nav a,.public-site .nav-dropdown>summary{padding:9px 15px;border-radius:5px;min-height:40px;display:flex;align-items:center}
+.public-site .nav a:hover,.public-site .nav a.active{background:#382c19;color:#f6c56c}
+.public-site .nav-staff{margin-left:auto;color:#d5c7ad}
+.public-site .account-panel{min-width:190px;padding:8px;border-radius:8px;z-index:50}
+.public-site .account-panel a,.public-site .account-panel button{min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.public-site .header-inner{grid-template-columns:minmax(0,1fr) auto auto auto;padding:10px 0;gap:7px}.public-site .header .brand{grid-column:1;grid-row:1}.public-site .header .account-menu{grid-column:2;grid-row:1}.public-site .header-cart{grid-column:3;grid-row:1}.public-site .header .mobile-menu{grid-column:4;grid-row:1;display:grid}.public-site .header-search{grid-column:1/-1;grid-row:2;width:100%;height:44px}.public-site .nav{display:none;grid-column:1/-1;grid-row:3;flex-direction:column;align-items:stretch;padding:6px 0}.public-site .nav.nav-open{display:flex}.public-site .nav-staff{margin-left:0}.public-site .account-panel{right:0;left:auto}}
+@media(max-width:420px){.public-site .account-menu>summary{font-size:.68rem;gap:2px;padding:6px 2px}.public-site .account-menu>summary svg{width:14px}.public-site .header-cart{min-height:40px}}
