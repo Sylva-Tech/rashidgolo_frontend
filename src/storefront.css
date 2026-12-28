@@ -86,3 +86,31 @@
 .customer-signout{margin-top:28px;background:#2a2822;color:#fff;border-color:#2a2822}
 @media(max-width:600px){.header .brand{gap:7px;font-size:.9rem}.header .brand .logo-image{max-width:62px;max-height:52px}.header .brand small{font-size:.55rem;letter-spacing:.12em}.customer-page{margin:20px auto}.customer-order{grid-template-columns:1fr auto}.customer-order small{grid-column:1/-1}}
 @media(max-width:420px){.header .brand .logo-image{max-width:54px;max-height:48px}.header .brand{font-size:.78rem}.header .brand small{font-size:.49rem;letter-spacing:.09em}}
+
+/* Customer sign-in and registration */
+.customer-auth{max-width:none;margin:0;padding:48px 18px 64px;background:linear-gradient(135deg,#f7f3eb,#fff);display:grid;place-items:center;min-height:65vh}
+.customer-auth .customer-card{width:min(100%,460px);padding:32px;border-radius:14px;box-shadow:0 14px 44px #30220d16}
+.customer-auth .customer-card h1{font-size:clamp(1.8rem,5vw,2.25rem);letter-spacing:-.035em}
+.customer-auth .customer-field input{min-height:48px;box-sizing:border-box}
+.customer-auth .customer-field input:focus{outline:2px solid #bd812e;outline-offset:1px}
+.customer-auth .customer-show{display:flex;align-items:center;gap:8px;font-size:.85rem;margin:12px 0}
+.customer-auth button:disabled{opacity:.65;cursor:wait}
+.customer-auth .customer-switch{border-top:1px solid #e9e3d8;padding-top:16px}
+.customer-auth small{display:block;color:#625b50;margin-bottom:12px}
+@media(max-width:600px){.customer-auth{padding:24px 12px 40px}.customer-auth .customer-card{padding:22px 18px}}
+
+/* Marketplace-style navigation, adapted to Rashid Golo branding */
+.public-site .header{background:#171713;color:#fff;border-bottom:1px solid #42321b}
+.public-site .header-inner{max-width:1240px;margin:auto;grid-template-columns:minmax(150px,1fr) minmax(220px,2.2fr) auto auto;gap:10px 18px;padding:14px 0}
+.public-site .header-search{height:46px;border:1px solid #b88a42;border-radius:6px;overflow:hidden;background:#fff;color:#24221d}
+.public-site .header-search input{background:#fff;color:#24221d;min-width:0}
+.public-site .header-search button{background:#d77b19;color:#fff;border:0;min-width:46px;height:100%}
+.public-site .account-menu>summary,.public-site .header-cart{min-height:44px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.public-site .nav{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:8px;border-top:1px solid #39352b;padding-top:7px}
+.public-site .nav a,.public-site .nav-dropdown>summary{padding:9px 15px;border-radius:5px;min-height:40px;display:flex;align-items:center}
+.public-site .nav a:hover,.public-site .nav a.active{background:#382c19;color:#f6c56c}
+.public-site .nav-staff{margin-left:auto;color:#d5c7ad}
+.public-site .account-panel{min-width:190px;padding:8px;border-radius:8px;z-index:50}
+.public-site .account-panel a,.public-site .account-panel button{min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.public-site .header-inner{grid-template-columns:minmax(0,1fr) auto auto auto;padding:10px 0;gap:7px}.public-site .header .brand{grid-column:1;grid-row:1}.public-site .header .account-menu{grid-column:2;grid-row:1}.public-site .header-cart{grid-column:3;grid-row:1}.public-site .header .mobile-menu{grid-column:4;grid-row:1;display:grid}.public-site .header-search{grid-column:1/-1;grid-row:2;width:100%;height:44px}.public-site .nav{display:none;grid-column:1/-1;grid-row:3;flex-direction:column;align-items:stretch;padding:6px 0}.public-site .nav.nav-open{display:flex}.public-site .nav-staff{margin-left:0}.public-site .account-panel{right:0;left:auto}}
+@media(max-width:420px){.public-site .account-menu>summary{font-size:.68rem;gap:2px;padding:6px 2px}.public-site .account-menu>summary svg{width:14px}.public-site .header-cart{min-height:40px}}

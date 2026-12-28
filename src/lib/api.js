@@ -7,7 +7,8 @@ export async function api(path, options = {}) {
     ...options
   });
   const payload = response.status === 204 ? null : await response.json().catch(() => null);
-  if (!response.ok) throw new Error(payload?.message || `Request failed (${response.status})`);
+  if (!response.ok) { const error = new Error(payload?.message || `Request failed (${response.status})`); error.status = response.status; throw error; }
+  if (path.startsWith('/customer/') && ['POST','PATCH','DELETE'].includes(options.method)) window.dispatchEvent(new Event('customer-session-change'));
   return payload;
 }
 
