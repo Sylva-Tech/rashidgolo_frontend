@@ -196,6 +196,15 @@ function HomeBannerCarousel({ads}) {
  {slides.length>1&&<><button className="home-banner-prev" type="button" aria-label="Previous promotion" onClick={()=>change(-1)}><ChevronLeft/></button><button className="home-banner-next" type="button" aria-label="Next promotion" onClick={()=>change(1)}><ChevronRight/></button><div className="home-banner-dots">{slides.map((slide,i)=><button key={slide._id||i} type="button" aria-label={'Show promotion '+(i+1)} aria-current={i===index?'true':undefined} className={i===index?'active':''} onClick={()=>setIndex(i)}/>)}</div></>}
  </section>;
 }
+function HomeBannerNavigation({children}) {
+ const rail=useRef(null), timer=useRef(null), [active,setActive]=useState(0), [count,setCount]=useState(0), [paused,setPaused]=useState(false);
+ const go=(index)=>{const el=rail.current;if(!el)return;const cards=Array.from(el.children);const card=cards[index];if(!card)return;el.scrollTo({left:card.offsetLeft-el.offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setActive(index);};
+ const pause=()=>{setPaused(true);if(timer.current)window.clearInterval(timer.current);};
+ useEffect(()=>{const el=rail.current;if(!el)return;const update=()=>{setCount(el.children.length);let closest=0,distance=Infinity;Array.from(el.children).forEach((card,i)=>{const d=Math.abs(card.offsetLeft-el.offsetLeft-el.scrollLeft);if(d<distance){distance=d;closest=i;}});setActive(closest);};update();el.addEventListener('scroll',update,{passive:true});return()=>el.removeEventListener('scroll',update);},[children]);
+ useEffect(()=>{const mq=window.matchMedia('(max-width: 760px)'),reduced=window.matchMedia('(prefers-reduced-motion: reduce)');if(!mq.matches||reduced.matches||paused||count<2)return;timer.current=window.setInterval(()=>{const el=rail.current;if(!el||document.hidden)return;const cards=Array.from(el.children);let current=0;cards.forEach((card,i)=>{if(Math.abs(card.offsetLeft-el.offsetLeft-el.scrollLeft)<Math.abs(cards[current].offsetLeft-el.offsetLeft-el.scrollLeft))current=i;});go((current+1)%cards.length);},8000);return()=>window.clearInterval(timer.current);},[count,paused]);
+ const names=['Featured Finds','Discover Something New','Build Your Setup'];
+ return <div className="container home-banner-navigation"><div ref={rail} className="home-market-layout home-market-layout-three" onTouchStart={pause} onPointerDown={pause} onWheel={pause} onFocus={pause}>{children}</div><div className="home-banner-direction" aria-label="Choose a homepage banner"><div className="home-banner-indicators">{Array.from({length:count},(_,i)=><button type="button" key={i} className={active===i?'active':''} aria-label={'View '+(names[i]||'banner '+(i+1))} aria-pressed={active===i} onClick={()=>{pause();go(i);}}><span/></button>)}</div><button type="button" className="home-banner-motion" aria-label={paused?'Resume automatic banner movement':'Pause automatic banner movement'} onClick={()=>setPaused(v=>!v)}>{paused?'Play':'Pause'}</button></div></div>;
+}
 function HomeCategoryGrid({categories,products}) {
  const items=categories.length?categories:[...new Map(products.map(p=>[categorySlug(p),{slug:categorySlug(p),name:categoryName(p)}])).values()];
  if(!items.length)return null;
@@ -214,11 +223,11 @@ function HomePage({ products, categories, services, ads, settings, loading }) {
  <Seo title="Barber Chairs & Salon Equipment in Nairobi | Rashid Golo Beauty Company" description="Shop barber chairs, salon equipment and spa supplies at Rashid Golo Beauty Company on Moi Avenue, Nairobi. Wholesale, retail and countrywide delivery." path="/"/>
  <div className="home-sections">
   <section className="rg-home" style={{order:sectionOrder('hero')}}>
-   <div className="container home-market-layout home-market-layout-three">
+   <HomeBannerNavigation>
     <div className="home-banner-main">{ads.some(ad=>ad.placement==='home-hero'&&ad.desktopImage)?<HomeBannerCarousel ads={ads}/>:panelIsActive(live)&&<LiveProductPanel products={spotlight} config={live}/>}</div>
-    <div className="home-banner-discover">{panelIsActive(flip)&&<FlipProductPanel products={spotlight} config={flip}/>}</div>
+    {panelIsActive(flip)&&<div className="home-banner-discover"><FlipProductPanel products={spotlight} config={flip}/></div>}
     {panelIsActive(planner)&&<div className="home-planner"><ShopPlanner products={spotlight} config={planner}/></div>}
-   </div>
+   </HomeBannerNavigation>
   </section>
   <AdPlacement ads={ads} placement="below-hero"/>
   <HomeCategoryGrid categories={categories} products={spotlight}/>
