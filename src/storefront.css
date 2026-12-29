@@ -683,10 +683,10 @@
 .public-site .rg-kind-select-wrap>svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#8a6827;pointer-events:none}
 .public-site .home-market-layout-three .rg-plan-list{flex:1;max-height:230px;overflow:auto}
 .public-site .home-market-layout-three .rg-plan-summary{margin-top:12px}
-@media(max-width:1050px) and (min-width:761px){
- .public-site .home-market-layout-three{grid-template-columns:repeat(2,minmax(0,1fr))}
- .public-site .home-market-layout-three>.home-planner{grid-column:1/-1}
- .public-site .home-market-layout-three .rg-planner-panel{min-height:0}
+/* Keep all three banners in the same top row on desktop and landscape tablets. */
+@media(min-width:761px){
+ .public-site .home-market-layout-three{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+ .public-site .home-market-layout-three>.home-planner{grid-column:auto}
  .public-site .home-market-layout-three .rg-plan-list{max-height:190px}
 }
 @media(max-width:760px){
