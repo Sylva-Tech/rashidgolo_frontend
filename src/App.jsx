@@ -388,8 +388,11 @@ function AdminMail({ onMailActivity }) {
   const [folder,setFolder]=useState('inbox');
   const [items,setItems]=useState([]);
   const [selected,setSelected]=useState(null);
+  const [selectedIds,setSelectedIds]=useState([]);
   const [unread,setUnread]=useState(0);
   const [query,setQuery]=useState('');
+  const [readFilter,setReadFilter]=useState('all');
+  const [bulkAction,setBulkAction]=useState('');
   const [compose,setCompose]=useState(false);
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState('');
@@ -398,22 +401,36 @@ function AdminMail({ onMailActivity }) {
     try {
       const [boxResult,listResult]=await Promise.all([
         mailboxes.length?Promise.resolve({mailboxes}):api('/admin/mail/mailboxes'),
-        api('/admin/mail/messages?mailbox='+encodeURIComponent(mailbox)+'&folder='+encodeURIComponent(folder)+'&q='+encodeURIComponent(query.trim()))
+        api('/admin/mail/messages?mailbox='+encodeURIComponent(mailbox)+'&folder='+encodeURIComponent(folder)+'&q='+encodeURIComponent(query.trim())+'&read='+encodeURIComponent(readFilter))
       ]);
-      if(!mailboxes.length){setMailboxes(boxResult.mailboxes||boxResult.items||[]);}
+      if(!mailboxes.length)setMailboxes(boxResult.mailboxes||boxResult.items||[]);
       setItems(listResult.items||[]);
       setUnread(Number(listResult.unread)||0);
-
       setError('');
     } catch(e){setError(e.message||'Unable to load Rashid Mail.');}
   };
-  useEffect(()=>{refresh();const timer=window.setInterval(refresh,30000);return()=>window.clearInterval(timer);},[mailbox,folder,query]);
+  useEffect(()=>{refresh();const timer=window.setInterval(refresh,30000);return()=>window.clearInterval(timer);},[mailbox,folder,query,readFilter]);
   const openMessage=async(item)=>{
     setSelected(item);
     try{const result=await api('/admin/mail/messages/'+item._id);setSelected(result.item);refresh();onMailActivity?.();}catch(e){setError(e.message);}
   };
   const move=async(id,nextFolder)=>{
     try{await api('/admin/mail/messages/'+id+'/folder',{method:'PATCH',body:JSON.stringify({folder:nextFolder})});setSelected(null);setNotice('Message moved.');refresh();onMailActivity?.();}catch(e){setError(e.message);}
+  };
+  const toggleSelected=(id,checked)=>setSelectedIds(current=>checked?[...new Set([...current,id])]:current.filter(value=>value!==id));
+  const applyBulk=async(action,all=false)=>{
+    if(!action)return;
+    const ids=all?[]:selectedIds;
+    if(!all&&!ids.length){setError('Select at least one message first.');return;}
+    const scope=all?'all messages in this mailbox and folder':ids.length===1?'the selected message':ids.length+' selected messages';
+    const label={read:'mark as read',unread:'mark as unread',archive:'archive',trash:'move to Trash'}[action];
+    if(!window.confirm('Are you sure you want to '+label+' '+scope+'?'))return;
+    setBusy(true);setError('');setNotice('');
+    try{
+      const result=await api('/admin/mail/messages/bulk',{method:'PATCH',body:JSON.stringify({mailbox,folder,action,ids,all})});
+      setSelectedIds([]);setSelected(null);setNotice(result.message||'Bulk action completed.');await refresh();onMailActivity?.();
+    }catch(e){setError(e.message||'Bulk action failed.');}
+    finally{setBusy(false);}
   };
   const send=async(event)=>{
     event.preventDefault();setBusy(true);setError('');setNotice('');
@@ -425,10 +442,11 @@ function AdminMail({ onMailActivity }) {
     finally{setBusy(false);}
   };
   const restore=async(id)=>{try{await api('/admin/mail/messages/'+id+'/restore',{method:'POST'});setSelected(null);refresh();onMailActivity?.();}catch(e){setError(e.message);}};
+  const allVisibleSelected=items.length>0&&items.every(item=>selectedIds.includes(item._id));
   return <div className="admin-mail">
     <div className="admin-mail-toolbar">
-      <label>Mailbox<select value={mailbox} onChange={e=>{setMailbox(e.target.value);setSelected(null);}}>{mailboxes.map(box=><option key={box.address} value={box.address}>{box.address}</option>)}</select></label>
-      <label className={"admin-mail-folder folder-"+folder}>Folder<select value={folder} onChange={e=>{setFolder(e.target.value);setSelected(null);}}>{['inbox','sent','outbox','drafts','spam','trash','archive'].map(x=><option key={x} value={x}>{x[0].toUpperCase()+x.slice(1)}</option>)}</select></label>
+      <label>Mailbox<select value={mailbox} onChange={e=>{setMailbox(e.target.value);setSelected(null);setSelectedIds([]);}}>{mailboxes.map(box=><option key={box.address} value={box.address}>{box.address}</option>)}</select></label>
+      <label className={"admin-mail-folder folder-"+folder}>Folder<select value={folder} onChange={e=>{setFolder(e.target.value);setSelected(null);setSelectedIds([]);}}>{['inbox','sent','outbox','drafts','spam','trash','archive'].map(x=><option key={x} value={x}>{x[0].toUpperCase()+x.slice(1)}</option>)}</select></label>
       <label className="admin-mail-search">Search<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search emails"/></label>
       <button type="button" className="button button-orange" onClick={()=>{setSelected(null);setCompose(true);}}>Compose email</button>
       <button type="button" className="button button-outline" onClick={refresh}>Refresh</button>
@@ -448,7 +466,17 @@ function AdminMail({ onMailActivity }) {
       <div className="admin-mail-compose-head"><button className="button button-outline" onClick={()=>setSelected(null)}>← Back to messages</button><div className="admin-mail-actions">{folder==='trash'?<button className="button button-outline" onClick={()=>restore(selected._id)}>Restore</button>:<><button className="button button-outline" onClick={()=>move(selected._id,'archive')}>Archive</button><button className="button button-outline" onClick={()=>move(selected._id,'trash')}>Trash</button></>}</div></div>
       <h2>{selected.subject||'(no subject)'}</h2><p><b>From:</b> {selected.from}</p><p><b>To:</b> {(selected.to||[]).join(', ')}</p>{selected.cc?.length>0&&<p><b>CC:</b> {selected.cc.join(', ')}</p>}
       <div className="admin-mail-body">{selected.text||''}{selected.html&&!selected.text&&<p>HTML email content is stored. Plain-text preview is unavailable.</p>}</div>
-    </article>:<div className="admin-panel admin-mail-list"><div className="admin-mail-list-heading"><h2>{folder[0].toUpperCase()+folder.slice(1)}</h2><span>{unread} unread</span></div>{items.length?items.map(item=><button type="button" className={'admin-mail-row '+(!item.isRead?'unread':'')} key={item._id} onClick={()=>openMessage(item)}><span className="admin-mail-row-from">{item.from}</span><span className="admin-mail-row-subject">{item.subject||'(no subject)'}</span><span className="admin-mail-row-preview">{item.preview||''}</span><time>{new Date(item.receivedAt||item.sentAt||item.createdAt).toLocaleString()}</time></button>):<p className="admin-empty">No messages in this folder yet.</p>}</div>}
+    </article>:<div className="admin-panel admin-mail-list">
+      <div className="admin-mail-list-heading"><h2>{folder[0].toUpperCase()+folder.slice(1)}</h2><span>{unread} unread</span></div>
+      <div className="admin-mail-bulk-toolbar">
+        <label>Show<select value={readFilter} onChange={e=>{setReadFilter(e.target.value);setSelectedIds([]);}}><option value="all">All messages</option><option value="unread">Unread messages</option><option value="read">Read messages</option></select></label>
+        <label className="admin-mail-select-all"><input type="checkbox" checked={allVisibleSelected} onChange={e=>setSelectedIds(e.target.checked?items.map(item=>item._id):[])}/> Select visible ({items.length})</label>
+        <label>Selected action<select value={bulkAction} onChange={e=>setBulkAction(e.target.value)}><option value="">Choose action…</option><option value="read">Mark selected as read</option><option value="unread">Mark selected as unread</option><option value="archive">Archive selected</option><option value="trash">Delete selected (move to Trash)</option></select></label>
+        <button type="button" className="button button-outline" disabled={busy||!selectedIds.length||!bulkAction} onClick={()=>applyBulk(bulkAction,false)}>Apply to selected</button>
+        <details className="admin-mail-all-actions"><summary>All messages</summary><div><button type="button" disabled={busy} onClick={()=>applyBulk('read',true)}>Mark all as read</button><button type="button" disabled={busy} onClick={()=>applyBulk('unread',true)}>Mark all as unread</button><button type="button" disabled={busy} onClick={()=>applyBulk('archive',true)}>Archive all</button><button type="button" disabled={busy} onClick={()=>applyBulk('trash',true)}>Delete all (move to Trash)</button></div></details>
+      </div>
+      {items.length?items.map(item=><div className="admin-mail-row-wrap" key={item._id}><input className="admin-mail-row-check" type="checkbox" aria-label={'Select message '+(item.subject||item.from)} checked={selectedIds.includes(item._id)} onChange={e=>toggleSelected(item._id,e.target.checked)}/><button type="button" className={'admin-mail-row '+(!item.isRead?'unread':'')} onClick={()=>openMessage(item)}><span className="admin-mail-row-from">{item.from}</span><span className="admin-mail-row-subject">{item.subject||'(no subject)'}</span><span className="admin-mail-row-preview">{item.preview||''}</span><time>{new Date(item.receivedAt||item.sentAt||item.createdAt).toLocaleString()}</time></button></div>):<p className="admin-empty">No messages match this view.</p>}
+    </div>}
   </div>;
 }
 
