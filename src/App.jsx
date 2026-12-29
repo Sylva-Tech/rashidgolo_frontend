@@ -596,7 +596,7 @@ function HomePanelEditor({ panel, config, products, categories, has }) {
 
 function DataTable({ items, fields, empty }) { if (!items.length) return <p className="empty-admin">{empty}</p>; return <div className="table-scroll"><table><thead><tr>{fields.map((field) => <th key={field}>{field.replace(/[A-Z]/g, (letter) => ` ${letter}`).replace(/^./, (letter) => letter.toUpperCase())}</th>)}</tr></thead><tbody>{items.map((item) => <tr key={item._id}>{fields.map((field) => <td key={field}>{typeof item[field] === 'object' ? item[field]?.name || '' : String(item[field] ?? '—')}</td>)}</tr>)}</tbody></table></div>; }
 
-const INVITABLE_PERMISSIONS = ['home.live.view','home.live.edit','home.flip.view','home.flip.edit','home.planner.view','home.planner.edit','home.categories.view','home.categories.edit','products.view','products.create','products.edit','products.delete','categories.manage','media.manage','ads.view','ads.create','ads.edit','ads.delete','enquiries.view','enquiries.manage','bookings.manage','orders.view','orders.manage','payments.view','payments.manage','settings.manage','users.manage','reports.view'];
+const INVITABLE_PERMISSIONS = ['home.live.view','home.live.edit','home.flip.view','home.flip.edit','home.planner.view','home.planner.edit','home.categories.view','home.categories.edit','products.view','products.create','products.edit','products.delete','categories.manage','media.manage','ads.view','ads.create','ads.edit','ads.delete','enquiries.view','enquiries.manage','bookings.manage','orders.view','orders.manage','payments.view','payments.manage','settings.manage','users.manage','reports.view','mail.view','mail.send','mail.manage'];
 
 
 
