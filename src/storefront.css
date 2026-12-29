@@ -922,3 +922,46 @@
 
 .admin-mail-folder{color:var(--mail-folder-color)}
 .admin-mail-folder.folder-sent{color:#334155}
+
+/* Keep Rashid Mail navigation and refresh actions prominent on every screen size. */
+.admin-mail-toolbar>.button,
+.admin-mail-reading .admin-mail-compose-head>.button,
+.admin-mail-actions>.button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  visibility:visible!important;
+  opacity:1!important;
+  min-height:44px;
+  padding:11px 16px!important;
+  border:1px solid #9a6b16!important;
+  background:#fff!important;
+  color:#29251f!important;
+  font-weight:700!important;
+  line-height:1.2;
+  position:relative;
+  z-index:1;
+}
+.admin-mail-toolbar>.button.button-orange{
+  background:#b87918!important;
+  border-color:#b87918!important;
+  color:#fff!important;
+}
+.admin-mail-toolbar>.button:hover,
+.admin-mail-reading .admin-mail-compose-head>.button:hover,
+.admin-mail-actions>.button:hover{
+  background:#f5ead5!important;
+  color:#211b12!important;
+}
+.admin-mail-toolbar{gap:12px;align-items:end}
+.admin-mail-toolbar>.button{flex:0 0 auto;white-space:nowrap}
+.admin-mail-reading .admin-mail-compose-head{display:flex;flex-wrap:wrap;align-items:center}
+@media(max-width:640px){
+  .admin-mail-toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .admin-mail-toolbar>.button{width:100%;min-width:0;min-height:46px;white-space:normal}
+  .admin-mail-toolbar>.button:last-child{grid-column:2}
+  .admin-mail-reading .admin-mail-compose-head{display:grid;grid-template-columns:1fr;gap:10px}
+  .admin-mail-reading .admin-mail-compose-head>.button{width:100%}
+  .admin-mail-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .admin-mail-actions>.button{width:100%;min-width:0}
+}
