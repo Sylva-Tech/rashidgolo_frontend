@@ -907,3 +907,15 @@
  .admin-mail-compose-head{align-items:flex-start}
  .admin-mail-actions{justify-content:flex-end}
 }
+
+/* Rashid Mail status and folder colors */
+.admin-mail-unread-dot{display:inline-block;width:10px;height:10px;margin-left:9px;border-radius:50%;background:#dc2626;flex:none}
+.admin-mail-folder select{border:2px solid var(--mail-folder-color);color:var(--mail-folder-color);font-weight:700}
+.admin-mail-folder.folder-inbox{--mail-folder-color:#15803d}
+.admin-mail-folder.folder-sent{--mail-folder-color:#ffffff}
+.admin-mail-folder.folder-sent select{background:#334155;color:#fff}
+.admin-mail-folder.folder-outbox{--mail-folder-color:#2563eb}
+.admin-mail-folder.folder-drafts{--mail-folder-color:#a16207}
+.admin-mail-folder.folder-spam{--mail-folder-color:#c2410c}
+.admin-mail-folder.folder-trash{--mail-folder-color:#dc2626}
+.admin-mail-folder.folder-archive{--mail-folder-color:#64748b}
