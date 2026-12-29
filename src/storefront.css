@@ -816,3 +816,15 @@
 .public-site .home-sections .products-section .shop-whatsapp{background:#126536;border-color:#126536;color:#fff}
 .public-site .home-sections .products-section .shop-actions .button{font-weight:750}
 .public-site .home-sections .products-section :is(a,button):focus-visible{outline:3px solid #171717;outline-offset:2px}
+
+/* Actual featured section heading markup and readable product text */
+.public-site .home-sections .products-section .section-heading .eyebrow{color:#674400;font-weight:800}
+.public-site .home-sections .products-section .section-heading h2{color:#111;font-weight:800}
+.public-site .home-sections .products-section .section-heading p{color:#292929;font-weight:500}
+.public-site .home-sections .products-section .section-heading .text-link{color:#674400;font-weight:750}
+.public-site .home-sections .products-section .section-heading .text-link:hover{color:#382400;text-decoration:underline}
+.public-site .home-sections .products-section .product-card-description{color:#292929;font-weight:500}
+.public-site .home-sections .products-section .product-card .image-placeholder span{color:#5c4b2c}
+.public-site .home-sections .products-section .product-card .product-name{color:#111}
+.public-site .home-sections .products-section .product-card .product-name:hover{color:#674400}
+.public-site .home-sections .products-section .save-product{color:#292929}
