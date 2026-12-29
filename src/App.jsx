@@ -97,12 +97,14 @@ function ProductPrice({product}) {
 function ProductCard({ product }) {
   const image = product.images?.find((item) => item.isPrimary) || product.images?.[0];
   const { addItem } = useCart();
+  const navigate=useNavigate(),[saved,setSaved]=useState(false),[saveError,setSaveError]=useState('');
+  const toggleSaved=async()=>{try{const session=await api('/auth/session');const prefix=session.user.role==='customer'?'/customer':'/auth/account';const r=await api(prefix+'/saved/'+product._id,{method:'POST'});setSaved(r.saved);setSaveError('');}catch(e){if(e.status===401)navigate('/login',{state:{from:'/products/'+product.slug}});else setSaveError(e.message);}};
   return <article className="product-card">
     <Link className="product-image" to={`/products/${product.slug}`} aria-label={`View ${product.name}`}>
       {image?.url ? <img src={image.url} alt={image.alt || `${product.name} at Rashid Golo Beauty Company, Nairobi`} loading="lazy" /> : <div className="image-placeholder"><Scissors size={35} strokeWidth={1.15} /><span>Product photo coming soon</span></div>}
       {product.featured && <span className="image-tag">Featured</span>}
     </Link>
-    <div className="product-card-info"><div className="product-category-label">{categoryName(product)}</div><Link to={`/products/${product.slug}`} className="product-name">{product.name}</Link><ProductPrice product={product}/><div className="shop-actions">{product.price != null && !product.priceOnRequest && Number(product.price) > 0 ? <button className="button shop-add" type="button" disabled={product.availability === 'unavailable'} onClick={()=>addItem(product)}><ShoppingCart size={16}/> {product.availability === 'unavailable'?'Out of stock':'Add to cart'}</button> : <a className="button shop-whatsapp" href={WA_LINK(`Hello Rashid Golo, please share the current price and availability for ${product.name}.`)} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Ask for price</a>}</div></div>
+    <div className="product-card-info"><button type="button" className="save-product" aria-pressed={saved} onClick={toggleSaved}>{saved?'♥ Saved':'♡ Save product'}</button>{saveError&&<p role="alert">{saveError}</p>}<div className="product-category-label">{categoryName(product)}</div><Link to={`/products/${product.slug}`} className="product-name">{product.name}</Link><ProductPrice product={product}/><div className="shop-actions">{product.price != null && !product.priceOnRequest && Number(product.price) > 0 ? <button className="button shop-add" type="button" disabled={product.availability === 'unavailable'} onClick={()=>addItem(product)}><ShoppingCart size={16}/> {product.availability === 'unavailable'?'Out of stock':'Add to cart'}</button> : <a className="button shop-whatsapp" href={WA_LINK(`Hello Rashid Golo, please share the current price and availability for ${product.name}.`)} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Ask for price</a>}</div></div>
   </article>;
 }
 
@@ -299,7 +301,7 @@ function AdminTokenPage({ mode }) {
     if (data.password !== data.confirmPassword) { setStatus('Passwords do not match.'); return; }
     setBusy(true);
     try {
-      const response = await api(isInvite ? '/auth/accept-invitation' : '/auth/reset-password', { method: 'POST', body: JSON.stringify({ token: params.get('token'), password: data.password }) });
+      const response = await api(isInvite ? '/auth/accept-invitation' : params.get('type')==='customer'?'/customer/reset-password':'/auth/reset-password', { method: 'POST', body: JSON.stringify({ token: params.get('token'), password: data.password }) });
       setStatus(response.message);
     } catch (error) { setStatus(error.message); }
     finally { setBusy(false); }
@@ -310,7 +312,7 @@ function AdminTokenPage({ mode }) {
 function ForgotPasswordPage() {
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
-  const submit = async (event) => { event.preventDefault(); setBusy(true); try { const form = event.currentTarget; const response = await api('/auth/forgot-password', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(form))) }); setStatus(response.message); } catch (error) { setStatus(error.message); } finally { setBusy(false); } };
+  const submit = async (event) => { event.preventDefault(); setBusy(true); try { const form = event.currentTarget; const body=JSON.stringify(Object.fromEntries(new FormData(form)));const results=await Promise.allSettled([api('/auth/forgot-password',{method:'POST',body}),api('/customer/forgot-password',{method:'POST',body})]);if(results.every(r=>r.status==='rejected'))throw new Error('Unable to send reset request. Please try again.');setStatus('If an account exists, a reset link will be sent.'); } catch (error) { setStatus(error.message); } finally { setBusy(false); } };
   return <main className="login-page"><Seo title="Forgot password | Rashid Golo" path="/admin/forgot-password"/><form className="login-card" onSubmit={submit}><Link className="brand" to="/"><span className="brand-logo brand-logo-placeholder" aria-label="Business logo not supplied">Logo</span><span>Rashid Golo<small>ADMINISTRATION</small></span></Link><h1>Reset your password</h1><p>If an active account exists, we will send a reset link.</p><label>Email<input type="email" name="email" required autoComplete="email"/></label><p className="form-status" role="status">{status}</p><button className="button button-orange" disabled={busy}>{busy ? 'Sending…' : 'Send reset link'}</button><Link to="/login" className="text-link">Back to sign in</Link></form></main>;
 }
 
