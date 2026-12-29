@@ -382,7 +382,7 @@ function ForgotPasswordPage() {
   return <main className="login-page"><Seo title="Forgot password | Rashid Golo" path="/admin/forgot-password"/><form className="login-card" onSubmit={submit}><Link className="brand" to="/"><span className="brand-logo brand-logo-placeholder" aria-label="Business logo not supplied">Logo</span><span>Rashid Golo<small>ADMINISTRATION</small></span></Link><h1>Reset your password</h1><p>If an active account exists, we will send a reset link.</p><label>Email<input type="email" name="email" required autoComplete="email"/></label><p className="form-status" role="status">{status}</p><button className="button button-orange" disabled={busy}>{busy ? 'Sending…' : 'Send reset link'}</button><Link to="/login" className="text-link">Back to sign in</Link></form></main>;
 }
 
-function AdminMail({ onUnreadChange }) {
+function AdminMail({ onMailActivity }) {
   const [mailboxes,setMailboxes]=useState([]);
   const [mailbox,setMailbox]=useState('info@rashidgolo.co.ke');
   const [folder,setFolder]=useState('inbox');
@@ -397,23 +397,23 @@ function AdminMail({ onUnreadChange }) {
   const refresh=async()=>{
     try {
       const [boxResult,listResult]=await Promise.all([
-        mailboxes.length?Promise.resolve({items:mailboxes}):api('/admin/mail/mailboxes'),
+        mailboxes.length?Promise.resolve({mailboxes}):api('/admin/mail/mailboxes'),
         api('/admin/mail/messages?mailbox='+encodeURIComponent(mailbox)+'&folder='+encodeURIComponent(folder)+'&q='+encodeURIComponent(query.trim()))
       ]);
-      if(!mailboxes.length){setMailboxes(boxResult.items||[]);}
+      if(!mailboxes.length){setMailboxes(boxResult.mailboxes||[]);}
       setItems(listResult.items||[]);
       setUnread(Number(listResult.unread)||0);
-      onUnreadChange?.(Number(listResult.unread)||0);
+
       setError('');
     } catch(e){setError(e.message||'Unable to load Rashid Mail.');}
   };
   useEffect(()=>{refresh();const timer=window.setInterval(refresh,30000);return()=>window.clearInterval(timer);},[mailbox,folder,query]);
   const openMessage=async(item)=>{
     setSelected(item);
-    try{const result=await api('/admin/mail/messages/'+item._id);setSelected(result.item);refresh();}catch(e){setError(e.message);}
+    try{const result=await api('/admin/mail/messages/'+item._id);setSelected(result.item);refresh();onMailActivity?.();}catch(e){setError(e.message);}
   };
   const move=async(id,nextFolder)=>{
-    try{await api('/admin/mail/messages/'+id+'/folder',{method:'PATCH',body:JSON.stringify({folder:nextFolder})});setSelected(null);setNotice('Message moved.');refresh();}catch(e){setError(e.message);}
+    try{await api('/admin/mail/messages/'+id+'/folder',{method:'PATCH',body:JSON.stringify({folder:nextFolder})});setSelected(null);setNotice('Message moved.');refresh();onMailActivity?.();}catch(e){setError(e.message);}
   };
   const send=async(event)=>{
     event.preventDefault();setBusy(true);setError('');setNotice('');
@@ -424,11 +424,11 @@ function AdminMail({ onUnreadChange }) {
     }catch(e){setError(e.message||'Unable to send email.');}
     finally{setBusy(false);}
   };
-  const restore=async(id)=>{try{await api('/admin/mail/messages/'+id+'/restore',{method:'POST'});setSelected(null);refresh();}catch(e){setError(e.message);}};
+  const restore=async(id)=>{try{await api('/admin/mail/messages/'+id+'/restore',{method:'POST'});setSelected(null);refresh();onMailActivity?.();}catch(e){setError(e.message);}};
   return <div className="admin-mail">
     <div className="admin-mail-toolbar">
       <label>Mailbox<select value={mailbox} onChange={e=>{setMailbox(e.target.value);setSelected(null);}}>{mailboxes.map(box=><option key={box.address} value={box.address}>{box.address}</option>)}</select></label>
-      <label>Folder<select value={folder} onChange={e=>{setFolder(e.target.value);setSelected(null);}}>{['inbox','sent','outbox','drafts','spam','trash','archive'].map(x=><option key={x} value={x}>{x[0].toUpperCase()+x.slice(1)}</option>)}</select></label>
+      <label className={"admin-mail-folder folder-"+folder}>Folder<select value={folder} onChange={e=>{setFolder(e.target.value);setSelected(null);}}>{['inbox','sent','outbox','drafts','spam','trash','archive'].map(x=><option key={x} value={x}>{x[0].toUpperCase()+x.slice(1)}</option>)}</select></label>
       <label className="admin-mail-search">Search<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search emails"/></label>
       <button type="button" className="button button-orange" onClick={()=>{setSelected(null);setCompose(true);}}>Compose email</button>
       <button type="button" className="button button-outline" onClick={refresh}>Refresh</button>
@@ -482,9 +482,11 @@ function AdminPage() {
   const remove = async (endpoint, id) => { if (!window.confirm('Delete this item? This action may not be reversible.')) return; try { await api(`${endpoint}/${id}`, { method: 'DELETE' }); setMessage('Item deleted.'); load(tab); } catch (error) { setMessage(error.message); } };
   const permissionByTab = { products: 'products.view', 'panel-live': 'home.live.view', 'panel-flip': 'home.flip.view', 'panel-planner': 'home.planner.view', categories: 'home.categories.view', advertisements: 'ads.view', tickers: 'ads.view', media: 'media.manage', orders: 'orders.view', enquiries: 'enquiries.view', bookings: 'bookings.manage', payments: 'payments.view', users: 'users.manage', 'audit-logs': 'users.manage', settings: 'settings.manage', services: 'settings.manage', mail: 'mail.view' };
   const permittedTabs = ADMIN_TABS.filter(([id]) => id === 'overview' || has(permissionByTab[id] || 'reports.view'));
+  const refreshMailUnread=async()=>{try{const result=await api('/admin/mail/messages?mailbox='+encodeURIComponent('admin@rashidgolo.co.ke')+'&folder=inbox&limit=1');setMailUnread(Number(result.unread)||0);}catch{}};
+  useEffect(()=>{if(!me||!has('mail.view'))return;let active=true;const poll=async()=>{try{const result=await api('/admin/mail/messages?mailbox='+encodeURIComponent('admin@rashidgolo.co.ke')+'&folder=inbox&limit=1');if(active)setMailUnread(Number(result.unread)||0);}catch{}};poll();const timer=window.setInterval(poll,30000);return()=>{active=false;window.clearInterval(timer);};},[me]);
   const panelTabs=[['panel-live','Live banner 1'],['panel-flip','Flip banner 2'],['panel-planner','Plan your shop 3']].filter(([id])=>has(permissionByTab[id]));
   if (!me) return <main className="login-page"><section className="login-card"><p role="status">{message || 'Verifying staff access…'}</p>{message && <><button className="button button-orange" onClick={()=>load(tab)}>Try again</button><Link to="/">Back to shopping</Link></>}</section></main>;
-  return <main className="admin-shell"><Seo title="Administration | Rashid Golo" path="/admin/dashboard"/><aside className="admin-sidebar"><Link className="brand" to="/"><span className="brand-logo brand-logo-placeholder" aria-label="Business logo not supplied">Logo</span><span>Rashid Golo<small>ADMIN</small></span></Link><div className="admin-user"><span>{me?.name?.slice(0,1) || 'R'}</span><div><b>{me?.name || 'Staff'}</b><small>{me?.role || 'Loading account'}</small></div></div><nav>{permittedTabs.map(([id, label]) => <div key={id}><button className={tab === id ? 'active' : ''} onClick={() => {setTab(id);if(id==='advertisements')setAdOpen(v=>!v);}}>{label}{id==='mail'&&mailUnread>0?' · '+mailUnread:''}</button>{id==='advertisements'&&panelTabs.length>0&&<><button type="button" aria-expanded={adOpen} onClick={()=>setAdOpen(v=>!v)}>{adOpen?'Hide banner options':'Show banner options'} ▾</button>{adOpen&&<div style={{paddingLeft:12}}>{panelTabs.map(([key,name])=><button key={key} className={tab===key?'active':''} onClick={()=>setTab(key)}>{name}</button>)}</div>}</>}</div>)}</nav><button className="admin-logout" onClick={logout}>Sign out</button></aside><section className="admin-main"><header className="admin-topbar"><div><span className="eyebrow">Management workspace</span><h1>{ADMIN_TABS.find(([id]) => id === tab)?.[1]||panelTabs.find(([id])=>id===tab)?.[1]}</h1></div><Link className="button button-outline" to="/" target="_blank">View website <ArrowUpRight size={15}/></Link></header>{message && <div className="admin-message">{message}</div>}{busy ? <div className="admin-loading">Loading administration data…</div> : tab === 'overview' ? <div className="admin-content"><div className="stats-grid">{[['Products', counts.products || 0], ['Active products', counts.activeProducts || 0], ['Featured', counts.featured || 0], ['New enquiries', counts.newEnquiries || 0], ['Enquiries', counts.enquiries || 0], ['Quote orders', counts.orders || 0], ['Booking requests', counts.bookings || 0], ['Active ads', counts.ads || 0], ['WhatsApp clicks', counts.whatsappClicks || 0], ['Call clicks', counts.callClicks || 0], ['Payment records', counts.payments || 0], ['Tracked events · 30 days', counts.events30d || 0]].map(([label, value]) => <div className="stat-card" key={label}><span>{label}</span><b>{value}</b></div>)}</div><div className="admin-panel"><h2>Recent enquiries</h2><DataTable items={counts.recentEnquiries || []} fields={['name', 'phone', 'product', 'status']} empty="No enquiries yet." /></div><p className="admin-disclaimer">Activity metrics count tracked website events. They are not confirmed sales.</p></div> : tab === 'mail' ? <AdminMail onUnreadChange={setMailUnread}/> : tab.startsWith('panel-') ? <HomePanelEditor panel={({'panel-live':'liveBanner','panel-flip':'flipBanner','panel-planner':'shopPlanner'})[tab]} config={data[0] || {}} products={panelProducts} categories={categories} has={has} /> : <AdminEditor tab={tab} items={data} categories={categories} save={save} remove={remove} has={has} />}</section></main>;
+  return <main className="admin-shell"><Seo title="Administration | Rashid Golo" path="/admin/dashboard"/><aside className="admin-sidebar"><Link className="brand" to="/"><span className="brand-logo brand-logo-placeholder" aria-label="Business logo not supplied">Logo</span><span>Rashid Golo<small>ADMIN</small></span></Link><div className="admin-user"><span>{me?.name?.slice(0,1) || 'R'}</span><div><b>{me?.name || 'Staff'}</b><small>{me?.role || 'Loading account'}</small></div></div><nav>{permittedTabs.map(([id, label]) => <div key={id}><button className={tab === id ? 'active' : ''} onClick={() => {setTab(id);if(id==='advertisements')setAdOpen(v=>!v);}}>{label}{id==='mail'&&mailUnread>0&&<span className="admin-mail-unread-dot" role="status" aria-label={mailUnread+' unread mail'} title={mailUnread+' unread mail'}/>}</button>{id==='advertisements'&&panelTabs.length>0&&<><button type="button" aria-expanded={adOpen} onClick={()=>setAdOpen(v=>!v)}>{adOpen?'Hide banner options':'Show banner options'} ▾</button>{adOpen&&<div style={{paddingLeft:12}}>{panelTabs.map(([key,name])=><button key={key} className={tab===key?'active':''} onClick={()=>setTab(key)}>{name}</button>)}</div>}</>}</div>)}</nav><button className="admin-logout" onClick={logout}>Sign out</button></aside><section className="admin-main"><header className="admin-topbar"><div><span className="eyebrow">Management workspace</span><h1>{ADMIN_TABS.find(([id]) => id === tab)?.[1]||panelTabs.find(([id])=>id===tab)?.[1]}</h1></div><Link className="button button-outline" to="/" target="_blank">View website <ArrowUpRight size={15}/></Link></header>{message && <div className="admin-message">{message}</div>}{busy ? <div className="admin-loading">Loading administration data…</div> : tab === 'overview' ? <div className="admin-content"><div className="stats-grid">{[['Products', counts.products || 0], ['Active products', counts.activeProducts || 0], ['Featured', counts.featured || 0], ['New enquiries', counts.newEnquiries || 0], ['Enquiries', counts.enquiries || 0], ['Quote orders', counts.orders || 0], ['Booking requests', counts.bookings || 0], ['Active ads', counts.ads || 0], ['WhatsApp clicks', counts.whatsappClicks || 0], ['Call clicks', counts.callClicks || 0], ['Payment records', counts.payments || 0], ['Tracked events · 30 days', counts.events30d || 0]].map(([label, value]) => <div className="stat-card" key={label}><span>{label}</span><b>{value}</b></div>)}</div><div className="admin-panel"><h2>Recent enquiries</h2><DataTable items={counts.recentEnquiries || []} fields={['name', 'phone', 'product', 'status']} empty="No enquiries yet." /></div><p className="admin-disclaimer">Activity metrics count tracked website events. They are not confirmed sales.</p></div> : tab === 'mail' ? <AdminMail onMailActivity={refreshMailUnread}/> : tab.startsWith('panel-') ? <HomePanelEditor panel={({'panel-live':'liveBanner','panel-flip':'flipBanner','panel-planner':'shopPlanner'})[tab]} config={data[0] || {}} products={panelProducts} categories={categories} has={has} /> : <AdminEditor tab={tab} items={data} categories={categories} save={save} remove={remove} has={has} />}</section></main>;
 }
 
 
