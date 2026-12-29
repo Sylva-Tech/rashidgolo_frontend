@@ -46,8 +46,8 @@ function AccountMenuLinks() {
  return user?<><Link to="/account">My account · {user.name}</Link>{user.role && user.role!=='customer' && <Link to="/admin/dashboard">Staff dashboard</Link>}<button type="button" className="account-menu-action" onClick={signOut}>Sign out</button></>:<><Link to="/login">Sign in</Link></>;
 }
 
-function MovingStrip({gold=false}){
- const items=gold?[['Explore barber and salon equipment','Shop now','/products'],['Flexible payments for your shop','See payment plan','/lipa-mdogo-mdogo'],['Find your showroom','Visit us','/contact']]:[['Wholesale & Retail'],['Countrywide Delivery'],['Lipa Mdogo Mdogo'],['Visit us on Moi Avenue']];
+function MovingStrip({gold=false,ticker=[]}){
+ const items=gold?[['Explore barber and salon equipment','Shop now','/products'],['Flexible payments for your shop','See payment plan','/lipa-mdogo-mdogo'],['Find your showroom','Visit us','/contact'],...ticker.filter(x=>x.text).map(x=>[x.text,/^(\/|https:\/\/)/.test(x.url||'')?'Learn more':null,x.url])]:[['Wholesale & Retail'],['Countrywide Delivery'],['Lipa Mdogo Mdogo'],['Visit us on Moi Avenue']];
  return <div className={'rg-strip '+(gold?'rg-gold':'rg-dark-strip')} aria-label={gold?'Store offers':'Store services'}><div className="rg-track">{[0,1].map(i=><div className="rg-strip-group" key={i} aria-hidden={i===1||undefined}>{items.map(([text,label,url])=><span key={text}>{text}{label&&<> · <Link tabIndex={i===1?-1:undefined} to={url}>{label}</Link></>}</span>)}</div>)}</div></div>;
 }
 function Header({ticker,settings,categories=[]}) {
@@ -66,9 +66,8 @@ function Header({ticker,settings,categories=[]}) {
  <nav className="rg-nav" aria-label="Main navigation"><NavLink to="/">Home</NavLink><NavLink to="/contact">Support</NavLink></nav>
  <Link className="rg-account" to={user?'/account':'/login'} aria-label={user?'My account: '+first:'Sign in'}><UserRound size={22}/><span>{first}</span></Link>
  <Link className="rg-cart" to="/cart" aria-label={'Cart, '+count+' items'}><ShoppingCart size={23}/><span>Cart</span><b>{count}</b></Link>
- </div></header><MovingStrip gold/>
+ </div></header><MovingStrip gold ticker={ticker||[]}/>
  {open&&<div className="rg-overlay" onClick={close}><nav id="rg-mobile-drawer" className="rg-drawer" aria-label="Mobile navigation" onClick={e=>e.stopPropagation()}><div className="rg-drawer-top"><strong>Menu</strong><button type="button" onClick={close} aria-label="Close menu"><X/></button></div><NavLink to="/" onClick={close}>Home</NavLink><details><summary>Categories</summary>{categories.map(c=><Link key={c._id||c.slug} to={'/categories/'+c.slug} onClick={close}>{c.name}</Link>)}<Link to="/products" onClick={close}>All categories</Link></details><NavLink to="/products" onClick={close}>Products</NavLink><NavLink to="/services" onClick={close}>Services</NavLink><details><summary>Company</summary><Link to="/about" onClick={close}>About us</Link><Link to="/lipa-mdogo-mdogo" onClick={close}>Lipa Mdogo Mdogo</Link><Link to="/privacy-policy" onClick={close}>Privacy policy</Link><Link to="/terms-and-conditions" onClick={close}>Terms and conditions</Link></details><NavLink to="/contact" onClick={close}>Support</NavLink></nav></div>}
- {ticker?.length>0&&<div className="sr-only">{ticker.map(x=>x.text).join('. ')}</div>}
  </>;
 }
 
