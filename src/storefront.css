@@ -828,3 +828,26 @@
 .public-site .home-sections .products-section .product-card .product-name{color:#111}
 .public-site .home-sections .products-section .product-card .product-name:hover{color:#674400}
 .public-site .home-sections .products-section .save-product{color:#292929}
+
+/* Featured product cards use a dark surface: set both the card and info panel explicitly. */
+.public-site .home-sections .products-section .product-card,
+.public-site .home-sections .products-section .product-card-info {
+  background:#1b1b1b;
+  color:#fff;
+}
+.public-site .home-sections .products-section .product-card {border-color:#777;}
+.public-site .home-sections .products-section .product-card .product-name {color:#fff;font-weight:800;}
+.public-site .home-sections .products-section .product-card .product-name:hover {color:#f5d66d;}
+.public-site .home-sections .products-section .product-brand-label {color:#f5d66d;font-weight:800;}
+.public-site .home-sections .products-section .product-card-description {color:#e2e2e2;font-weight:500;}
+.public-site .home-sections .products-section .shop-price,
+.public-site .home-sections .products-section .shop-price>strong {color:#f5d66d;font-weight:800;}
+.public-site .home-sections .products-section .shop-price del {color:#ffb4ad;}
+.public-site .home-sections .products-section .save-product {color:#f2f2f2;font-weight:600;}
+.public-site .home-sections .products-section .section-heading h2 {color:#fff;background:transparent;}
+.public-site .home-sections .products-section .section-heading p {color:#e2e2e2;background:transparent;}
+.public-site .home-sections .products-section .section-heading .eyebrow,
+.public-site .home-sections .products-section .section-heading .text-link {color:#f5d66d;}
+.public-site .home-sections .products-section .shop-add {background:#b64b00;border-color:#b64b00;color:#fff;}
+.public-site .home-sections .products-section .shop-whatsapp {background:#fff;border-color:#168344;color:#126536;}
+.public-site .home-sections .products-section :is(a,button):focus-visible {outline-color:#f5d66d;}
