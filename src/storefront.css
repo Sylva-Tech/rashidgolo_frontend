@@ -794,3 +794,14 @@
 .public-site .home-market-layout-three .rg-flip-caption b,
 .public-site .home-market-layout-three .rg-flip-front .rg-unpriced {color:#171717;font-weight:700}
 .public-site .home-market-layout-three .rg-flip-caption small {color:#4b463d}
+
+
+/* Featured products: explicit foregrounds for every text element. */
+.public-site .home-sections .products-section .product-card { background:#fff; color:#171717; }
+.public-site .home-sections .products-section .product-card .product-name { color:#171717; }
+.public-site .home-sections .products-section .product-card-description { color:#3f3f3f; }
+.public-site .home-sections .products-section .product-brand-label,
+.public-site .home-sections .products-section .save-product { color:#454545; }
+.public-site .home-sections .products-section .shop-price { color:#222; }
+.public-site .home-sections .products-section .shop-price strong { color:#805600; }
+.public-site .home-sections .products-section .shop-price del { color:#b91c1c; }
