@@ -137,3 +137,5 @@
 .secure-mail-recipients input{accent-color:#a87920}
 .secure-mail-decrypted-body{padding:18px;margin-top:14px;border:1px solid #e5e1d8;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;min-height:130px}
 @media(max-width:650px){.secure-mail-status{align-items:flex-start;flex-direction:column}.secure-mail-warning{font-size:.8rem}.secure-mail-panel .admin-mail-compose-head{align-items:flex-start;flex-direction:column}}
+
+.secure-mail-fingerprint{display:block;margin-top:4px;color:#6b5a2b;font-size:.72rem;font-weight:600;overflow-wrap:anywhere;letter-spacing:.02em}
