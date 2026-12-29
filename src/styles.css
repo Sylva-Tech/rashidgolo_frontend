@@ -91,3 +91,23 @@
   .admin-topbar > .button { align-self: flex-start; }
   .login-card { padding: 21px 16px; }
 }
+
+
+/* Mobile administration: provide a visible section picker and keep content on-screen. */
+.admin-mobile-nav{display:none}
+.admin-shell{width:100%;max-width:100%;overflow-x:clip}
+.admin-main{min-width:0;min-height:100vh;background:#f1f0ed}
+.admin-sidebar nav{min-width:0}
+.admin-content,.admin-panel,.admin-topbar{min-width:0}
+@media(max-width:520px){
+  .admin-mobile-nav{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding:9px 12px;background:#24231f;color:#f4f2ed;border-bottom:1px solid #484337}
+  .admin-mobile-nav>span{font-size:.76rem;font-weight:700;white-space:nowrap}
+  .admin-mobile-nav select{width:100%;min-width:0;min-height:42px;padding:8px 34px 8px 10px;border:1px solid #b28b35;border-radius:5px;background:#fff;color:#222;font:inherit;font-size:.82rem}
+  .admin-sidebar nav{display:none}
+  .admin-sidebar{position:relative;top:auto;z-index:20;box-shadow:none}
+  .admin-main{width:100%;min-height:calc(100svh - 105px);overflow-x:clip;background:#f1f0ed}
+  .admin-content{width:100%;padding:12px;background:#f1f0ed;color:#222}
+  .admin-panel,.stat-card{background:#fff;color:#222}
+  .admin-message{overflow-wrap:anywhere}
+  .admin-subnav{display:none}
+}
