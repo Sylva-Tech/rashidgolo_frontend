@@ -769,3 +769,12 @@
  .public-site .home-banner-indicators button:focus-visible{outline:2px solid #26834b;outline-offset:1px;border-radius:5px}
  .public-site .home-banner-motion{border:0;background:transparent;color:#28673f;font-size:.75rem;font-weight:700;padding:10px 4px;cursor:pointer}
 }
+
+
+.public-site .home-market-layout-three .rg-banner-price{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.82rem;line-height:1.4}
+.public-site .home-market-layout-three .rg-banner-price strong{color:#f3d174;font-weight:800}
+.public-site .home-market-layout-three .rg-banner-price del{color:#ff8585;text-decoration-color:#ff8585}
+.public-site .home-market-layout-three .rg-banner-price small{color:#ff8585;font-weight:800}
+.public-site .home-market-layout-three .rg-flip-front .rg-banner-price strong{color:#805b12}
+.public-site .home-market-layout-three .rg-flip-front .rg-banner-price del,.public-site .home-market-layout-three .rg-flip-front .rg-banner-price small{color:#b91c1c}
+.public-site .home-market-layout-three .rg-unpriced{font-size:.78rem;color:inherit}
