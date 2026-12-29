@@ -20,8 +20,8 @@ const SHOWROOM_ADDRESS = 'Popman House, Nyakach Lane, Moi Avenue, Nairobi CBD';
 const SHOWROOM_PIN = '-1.281192,36.8219642';
 const SHOWROOM_PLACE_ID = 'ChIJu8vjdiMRLxgROhfIms8KR24';
 const FALLBACK_PRODUCTS = PLACEHOLDER_CATEGORIES.map((category, index) => ({
-  _id: `local-${index}`, name: category.replace(/ and .*/, ''), slug: category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), category: { name: category, slug: category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '') },
-  shortDescription: 'Contact us to ask about current products in this category.', priceOnRequest: true, price: null, images: [], availability: 'unknown', featured: index < 3, status: 'published'
+  _id: `local-${index}`, name: category, slug: category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), category: { name: category, slug: category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '') },
+  shortDescription: ({'Barber chairs and jumbo seats':'Durable, comfortable seating for modern barbershops.','Salon styling chairs':'Comfortable, stylish chairs designed for everyday salon use.','Shampoo and backwash units':'Professional shampoo and backwash equipment for your salon.'})[category] || 'Contact us for product details and availability.', priceOnRequest: true, price: null, images: [], availability: 'unknown', featured: index < 3, status: 'published'
 }));
 const WA_LINK = (text = 'Hello Rashid Golo, I would like to enquire about your products.') => `https://wa.me/${currentWhatsApp}?text=${encodeURIComponent(text)}`;
 const CALL_LINK = () => `tel:${currentPhone}`;
@@ -101,6 +101,10 @@ function ProductPrice({product}) {
  return <div className="shop-price">{known&&<strong>{money(price)}</strong>}{discount>0&&<div><del>{money(original)}</del> <span className="shop-discount">-{discount}%</span></div>}</div>;
 }
 function ProductCard({ product }) {
+  const featuredDescriptions = {"barber-chairs-and-jumbo-seats":"Durable, comfortable seating for modern barbershops.","salon-styling-chairs":"Comfortable, stylish chairs designed for everyday salon use.","shampoo-and-backwash-units":"Professional shampoo and backwash equipment for your salon."};
+  const categoryKey = product.category?.slug || '';
+  const genericDescription = /^Contact us to ask about current/i.test(product.shortDescription || '');
+  const cardDescription = genericDescription && featuredDescriptions[categoryKey] ? featuredDescriptions[categoryKey] : product.shortDescription;
   const image = product.images?.find((item) => item.isPrimary) || product.images?.[0];
   const { addItem } = useCart();
   const navigate=useNavigate(),[saved,setSaved]=useState(false),[saveError,setSaveError]=useState('');
@@ -110,7 +114,7 @@ function ProductCard({ product }) {
       {image?.url ? <img src={image.url} alt={image.alt || `${product.name} at Rashid Golo Beauty Company, Nairobi`} loading="lazy" /> : <div className="image-placeholder"><Scissors size={35} strokeWidth={1.15} /><span>Photo coming soon</span></div>}
       {product.featured && <span className="image-tag">Featured</span>}
     </Link>
-    <div className="product-card-info">{product.brand&&<div className="product-brand-label">{product.brand}</div>}<Link to={`/products/${product.slug}`} className="product-name">{product.name}</Link>{(product.shortDescription||product.keyFeatures?.length>0)&&<p className="product-card-description">{product.shortDescription||product.keyFeatures.slice(0,2).join(' · ')}</p>}<ProductPrice product={product}/><button type="button" className="save-product" aria-pressed={saved} onClick={toggleSaved}>{saved?'♥ Saved':'♡ Save product'}</button>{saveError&&<p role="alert">{saveError}</p>}<div className="shop-actions"><button className="button shop-add" type="button" disabled={product.availability === 'unavailable'} onClick={()=>addItem(product)}><ShoppingCart size={16}/> {product.availability === 'unavailable'?'Out of stock':'Add to cart'}</button><a className="button shop-whatsapp" href={WA_LINK(`Hello Rashid Golo, I would like to enquire about ${product.name}.`)} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Order via WhatsApp</a></div></div>
+    <div className="product-card-info">{product.brand&&<div className="product-brand-label">{product.brand}</div>}<Link to={`/products/${product.slug}`} className="product-name">{product.name}</Link>{(product.shortDescription||product.keyFeatures?.length>0)&&<p className="product-card-description">{cardDescription||product.keyFeatures.slice(0,2).join(' · ')}</p>}<ProductPrice product={product}/><button type="button" className="save-product" aria-pressed={saved} onClick={toggleSaved}>{saved?'♥ Saved':'♡ Save product'}</button>{saveError&&<p role="alert">{saveError}</p>}<div className="shop-actions"><button className="button shop-add" type="button" disabled={product.availability === 'unavailable'} onClick={()=>addItem(product)}><ShoppingCart size={16}/> {product.availability === 'unavailable'?'Out of stock':'Add to cart'}</button><a className="button shop-whatsapp" href={WA_LINK(`Hello Rashid Golo, I would like to enquire about ${product.name}.`)} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Order via WhatsApp</a></div></div>
   </article>;
 }
 
@@ -237,7 +241,7 @@ function HomePage({ products, categories, services, ads, settings, loading }) {
    <article><Clock3/><div><b>Lipa Mdogo Mdogo</b><small>Ask about the 10% deposit plan</small></div></article>
    <article><MapPin/><div><b>Visit our showroom</b><small>Popman House, Moi Avenue</small></div></article>
   </div></section>}
-  {sectionVisible('featured')&&<section className="section products-section" style={{order:sectionOrder('featured')}}><div className="container"><SectionHeading eyebrow="Selected for you" title="Featured products" subtitle="Explore selected barber, salon and spa equipment. Contact us to confirm availability and pricing." link="Browse catalogue"/><ProductGrid products={featured.length?featured:spotlight.slice(0,4)} loading={loading}/></div></section>}
+  {sectionVisible('featured')&&<section className="section products-section" style={{order:sectionOrder('featured')}}><div className="container"><SectionHeading eyebrow="Selected for you" title="Featured Products" subtitle="Explore our selected barber, salon and spa equipment. Contact us for current prices and availability." link="Browse catalogue"/><ProductGrid products={featured.length?featured:spotlight.slice(0,4)} loading={loading}/></div></section>}
   <AdPlacement ads={ads} placement="catalogue"/>
   {sectionVisible('payment')&&<section className="promotion-band" style={{order:sectionOrder('payment')}}><div className="container promotion-content"><div><span className="eyebrow">A payment option to ask about</span><h2>Start with a 10% deposit.</h2><p>Then {settings?.paymentPlan?.dailyPayment||'KSh 300 per day'}. {settings?.paymentPlan?.note||'Ask us for full terms.'}</p></div><Link className="button button-orange" to="/lipa-mdogo-mdogo">Explore Lipa Mdogo Mdogo <ArrowRight size={16}/></Link></div></section>}
   <AdPlacement ads={ads} placement="services"/>
