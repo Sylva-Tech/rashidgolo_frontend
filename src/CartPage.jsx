@@ -1,14 +1,20 @@
 import { useState } from 'react';
+import { countyOptions, constituencyOptions, wardOptions } from 'kenya-regions';
 import { Link } from 'react-router';
 import { ArrowRight, Minus, Plus, ShoppingCart, Trash2, MessageCircle, MapPin, Truck } from 'lucide-react';
 import { Seo } from './Seo.jsx';
 
 const WHATSAPP_NUMBER = String(import.meta.env.VITE_WHATSAPP_NUMBER || '+254102219894').replace(/\\D/g, '');
-const KENYAN_COUNTIES = ["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
 
 export default function CartPage({ cart }) {
   const { items, setQuantity, removeItem, clearCart } = cart;
   const [delivery, setDelivery] = useState({ name: '', phone: '', email: '', county: '', constituency: '', ward: '', location: '', sublocation: '', village: '', landmark: '', note: '' });
+  const counties = countyOptions();
+  const constituencies = delivery.county ? constituencyOptions({ county: Number(delivery.county) }) : [];
+  const wards = delivery.constituency ? wardOptions({ constituency: Number(delivery.constituency) }) : [];
+  const selectedCounty = counties.find((option) => option.value === delivery.county)?.label || delivery.county;
+  const selectedConstituency = constituencies.find((option) => option.value === delivery.constituency)?.label || delivery.constituency;
+  const selectedWard = wards.find((option) => option.value === delivery.ward)?.label || delivery.ward;
   const itemCount = items.reduce((total, item) => total + item.quantity, 0);
   const allPricesKnown = items.length > 0 && items.every((item) => !item.priceOnRequest && item.price != null);
   const knownTotal = allPricesKnown ? items.reduce((total, item) => total + Number(item.price) * item.quantity, 0) : null;
@@ -37,9 +43,9 @@ export default function CartPage({ cart }) {
       `Email: ${delivery.email || 'Not provided'}`,
       '',
       'DELIVERY ADDRESS',
-      `County: ${delivery.county}`,
-      `Constituency: ${delivery.constituency}`,
-      `Ward: ${delivery.ward}`,
+      `County: ${selectedCounty}`,
+      `Constituency: ${selectedConstituency}`,
+      `Ward: ${selectedWard}`,
       `Location: ${delivery.location}`,
       `Sublocation: ${delivery.sublocation}`,
       `Village/Estate: ${delivery.village || 'Not provided'}`,
@@ -86,9 +92,9 @@ export default function CartPage({ cart }) {
                   <label>Full name<input value={delivery.name} onChange={update('name')} autoComplete="name" required maxLength="100" placeholder="Customer name"/></label>
                   <label>Phone number<input value={delivery.phone} onChange={update('phone')} autoComplete="tel" type="tel" required maxLength="30" placeholder="+254…"/></label>
                   <label>Email address <span>(optional)</span><input value={delivery.email} onChange={update('email')} autoComplete="email" type="email" maxLength="150" placeholder="you@example.com"/></label>
-                  <label className="delivery-wide">County<select value={delivery.county} onChange={event=>setDelivery(current=>({...current,county:event.target.value,constituency:'',ward:'',location:'',sublocation:'',village:''}))} required><option value="">Select county</option>{KENYAN_COUNTIES.map(county=><option key={county} value={county}>{county} County</option>)}</select></label>
-                  <label>Constituency<input value={delivery.constituency} onChange={update('constituency')} required disabled={!delivery.county} placeholder="Enter constituency"/></label>
-                  <label>Ward<input value={delivery.ward} onChange={update('ward')} required disabled={!delivery.constituency.trim()} placeholder="Enter ward"/></label>
+                  <label className="delivery-wide">County<select value={delivery.county} onChange={event=>setDelivery(current=>({...current,county:event.target.value,constituency:'',ward:'',location:'',sublocation:'',village:''}))} required><option value="">Select county</option>{counties.map(option=><option key={option.value} value={option.value}>{option.label} County</option>)}</select></label>
+                  <label>Constituency<select value={delivery.constituency} onChange={event=>setDelivery(current=>({...current,constituency:event.target.value,ward:'',location:'',sublocation:'',village:''}))} required disabled={!delivery.county}><option value="">Select constituency</option>{constituencies.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+                  <label>Ward<select value={delivery.ward} onChange={event=>setDelivery(current=>({...current,ward:event.target.value,location:'',sublocation:'',village:''}))} required disabled={!delivery.constituency}><option value="">Select ward</option>{wards.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
                   <label>Location<input value={delivery.location} onChange={update('location')} required disabled={!delivery.ward.trim()} placeholder="Enter location"/></label>
                   <label>Sublocation<input value={delivery.sublocation} onChange={update('sublocation')} required disabled={!delivery.location.trim()} placeholder="Enter sublocation"/></label>
                   <label>Village / Estate <span>(optional)</span><input value={delivery.village} onChange={update('village')} disabled={!delivery.sublocation.trim()} placeholder="Village, estate or neighbourhood"/></label>
