@@ -397,6 +397,9 @@ function AdminMail({ onMailActivity }) {
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState('');
   const [error,setError]=useState('');
+  const [signerName,setSignerName]=useState('');
+  const [designation,setDesignation]=useState('');
+  const [signature,setSignature]=useState('');
   const refresh=async()=>{
     try {
       const [boxResult,listResult]=await Promise.all([
@@ -436,13 +439,27 @@ function AdminMail({ onMailActivity }) {
     event.preventDefault();setBusy(true);setError('');setNotice('');
     try{
       const form=event.currentTarget,values=Object.fromEntries(new FormData(form));
-      const result=await api('/admin/mail/send',{method:'POST',body:JSON.stringify({...values,mailbox,cc:values.cc?values.cc.split(',').map(x=>x.trim()).filter(Boolean):[],bcc:values.bcc?values.bcc.split(',').map(x=>x.trim()).filter(Boolean):[]})});
+      const bodyText=String(values.text||'').trim();
+      const signatureText=['Regards,',signerName.trim(),designation.trim()].filter(Boolean).join('\n');
+      const text=[bodyText,signatureText].filter(Boolean).join('\n\n');
+      const safe=(value)=>String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      const html='<div style="font-family:Arial,sans-serif;color:#222;line-height:1.6;white-space:pre-wrap">'+safe(bodyText).replace(/\n/g,'<br>')+'</div><br><div style="font-family:Arial,sans-serif;color:#222"><p style="margin:0 0 8px">Regards,</p>'+(signature.trim()?'<div style="font-family:cursive;font-style:italic;font-size:25px;color:#292929">'+safe(signature.trim())+'</div>':'')+'<strong>'+safe(signerName.trim())+'</strong><br><span>'+safe(designation.trim())+'</span><br><img src="https://res.cloudinary.com/wqun27do/image/upload/v1798523930/WhatsApp_Image_2026-12-28_at_22.36.17.jpg" alt="Rashid Golo Beauty Company" width="112" style="display:block;width:112px;max-width:112px;height:auto;margin-top:9px"></div>';
+      const result=await api('/admin/mail/send',{method:'POST',body:JSON.stringify({...values,mailbox,text,html,cc:values.cc?values.cc.split(',').map(x=>x.trim()).filter(Boolean):[],bcc:values.bcc?values.bcc.split(',').map(x=>x.trim()).filter(Boolean):[]})});
       setCompose(false);setFolder('sent');setNotice(result.message||'Email sent.');refresh();
     }catch(e){setError(e.message||'Unable to send email.');}
     finally{setBusy(false);}
   };
   const restore=async(id)=>{try{await api('/admin/mail/messages/'+id+'/restore',{method:'POST'});setSelected(null);refresh();onMailActivity?.();}catch(e){setError(e.message);}};
   const allVisibleSelected=items.length>0&&items.every(item=>selectedIds.includes(item._id));
+  const exportMessage=(format)=>{
+    if(!selected)return;
+    const escape=(value)=>String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const body=selected.html||'<pre style="white-space:pre-wrap;font-family:Arial,sans-serif">'+escape(selected.text||'')+'</pre>';
+    const html='<!doctype html><html><head><meta charset="utf-8"><title>'+escape(selected.subject||'Email')+'</title><style>body{font:12pt Arial,sans-serif;color:#222;margin:36px}h1{font-size:18pt}p{margin:6px 0}.meta{border-bottom:1px solid #ddd;padding-bottom:14px;margin-bottom:20px}</style></head><body><h1>'+escape(selected.subject||'(no subject)')+'</h1><div class="meta"><p><b>From:</b> '+escape(selected.from)+'</p><p><b>To:</b> '+escape((selected.to||[]).join(', '))+'</p><p><b>Date:</b> '+escape(new Date(selected.receivedAt||selected.sentAt||selected.createdAt).toLocaleString())+'</p></div>'+body+'</body></html>';
+    const filename=(selected.subject||'email').replace(/[^a-z0-9-_]+/gi,'-').slice(0,60)||'email';
+    if(format==='word'){const blob=new Blob(['\ufeff',html],{type:'application/msword'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename+'.doc';a.click();URL.revokeObjectURL(url);}
+    else {const win=window.open('','_blank');if(!win){setError('Allow pop-ups to print or save this email as PDF.');return;}win.document.open();win.document.write(html);win.document.close();win.focus();win.onload=()=>win.print();}
+  };
   return <div className="admin-mail">
     <div className="admin-mail-toolbar">
       <label>Mailbox<select value={mailbox} onChange={e=>{setMailbox(e.target.value);setSelected(null);setSelectedIds([]);}}>{mailboxes.map(box=><option key={box.address} value={box.address}>{box.address}</option>)}</select></label>
@@ -461,9 +478,16 @@ function AdminMail({ onMailActivity }) {
       <label>BCC (comma separated)<input name="bcc" placeholder="Optional"/></label>
       <label>Subject<input name="subject" required maxLength="998"/></label>
       <label>Message<textarea name="text" rows="9" required maxLength="100000"/></label>
+      <section className="admin-mail-signature">
+        <h3>Email signature</h3><p>Your sign-off is added automatically to every message sent from this composer.</p>
+        <label>Full name<input value={signerName} onChange={e=>setSignerName(e.target.value)} required placeholder="Your name"/></label>
+        <label>Designation / job title<input value={designation} onChange={e=>setDesignation(e.target.value)} required placeholder="e.g. Sales Manager"/></label>
+        <label>Virtual signature (type your name)<input value={signature} onChange={e=>setSignature(e.target.value)} placeholder="Type your signature"/></label>
+        <div className="admin-mail-signature-preview"><span>Regards,</span><strong className="admin-mail-script">{signature||signerName||'Your signature'}</strong><b>{signerName||'Your name'}</b><small>{designation||'Your designation'}</small><img src="https://res.cloudinary.com/wqun27do/image/upload/v1798523930/WhatsApp_Image_2026-12-28_at_22.36.17.jpg" alt="Rashid Golo Beauty Company logo"/></div>
+      </section>
       <button className="button button-orange" disabled={busy}>{busy?'Sending…':'Send email'}</button>
     </form>:selected?<article className="admin-panel admin-mail-reading">
-      <div className="admin-mail-compose-head"><button className="button button-outline" onClick={()=>setSelected(null)}>← Back to messages</button><div className="admin-mail-actions">{folder==='trash'?<button className="button button-outline" onClick={()=>restore(selected._id)}>Restore</button>:<><button className="button button-outline" onClick={()=>move(selected._id,'archive')}>Archive</button><button className="button button-outline" onClick={()=>move(selected._id,'trash')}>Trash</button></>}</div></div>
+      <div className="admin-mail-compose-head"><button className="button button-outline" onClick={()=>setSelected(null)}>← Back to messages</button><div className="admin-mail-actions"><button type="button" className="button button-outline" onClick={()=>exportMessage('word')}>Download Word</button><button type="button" className="button button-outline" onClick={()=>exportMessage('pdf')}>Download PDF</button>{folder==='trash'?<button className="button button-outline" onClick={()=>restore(selected._id)}>Restore</button>:<><button className="button button-outline" onClick={()=>move(selected._id,'archive')}>Archive</button><button className="button button-outline" onClick={()=>move(selected._id,'trash')}>Trash</button></>}</div></div>
       <h2>{selected.subject||'(no subject)'}</h2><p><b>From:</b> {selected.from}</p><p><b>To:</b> {(selected.to||[]).join(', ')}</p>{selected.cc?.length>0&&<p><b>CC:</b> {selected.cc.join(', ')}</p>}
       <div className="admin-mail-body">{selected.text||''}{selected.html&&!selected.text&&<p>HTML email content is stored. Plain-text preview is unavailable.</p>}</div>
     </article>:<div className="admin-panel admin-mail-list">
@@ -479,7 +503,6 @@ function AdminMail({ onMailActivity }) {
     </div>}
   </div>;
 }
-
 const ADMIN_TABS = [ ['overview','Overview'], ['products','Products'], ['categories','Categories'], ['advertisements','Advertisements'], ['tickers','Ticker messages'], ['media','Media library'], ['services','Services'], ['orders','Quote orders'], ['enquiries','Enquiries'], ['bookings','Bookings'], ['payments','Payments'], ['users','Staff & roles'], ['audit-logs','Audit log'], ['settings','Website settings'], ['mail','Rashid Mail'] ];
 function AdminRouteGuard() {
   const location = useLocation();
