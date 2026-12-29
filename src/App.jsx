@@ -10,7 +10,7 @@ import CustomerPage from './CustomerPage.jsx';
 import './storefront.css';
 
 const RASHID_LOGO = 'https://res.cloudinary.com/wqun27do/image/upload/v1798523930/WhatsApp_Image_2026-12-28_at_22.36.17.jpg';
-const WA = '254208264705';
+const WA = String(import.meta.env.VITE_WHATSAPP_NUMBER || '+254102219894').replace(/\D/g, '');
 let currentWhatsApp = WA;
 let currentPhone = '+254208264705';
 const PLACEHOLDER_CATEGORIES = [
