@@ -919,3 +919,6 @@
 .admin-mail-folder.folder-spam{--mail-folder-color:#c2410c}
 .admin-mail-folder.folder-trash{--mail-folder-color:#dc2626}
 .admin-mail-folder.folder-archive{--mail-folder-color:#64748b}
+
+.admin-mail-folder{color:var(--mail-folder-color)}
+.admin-mail-folder.folder-sent{color:#334155}
