@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Bot, MessageCircle, Send, X } from 'lucide-react';
+import { Bot, Send, X } from 'lucide-react';
 
 const topics = [
   ['Sign in', '/login', 'Open the sign-in page. Enter your email and password. Never share your password in chat.'],
@@ -35,7 +35,7 @@ export default function Golo({ whatsappUrl }) {
       setMessages(current => [...current, { role: 'user', text }, { role: 'assistant', text: 'I can guide you through accounts, products, cart and WhatsApp orders. Choose a topic below or contact our team for personal assistance.' }]);
     }
   };
-  return <div className="golo-widget">
+  return <div className={'golo-widget' + (open ? ' is-open' : '')}>
     {open && <section className="golo-panel" id="golo-panel" aria-label="Golo shopping assistant">
       <header><Bot size={22}/><div><strong>Golo</strong><small>Shopping assistant</small></div><button type="button" aria-label="Close Golo" onClick={() => setOpen(false)}><X size={21}/></button></header>
       <div className="golo-messages" aria-live="polite">{messages.map((message, i) => <div key={i} className={'golo-message '+message.role}><p>{message.text}</p>{message.path && <Link to={message.path}>Open page →</Link>}</div>)}<div ref={end}/></div>
@@ -43,6 +43,6 @@ export default function Golo({ whatsappUrl }) {
       <form onSubmit={submit}><input value={input} onChange={e => setInput(e.target.value)} placeholder="Ask Golo…" aria-label="Ask Golo" maxLength={300}/><button type="submit" aria-label="Send message"><Send size={19}/></button></form>
       <a className="golo-human" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Need a person? Contact us on WhatsApp</a>
     </section>}
-    <button type="button" className="golo-toggle" aria-expanded={open} aria-controls={open ? 'golo-panel' : undefined} onClick={() => setOpen(value => !value)}>{open ? <X size={22}/> : <MessageCircle size={22}/>}<span>Golo · WhatsApp</span></button>
+    <button type="button" className="golo-toggle" aria-expanded={open} aria-controls={open ? 'golo-panel' : undefined} onClick={() => setOpen(value => !value)}>{open ? <X size={22}/> : <Bot size={22}/>}<span>Golo</span></button>
   </div>;
 }
