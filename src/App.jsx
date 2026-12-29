@@ -173,7 +173,7 @@ function ShopPlanner({ products = [], config = {} }) {
  const toggle=(p)=>{const id=p._id||p.slug;setChosen(v=>({...v,[id]:!v[id]}));};
  const send=()=>{const rows=selected.map(p=>p.name+' × '+(quantities[p._id||p.slug]||1)+' — '+(money(p.price)?money(Number(p.price)*(Number(quantities[p._id||p.slug]||1))):'Ask for price'));const message='Hello Rashid Golo, please help me plan my '+kind.toLowerCase()+' setup:\n'+rows.join('\n')+'\nPriced items subtotal: '+(money(pricedTotal)||'KSh 0')+'\nEstimated 10% deposit: '+(money(deposit)||'KSh 0')+'\nEstimated balance: '+(money(balance)||'KSh 0')+'\nEstimated repayment at KSh 300/day: '+(days===null?'awaiting final prices':days+' days')+'.\nPlease confirm availability, final prices and applicable terms.';window.open(WA_LINK(message),'_blank','noopener,noreferrer');};
  return <section className="rg-panel rg-planner-panel"><div className="rg-panel-heading"><span>BUILD YOUR SETUP</span><h2>Plan your shop</h2><p>Choose your business and equipment.</p></div>
- <div className="rg-kind-picker" role="group" aria-label="Business type">{['Barbershop','Salon','Spa'].map(k=><button type="button" key={k} className={kind===k?'active':''} aria-pressed={kind===k} onClick={()=>setKind(k)}>{k}</button>)}</div>
+ <label className="rg-kind-select-label" htmlFor="rg-business-kind">Choose your business type</label><div className="rg-kind-select-wrap"><select id="rg-business-kind" className="rg-kind-select" value={kind} onChange={e=>{setKind(e.target.value);setChosen({});}}><option value="Barbershop">Barbershop</option><option value="Salon">Salon</option><option value="Spa">Spa</option></select><ChevronDown aria-hidden="true"/></div>
  <div className="rg-plan-list">{suitable.length?suitable.map(p=>{const id=p._id||p.slug;return <div className="rg-plan-row" key={id}><label><input type="checkbox" checked={!!chosen[id]} onChange={()=>toggle(p)}/><span>{p.name}<small>{money(p.price)||'Ask for price'}</small></span></label>{chosen[id]&&<input aria-label={'Quantity for '+p.name} type="number" min="1" max="100" value={quantities[id]||1} onChange={e=>setQuantities(v=>({...v,[id]:Math.max(1,Math.min(100,Number(e.target.value)||1))}))}/>}</div>}) : <p>Published products will appear here.</p>}</div>
  <div className="rg-plan-summary"><div><span>Priced items subtotal</span><b>{money(pricedTotal)||'KSh 0'}</b></div><div><span>Estimated 10% deposit</span><b>{money(deposit)||'KSh 0'}</b></div><div><span>Estimated balance</span><b>{money(balance)||'KSh 0'}</b></div><div><span>At KSh 300 per day</span><b>{days===null?'Awaiting prices':days+' days'}</b></div><small>Estimate only. Unpriced items are excluded. Final prices, eligibility and terms must be confirmed by Rashid Golo.</small></div>
  <button className="button button-orange rg-plan-send" type="button" disabled={!selected.length} onClick={send}>Send my list on WhatsApp <MessageCircle size={16}/></button>
@@ -214,12 +214,9 @@ function HomePage({ products, categories, services, ads, settings, loading }) {
  <Seo title="Barber Chairs & Salon Equipment in Nairobi | Rashid Golo Beauty Company" description="Shop barber chairs, salon equipment and spa supplies at Rashid Golo Beauty Company on Moi Avenue, Nairobi. Wholesale, retail and countrywide delivery." path="/"/>
  <div className="home-sections">
   <section className="rg-home" style={{order:sectionOrder('hero')}}>
-   <div className="container home-market-layout">
+   <div className="container home-market-layout home-market-layout-three">
     <div className="home-banner-main">{ads.some(ad=>ad.placement==='home-hero'&&ad.desktopImage)?<HomeBannerCarousel ads={ads}/>:panelIsActive(live)&&<LiveProductPanel products={spotlight} config={live}/>}</div>
-    <div className="home-banner-side">
-     {ads.some(ad=>ad.placement==='home-hero'&&ad.desktopImage)&&panelIsActive(live)&&<LiveProductPanel products={spotlight} config={live}/>}
-     {panelIsActive(flip)&&<FlipProductPanel products={spotlight} config={flip}/>}
-    </div>
+    <div className="home-banner-discover">{panelIsActive(flip)&&<FlipProductPanel products={spotlight} config={flip}/>}</div>
     {panelIsActive(planner)&&<div className="home-planner"><ShopPlanner products={spotlight} config={planner}/></div>}
    </div>
   </section>
