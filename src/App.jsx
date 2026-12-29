@@ -46,30 +46,31 @@ function AccountMenuLinks() {
  return user?<><Link to="/account">My account · {user.name}</Link>{user.role && user.role!=='customer' && <Link to="/admin/dashboard">Staff dashboard</Link>}<button type="button" className="account-menu-action" onClick={signOut}>Sign out</button></>:<><Link to="/login">Sign in</Link></>;
 }
 
-function MovingStrip({gold=false}){const links=gold?[['Shop now','/products'],['See payment plan','/lipa-mdogo-mdogo']]:[['Wholesale and retail','/products'],['Countrywide delivery','/services'],['Lipa Mdogo Mdogo','/lipa-mdogo-mdogo'],['Visit us on Moi Avenue','/contact']];return <div className={'rg-strip '+(gold?'rg-gold':'')}><div className="rg-track">{[0,1].map(i=><div key={i} aria-hidden={i===1||undefined}>{links.map(([t,u])=><Link key={t} tabIndex={i===1?-1:undefined} to={u}>{t}</Link>)}</div>)}</div></div>}
-function Header({ ticker, settings }) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const [tickerPaused, setTickerPaused] = useState(false);
-  const { items } = useCart();
-  const cartCount = items.reduce((total, item) => total + item.quantity, 0);
-  const navigate = useNavigate();
-  const submit = (event) => { event.preventDefault(); navigate(`/products${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`); setOpen(false); };
-  return <>
-    <header className="header"><div className="container header-inner">
-      <Link className="brand" to="/" aria-label="Rashid Golo Beauty Company home">{settings?.logoUrl ? <img className="logo-image" src={settings.logoUrl} alt="Rashid Golo Beauty Company" /> : <span className="brand-logo brand-logo-placeholder" aria-label="Business logo not supplied">Logo</span>}<span>{settings?.businessName || 'Rashid Golo'}<small>BEAUTY COMPANY</small></span></Link>
-      <form className="header-search" onSubmit={submit}><Search size={17} /><input value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search products" placeholder="Search chairs, mirrors, clippers…" /><button aria-label="Submit search"><ArrowRight size={17} /></button></form>
-      <nav className={`nav ${open ? 'nav-open' : ''}`} aria-label="Main navigation">
-        {[['/', 'Home'], ['/products', 'Products'], ['/services', 'Services'], ['/lipa-mdogo-mdogo', 'Lipa Mdogo'], ['/contact', 'Contact'], ['/account', 'My Account']].map(([to, text]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{text}</NavLink>)}
-      </nav>
-      <a className="header-call" href={CALL_LINK()}><Phone size={15} /> <span>{settings?.localPhone || '0208 264 705'}</span></a>
-      <Link className="header-cart" to="/cart" aria-label={`View shopping cart with ${cartCount} items`}><ShoppingCart size={18}/><span>Cart</span><b>{cartCount}</b></Link>
-      <button className="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? <X /> : <Menu />}</button>
-    </div></header>
-    {ticker?.length > 0 && <div className={`ticker ${tickerPaused ? 'ticker-paused' : ''}`} style={{ '--ticker-bg': ticker[0].backgroundColor || '#221f17', '--ticker-fg': ticker[0].textColor || '#D4AF37', '--ticker-speed': `${Math.max(12, Math.min(180, Number(ticker[0].speedSeconds) || 48))}s` }} aria-label="Store announcements"><div className="ticker-track">{[...ticker, ...ticker].map((item, i) => <span key={`${item._id || item.text}-${i}`}>{item.url ? <a href={item.url} data-track-ticker="true">{item.text}</a> : item.text}<b aria-hidden="true">✦</b></span>)}</div><button className="ticker-toggle" aria-pressed={tickerPaused} onClick={() => setTickerPaused((value) => !value)}>{tickerPaused ? 'Resume' : 'Pause'}</button><span className="sr-only">{ticker.map((x) => x.text).join('. ')}</span></div>}
-  </>;
+function MovingStrip({gold=false}){
+ const items=gold?[['Explore barber and salon equipment','Shop now','/products'],['Flexible payments for your shop','See payment plan','/lipa-mdogo-mdogo'],['Find your showroom','Visit us','/contact']]:[['Wholesale & Retail'],['Countrywide Delivery'],['Lipa Mdogo Mdogo'],['Visit us on Moi Avenue']];
+ return <div className={'rg-strip '+(gold?'rg-gold':'rg-dark-strip')} aria-label={gold?'Store offers':'Store services'}><div className="rg-track">{[0,1].map(i=><div className="rg-strip-group" key={i} aria-hidden={i===1||undefined}>{items.map(([text,label,url])=><span key={text}>{text}{label&&<> · <Link tabIndex={i===1?-1:undefined} to={url}>{label}</Link></>}</span>)}</div>)}</div></div>;
 }
-
+function Header({ticker,settings,categories=[]}) {
+ const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[user,setUser]=useState(null);
+ const {items}=useCart(),navigate=useNavigate();
+ const count=items.reduce((n,item)=>n+item.quantity,0);
+ const close=()=>setOpen(false);
+ useEffect(()=>{let active=true;const refresh=()=>api('/auth/session').then(r=>{if(active)setUser(r.user||null);}).catch(()=>{if(active)setUser(null);});refresh();window.addEventListener('customer-session-change',refresh);return()=>{active=false;window.removeEventListener('customer-session-change',refresh);};},[]);
+ useEffect(()=>{if(!open)return;const onKey=e=>{if(e.key==='Escape')setOpen(false);};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[open]);
+ const submit=e=>{e.preventDefault();navigate('/products'+(query.trim()?'?q='+encodeURIComponent(query.trim()):''));close();};
+ const first=user?.name?.trim().split(/\s+/)[0]||'Sign in';
+ return <><MovingStrip/><header className="rg-header"><div className="container rg-row">
+ <button type="button" className="rg-toggle" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="rg-mobile-drawer" onClick={()=>setOpen(v=>!v)}><Menu size={23}/></button>
+ <Link className="brand" to="/" aria-label="Rashid Golo Beauty Company home" onClick={close}>{settings?.logoUrl?<img className="logo-image" src={settings.logoUrl} alt=""/>:<span className="brand-logo brand-logo-placeholder">RG</span>}<span>Rashid Golo<small>BEAUTY COMPANY · Barber, salon & spa equipment</small></span></Link>
+ <form className="rg-search" onSubmit={submit} role="search"><Search size={18} aria-hidden="true"/><input value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search products" placeholder="Search chairs, mirrors, clippers…"/><button type="submit"><Search size={18}/><span>Search</span></button></form>
+ <nav className="rg-nav" aria-label="Main navigation"><NavLink to="/">Home</NavLink><NavLink to="/contact">Support</NavLink></nav>
+ <Link className="rg-account" to={user?'/account':'/login'} aria-label={user?'My account: '+first:'Sign in'}><UserRound size={22}/><span>{first}</span></Link>
+ <Link className="rg-cart" to="/cart" aria-label={'Cart, '+count+' items'}><ShoppingCart size={23}/><span>Cart</span><b>{count}</b></Link>
+ </div></header><MovingStrip gold/>
+ {open&&<div className="rg-overlay" onClick={close}><nav id="rg-mobile-drawer" className="rg-drawer" aria-label="Mobile navigation" onClick={e=>e.stopPropagation()}><div className="rg-drawer-top"><strong>Menu</strong><button type="button" onClick={close} aria-label="Close menu"><X/></button></div><NavLink to="/" onClick={close}>Home</NavLink><details><summary>Categories</summary>{categories.map(c=><Link key={c._id||c.slug} to={'/categories/'+c.slug} onClick={close}>{c.name}</Link>)}<Link to="/products" onClick={close}>All categories</Link></details><NavLink to="/products" onClick={close}>Products</NavLink><NavLink to="/services" onClick={close}>Services</NavLink><details><summary>Company</summary><Link to="/about" onClick={close}>About us</Link><Link to="/lipa-mdogo-mdogo" onClick={close}>Lipa Mdogo Mdogo</Link><Link to="/privacy-policy" onClick={close}>Privacy policy</Link><Link to="/terms-and-conditions" onClick={close}>Terms and conditions</Link></details><NavLink to="/contact" onClick={close}>Support</NavLink></nav></div>}
+ {ticker?.length>0&&<div className="sr-only">{ticker.map(x=>x.text).join('. ')}</div>}
+ </>;
+}
 
 function FloatingActions() {
   return <div className="floating-actions"><a className="float-call" href={CALL_LINK()} aria-label="Call Rashid Golo"><Phone size={18} /></a><a className="float-whatsapp" href={WA_LINK()} target="_blank" rel="noreferrer" aria-label="WhatsApp Rashid Golo"><MessageCircle size={19} /><span>WhatsApp us</span></a></div>;
