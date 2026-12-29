@@ -48,7 +48,7 @@ function AccountMenuLinks() {
 
 function MovingStrip({gold=false,ticker=[]}){
  const items=gold?[['Explore barber and salon equipment','Shop now','/products'],['Flexible payments for your shop','See payment plan','/lipa-mdogo-mdogo'],['Find your showroom','Visit us','/contact'],...ticker.filter(x=>x.text).map(x=>[x.text,/^(\/|https:\/\/)/.test(x.url||'')?'Learn more':null,x.url])]:[['Wholesale & Retail'],['Countrywide Delivery'],['Lipa Mdogo Mdogo'],['Visit us on Moi Avenue']];
- return <div className={'rg-strip '+(gold?'rg-gold':'rg-dark-strip')} aria-label={gold?'Store offers':'Store services'}><div className="rg-track">{[0,1].map(i=><div className="rg-strip-group" key={i} aria-hidden={i===1||undefined}>{items.map(([text,label,url])=><span key={text}>{text}{label&&<> · <Link tabIndex={i===1?-1:undefined} to={url}>{label}</Link></>}</span>)}</div>)}</div></div>;
+ return <div className={'rg-strip '+(gold?'rg-gold':'rg-dark-strip')} aria-label={gold?'Store offers':'Store services'}><div className="rg-track">{[0,1].map(i=><div className="rg-strip-group" key={i} aria-hidden={i===1||undefined}>{items.map(([text,label,url])=><span key={text}>{text}{label&&<> · {url.startsWith('https://')?<a href={url} tabIndex={i===1?-1:undefined} target="_blank" rel="noopener noreferrer">{label}</a>:<Link tabIndex={i===1?-1:undefined} to={url}>{label}</Link>}</>}</span>)}</div>)}</div></div>;
 }
 function Header({ticker,settings,categories=[]}) {
  const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[user,setUser]=useState(null);
