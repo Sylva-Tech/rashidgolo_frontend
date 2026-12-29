@@ -778,3 +778,19 @@
 .public-site .home-market-layout-three .rg-flip-front .rg-banner-price strong{color:#805b12}
 .public-site .home-market-layout-three .rg-flip-front .rg-banner-price del,.public-site .home-market-layout-three .rg-flip-front .rg-banner-price small{color:#b91c1c}
 .public-site .home-market-layout-three .rg-unpriced{font-size:.78rem;color:inherit}
+
+
+/* Readable featured products on both light cards and dark homepage banners. */
+.public-site .home-sections .products-section .home-section-heading h2,
+.public-site .home-sections .products-section .product-card .product-name,
+.public-site .home-product-rail .product-card .product-name {color:#171717;font-weight:750}
+.public-site .home-sections .products-section .home-section-heading p,
+.public-site .home-sections .products-section .product-card-info,
+.public-site .home-product-rail .product-card-info {color:#333}
+.public-site .home-sections .products-section .product-card .product-name:hover,
+.public-site .home-product-rail .product-card .product-name:hover {color:#8a4300}
+.public-site .home-market-layout-three .home-banner-main .rg-live-copy h3,
+.public-site .home-market-layout-three .home-banner-main .rg-unpriced {color:#fff;font-weight:700}
+.public-site .home-market-layout-three .rg-flip-caption b,
+.public-site .home-market-layout-three .rg-flip-front .rg-unpriced {color:#171717;font-weight:700}
+.public-site .home-market-layout-three .rg-flip-caption small {color:#4b463d}
