@@ -185,6 +185,7 @@ function HomeBannerCarousel({ads}) {
  const slides=ads.filter(ad=>ad.placement==='home-hero'&&ad.desktopImage);
  const [index,setIndex]=useState(0),[paused,setPaused]=useState(false);
  const touch=useRef(0);
+ useEffect(()=>{const ad=slides[index];if(ad?._id)track('ad-impression',location.pathname,ad._id);},[slides[index]?._id]);
  useEffect(()=>{if(slides.length<2||paused||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=setInterval(()=>setIndex(i=>(i+1)%slides.length),6500);return()=>clearInterval(timer);},[slides.length,paused]);
  useEffect(()=>{if(index>=slides.length)setIndex(0);},[slides.length,index]);
  const ad=slides[index];if(!ad)return null;
