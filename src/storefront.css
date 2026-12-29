@@ -805,3 +805,14 @@
 .public-site .home-sections .products-section .shop-price { color:#222; }
 .public-site .home-sections .products-section .shop-price strong { color:#805600; }
 .public-site .home-sections .products-section .shop-price del { color:#b91c1c; }
+
+/* Featured products: strong, readable storefront typography */
+.public-site .home-sections .products-section .home-section-heading h2{color:#171717;font-weight:800}
+.public-site .home-sections .products-section .home-section-heading p{color:#343434}
+.public-site .home-sections .products-section .product-card .product-name{color:#171717;font-weight:750}
+.public-site .home-sections .products-section .product-card-description{color:#333;font-weight:500;line-height:1.5}
+.public-site .home-sections .products-section .save-product{color:#333;font-weight:600}
+.public-site .home-sections .products-section .shop-add{background:#b64b00;border-color:#b64b00;color:#fff}
+.public-site .home-sections .products-section .shop-whatsapp{background:#126536;border-color:#126536;color:#fff}
+.public-site .home-sections .products-section .shop-actions .button{font-weight:750}
+.public-site .home-sections .products-section :is(a,button):focus-visible{outline:3px solid #171717;outline-offset:2px}
