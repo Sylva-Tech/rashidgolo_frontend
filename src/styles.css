@@ -109,3 +109,14 @@
 .admin-mail-all-actions button:hover{background:#f5f1e8}
 .admin-mail-all-actions button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:700px){.admin-mail-bulk-toolbar{align-items:stretch;flex-direction:column}.admin-mail-bulk-toolbar label,.admin-mail-bulk-toolbar select,.admin-mail-bulk-toolbar .button{width:100%;max-width:none}.admin-mail-row-wrap{align-items:flex-start}.admin-mail-row-check{margin-top:18px}}
+
+
+.admin-mail-signature{margin:8px 0 18px;padding:16px;border:1px solid #49463b;background:#191916}
+.admin-mail-signature h3{margin:0 0 4px;color:#d4af37;font:600 1.05rem Georgia,serif}
+.admin-mail-signature>p{margin:0 0 12px;color:#aaa79e;font-size:.78rem}
+.admin-mail-signature-preview{display:flex;max-width:360px;flex-direction:column;align-items:flex-start;gap:3px;margin-top:12px;padding:13px 15px;border-left:3px solid #d4af37;background:#22221e;color:#eee}
+.admin-mail-signature-preview>span,.admin-mail-signature-preview small{color:#b9b5a9;font-size:.78rem}
+.admin-mail-signature-preview .admin-mail-script{font:italic 1.55rem cursive;color:#e0c46b}
+.admin-mail-signature-preview img{width:112px;height:auto;max-height:54px;object-fit:contain;margin-top:8px}
+.admin-mail-actions{display:flex;flex-wrap:wrap;gap:7px}
+@media(max-width:650px){.admin-mail-signature{padding:11px}.admin-mail-actions{width:100%}.admin-mail-actions .button{flex:1}}
