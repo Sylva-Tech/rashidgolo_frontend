@@ -739,3 +739,20 @@
  .public-site .home-market-layout-three .rg-planner-panel{min-height:520px}
  .public-site .home-market-layout-three .rg-plan-list{max-height:130px}
 }
+
+
+/* Dark category section and clear, honest product pricing */
+.public-site .home-category-section{background:#1d1c19;color:#fff;border-block:1px solid #403a2b}
+.public-site .home-category-section .home-section-heading h2{color:#fff}
+.public-site .home-category-section .home-section-heading p{color:#d0c9ba}
+.public-site .home-category-section .eyebrow,.public-site .home-category-section .home-section-heading>a{color:#f0ca67}
+.public-site .home-category-tile{background:#29261f;border-color:#55492f;color:#fff}
+.public-site .home-category-tile strong{color:#f3d174;font-weight:750;line-height:1.35}
+.public-site .home-category-tile small{color:#fff}
+.public-site .home-category-tile:hover,.public-site .home-category-tile:focus-visible{border-color:#f3d174;background:#332d20}
+.public-site .home-category-tile>img,.public-site .home-category-placeholder{background:#f0ece3;color:#96742c}
+.public-site .shop-price{line-height:1.4;min-height:24px}
+.public-site .shop-price strong{color:#956a0d;font-weight:800}
+.public-site .shop-price del{color:#b91c1c;opacity:1;text-decoration-thickness:1.5px;font-weight:600}
+.public-site .shop-discount{background:#fff0ef;color:#b91c1c;font-weight:800}
+.public-site .rg-live-prices del{color:#ff8585;text-decoration-color:#ff8585}
