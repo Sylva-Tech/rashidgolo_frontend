@@ -520,8 +520,58 @@ export default function App({ initialData = {} }) {
   const removeItem = (slug) => setCartItems((current) => current.filter((item) => item.slug !== slug));
   const clearCart = () => setCartItems([]);
   const cart = { items: cartItems, addItem, setQuantity, removeItem, clearCart };
-  useEffect(() => { let alive = true; const fetchAll = async () => { try { const results = await Promise.allSettled([api('/products?limit=100'),api('/categories'),api('/services'),api('/advertisements'),api('/tickers'),api('/settings')]); const [p,c,s,a,t,w]=results.map(r=>r.status==='fulfilled'?r.value:{}); if (!alive) return; setStoreError(results[0].status==='rejected'?'We could not load the catalogue. Please try again.':''); setProducts(p.items || []); setCategories(c.items || []); setServices(s.items || []); setAds(a.items || []); setTicker(t.items || []); setSettings(w.settings || null); // WhatsApp destinations use the build-time VITE_WHATSAPP_NUMBER.
-      if (w.settings?.phone) currentPhone = String(w.settings.phone).replace(/[^+\d]/g, ''); } catch { if (alive) { setStoreError('We could not load the catalogue. Please try again.'); setProducts([]); setCategories([]); } } finally { if (alive) setLoading(false); } }; fetchAll(); return () => { alive = false; }; }, []);
+  useEffect(() => {
+    let alive = true;
+
+    const fetchAll = async () => {
+      try {
+        const results = await Promise.allSettled([
+          api('/products?limit=100'),
+          api('/categories'),
+          api('/services'),
+          api('/advertisements'),
+          api('/tickers'),
+          api('/settings')
+        ]);
+
+        const [p, c, s, a, t, w] = results.map((result) =>
+          result.status === 'fulfilled' ? result.value : {}
+        );
+
+        if (!alive) return;
+
+        setStoreError(
+          results[0].status === 'rejected'
+            ? 'We could not load the catalogue. Please try again.'
+            : ''
+        );
+        setProducts(p.items || []);
+        setCategories(c.items || []);
+        setServices(s.items || []);
+        setAds(a.items || []);
+        setTicker(t.items || []);
+        setSettings(w.settings || null);
+
+        // WhatsApp destinations remain controlled by VITE_WHATSAPP_NUMBER.
+        if (w.settings?.phone) {
+          currentPhone = String(w.settings.phone).replace(/[^+\\d]/g, '');
+        }
+      } catch (error) {
+        if (alive) {
+          setStoreError('We could not load the catalogue. Please try again.');
+          setProducts([]);
+          setCategories([]);
+        }
+      } finally {
+        if (alive) setLoading(false);
+      }
+    };
+
+    fetchAll();
+    return () => {
+      alive = false;
+    };
+  }, []);
   useEffect(() => {
     if (location.pathname.startsWith('/admin')) return;
     track('page-view', location.pathname);
