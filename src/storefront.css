@@ -424,3 +424,13 @@
  .public-site .rg-search button{padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){.public-site .rg-track{animation:none;transform:none}.public-site .rg-strip-group[aria-hidden=true]{display:none}.public-site .rg-strip{overflow-x:auto;scrollbar-width:thin}}
+
+/* Company identity: three deliberate lines, never a single crowded tagline. */
+.public-site .rg-header .rg-company-brand{gap:10px;align-items:center;text-decoration:none;min-width:0}
+.public-site .rg-header .rg-company-brand .logo-image{width:56px;max-width:56px;height:56px;object-fit:contain;flex:0 0 56px;border-radius:8px}
+.public-site .rg-header .rg-brand-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;white-space:normal}
+.public-site .rg-header .rg-brand-copy strong{display:block;font-size:19px;font-weight:800;line-height:1.12;letter-spacing:-.35px;color:#1b1a16}
+.public-site .rg-header .rg-brand-copy .rg-brand-company{display:block;margin-top:3px;color:#8a6418;font-size:10px;font-weight:800;letter-spacing:1.05px;line-height:1.15}
+.public-site .rg-header .rg-brand-copy .rg-brand-tagline{display:block;margin-top:3px;color:#57534a;font-size:11px;font-weight:500;line-height:1.2;white-space:normal}
+@media(max-width:1050px){.public-site .rg-header .rg-company-brand{gap:6px}.public-site .rg-header .rg-company-brand .logo-image{width:40px;max-width:40px;height:40px;flex-basis:40px}.public-site .rg-header .rg-brand-copy strong{font-size:15px}.public-site .rg-header .rg-brand-copy .rg-brand-company{font-size:8px;letter-spacing:.65px}.public-site .rg-header .rg-brand-copy .rg-brand-tagline{font-size:9px}}
+@media(max-width:380px){.public-site .rg-header .rg-company-brand{gap:4px}.public-site .rg-header .rg-company-brand .logo-image{width:32px;max-width:32px;height:32px;flex-basis:32px}.public-site .rg-header .rg-brand-copy strong{font-size:13px}.public-site .rg-header .rg-brand-copy .rg-brand-company{font-size:7px;letter-spacing:.35px}.public-site .rg-header .rg-brand-copy .rg-brand-tagline{font-size:8px}}
