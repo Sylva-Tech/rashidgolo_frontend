@@ -400,7 +400,7 @@ function AdminMail({ onMailActivity }) {
         mailboxes.length?Promise.resolve({mailboxes}):api('/admin/mail/mailboxes'),
         api('/admin/mail/messages?mailbox='+encodeURIComponent(mailbox)+'&folder='+encodeURIComponent(folder)+'&q='+encodeURIComponent(query.trim()))
       ]);
-      if(!mailboxes.length){setMailboxes(boxResult.mailboxes||[]);}
+      if(!mailboxes.length){setMailboxes(boxResult.mailboxes||boxResult.items||[]);}
       setItems(listResult.items||[]);
       setUnread(Number(listResult.unread)||0);
 
