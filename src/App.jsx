@@ -491,6 +491,7 @@ function AdminMail({ onMailActivity }) {
     if(format==='word'){const blob=new Blob(['\ufeff',html],{type:'application/msword'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename+'.doc';a.click();URL.revokeObjectURL(url);}
     else {const win=window.open('','_blank');if(!win){setError('Allow pop-ups to print or save this email as PDF.');return;}win.document.open();win.document.write(html);win.document.close();win.focus();win.onload=()=>win.print();}
   };
+  if(secureMode) return <div className="admin-mail"><div className="admin-mail-toolbar"><button type="button" className="button button-outline" onClick={()=>setSecureMode(false)}>← Back to regular email</button></div><SecureMailPanel/></div>;
   return <div className="admin-mail">
     <div className="admin-mail-toolbar">
       <label>Mailbox<select value={mailbox} onChange={e=>{setMailbox(e.target.value);setSelected(null);setSelectedIds([]);}}>{mailboxes.map(box=><option key={box.address} value={box.address}>{box.address}</option>)}</select></label>
