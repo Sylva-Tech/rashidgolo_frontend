@@ -554,7 +554,7 @@ export default function App({ initialData = {} }) {
 
         // WhatsApp destinations remain controlled by VITE_WHATSAPP_NUMBER.
         if (w.settings?.phone) {
-          currentPhone = String(w.settings.phone).replace(/[^+\\d]/g, '');
+          currentPhone = String(w.settings.phone).replace(/[^+\d]/g, '');
         }
       } catch (error) {
         if (alive) {
