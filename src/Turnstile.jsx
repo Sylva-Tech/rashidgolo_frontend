@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-const sitekey=import.meta.env.VITE_TURNSTILE_SITE_KEY;
+const sitekey=import.meta.env.VITE_TURNSTILE_SITE_KEY || '0x4AAAAAAHJt8-yueYFkohBG';
 export default function Turnstile({onToken}) {
  const ref=useRef(null), callback=useRef(onToken); const [error,setError]=useState('');
  callback.current=onToken;
