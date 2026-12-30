@@ -989,3 +989,5 @@
 .public-site .home-market-layout-three .home-banner-caption b{color:#f7c75e}
 .public-site .home-market-layout-three .home-banner-prev,.public-site .home-market-layout-three .home-banner-next,.public-site .home-market-layout-three .home-banner-dots{z-index:2}
 @media(max-width:760px){.admin-sidebar nav .admin-promotion-nav{flex:0 0 auto;min-width:190px}.admin-sidebar nav .admin-promotion-links{min-width:0}.public-site .home-market-layout-three .home-banner-carousel{min-height:250px}.public-site .home-market-layout-three .home-banner-caption{max-width:85%;margin:0 8px 8px;padding:10px 12px;gap:4px}.public-site .home-market-layout-three .home-banner-caption strong{font-size:1.05rem}}
+
+.banner-image-field{display:grid;gap:.5rem}.banner-image-field>label{display:grid;gap:.3rem}.banner-offer-message{font-weight:700;color:#ffd47a}.banner-offer-price{font-size:1.25rem;font-weight:800;color:#fff}.banner-offer-price s{font-size:.8em;font-weight:400;opacity:.8;margin-left:.4rem}
