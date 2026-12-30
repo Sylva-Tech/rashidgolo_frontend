@@ -1,4 +1,3 @@
-import ProductSheetImport from './ProductSheetImport';
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
 import { UserRound, ArrowRight, ArrowUpRight, BadgeCheck, CreditCard, Facebook, Instagram, Smartphone, Twitter, Wallet, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, Menu, MessageCircle, Minus, MapPin, Phone, Plus, Search, Scissors, ShieldCheck, ShoppingCart, Trash2, Truck, X } from 'lucide-react';
@@ -297,7 +296,8 @@ function ProductPage({ products, loading }) {
 }
 
 function CategoryPage({ products, categories }) {
-  const { slug } = useParams(); const category = categories.find((item) => item.slug === slug) || { name: PLACEHOLDER_CATEGORIES.find((name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug) || slug.replaceAll('-', ' ') }; const filtered = products.filter((item) => categorySlug(item) === slug || item.subcategory?.slug === slug || (category._id && (item.subcategory?.parent === category._id || item.subcategory?.parent?._id === category._id)));
+  const { slug } = useParams(); const legacy = {'barber-chairs-and-jumbo-seats':'barber-furniture','salon-styling-chairs':'salon-furniture','massage-beds-and-pedicure-chairs':'spa-and-massage','clippers-guards-and-barber-accessories':'clippers-and-barber-tools'}; const category = categories.find((item) => item.slug === slug) || { name: PLACEHOLDER_CATEGORIES.find((name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug) || slug.replaceAll('-', ' ') }; const filtered = products.filter((item) => categorySlug(item) === slug || item.subcategory?.slug === slug || (category._id && (item.subcategory?.parent === category._id || item.subcategory?.parent?._id === category._id)));
+  if (legacy[slug]) return <Navigate to={'/categories/'+legacy[slug]} replace/>;
   return <><Seo title={`${category.name} | Rashid Golo Nairobi`} description={`Shop ${category.name.toLowerCase()} in Nairobi, Kenya. Ask Rashid Golo Beauty Company for current product details and prices.`} path={`/categories/${slug}`}/><main className="page-main"><div className="container"><div className="breadcrumbs"><Link to="/">Home</Link><span>/</span><Link to="/products">Products</Link><span>/</span><b>{category.name}</b></div><div className="page-title-row"><div><span className="eyebrow">Shop category</span><h1>{category.name}</h1><p>Contact us for current selection, pricing and availability.</p></div></div><ProductGrid products={filtered}/></div></main></>;
 }
 
