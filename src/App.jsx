@@ -815,6 +815,11 @@ export default function App({ initialData = {} }) {
     };
   }, []);
   useEffect(() => {
+    let active=true;
+    const refresh=async()=>{if(document.hidden)return;const results=await Promise.allSettled([api('/advertisements'),api('/tickers')]);if(!active)return;if(results[0].status==='fulfilled')setAds(results[0].value.items||[]);if(results[1].status==='fulfilled')setTicker(results[1].value.items||[]);};
+    const timer=window.setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);return()=>{active=false;window.clearInterval(timer);document.removeEventListener('visibilitychange',refresh);};
+  }, []);
+  useEffect(() => {
     if (location.pathname.startsWith('/admin')) return;
     track('page-view', location.pathname);
     const trackClick = (event) => {
