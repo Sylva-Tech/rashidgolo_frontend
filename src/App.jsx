@@ -646,6 +646,10 @@ function OrderManager({ items }) {
 }
 
 function AdminEditor({ tab, items, categories, save, remove, has, busy, setBusy, setMessage, setData, setCategories }) {
+  const [productSearch,setProductSearch] = useState('');
+  const [productPage,setProductPage] = useState(1);
+  const [productAction,setProductAction] = useState('');
+
   const [productSyncBusy, setProductSyncBusy] = useState(false);
   const [productSyncResult, setProductSyncResult] = useState(null);
   const runProductSync = async () => {
@@ -679,9 +683,6 @@ function AdminEditor({ tab, items, categories, save, remove, has, busy, setBusy,
   const canCreate = tab === 'products' ? has('products.create') : tab === 'advertisements' || tab === 'tickers' ? has('ads.create') : tab === 'categories' ? has('home.categories.edit') : has('settings.manage');
   const canApproveAds=has('*');
   const canDelete = tab === 'products' ? has('products.delete') : tab === 'advertisements' || tab === 'tickers' ? has('ads.delete') : has('home.categories.edit');
-  const [productSearch,setProductSearch] = useState('');
-  const [productPage,setProductPage] = useState(1);
-  const [productAction,setProductAction] = useState('');
   const form = (item = {}) => {
     const fields = tab === 'products' ? [['code','Product code','text'],['name','Product name','text'],['slug','URL slug','text'],['category','Category','select'],['subcategory','Subcategory','subcategory-select'],['brand','Brand','text'],['keyFeatures','Key features (one per line)','textarea'],['shortDescription','Short description','text'],['description','Long description','textarea'],['specifications','Specifications JSON','json'],['deliveryTerms','Delivery terms','textarea'],['warranty','Warranty information','textarea'],['images','Image URLs JSON','json'],['price','Selling price KSh','number'],['originalPrice','Original price KSh (optional)','number'],['priceOnRequest','Price on request','checkbox'],['availability','Availability','availability'],['status','Status','product-status'],['featured','Featured','checkbox'],['seoTitle','SEO title','text'],['seoDescription','SEO description','text']]
       : tab === 'categories' ? [['name','Category name','text'],['slug','URL slug','text'],['parent','Parent category','parent-select'],['description','Description','text'],['sortOrder','Display order','number'],['startsAt','Schedule start','datetime-local'],['endsAt','Schedule end','datetime-local'],['published','Published','checkbox']]
