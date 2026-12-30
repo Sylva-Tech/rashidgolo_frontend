@@ -965,3 +965,6 @@
   .admin-mail-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
   .admin-mail-actions>.button{width:100%;min-width:0}
 }
+
+/* Admin-managed public promotion strip */
+.public-site .rg-gold{display:block}.public-site .rg-gold .rg-track{animation-duration:var(--ticker-duration,32s)}
