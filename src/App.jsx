@@ -55,8 +55,8 @@ function HeaderAccount({user,setUser}){
  return <div className="header-account" ref={ref}><button ref={button} className="rg-account" type="button" aria-expanded={open} aria-controls="header-account-menu" onClick={()=>setOpen(v=>!v)}><UserRound size={22}/><span>My Account</span><span aria-hidden="true">⌄</span></button>{open&&<nav id="header-account-menu" className="header-account-menu" aria-label="My account"><Link onClick={()=>setOpen(false)} to="/account">My profile</Link><Link onClick={()=>setOpen(false)} to="/account/orders">My orders</Link><Link onClick={()=>setOpen(false)} to="/account/saved">Saved products</Link>{user.role==='super-admin'?<Link onClick={()=>setOpen(false)} to="/admin/dashboard">Admin dashboard</Link>:user.role!=='customer'&&<Link onClick={()=>setOpen(false)} to="/admin/dashboard">Staff dashboard</Link>}<button type="button" onClick={signOut}>Sign out</button></nav>}</div>;
 }
 function MovingStrip({gold=false,ticker=[]}){
- const items=gold?[['Explore barber and salon equipment','Shop now','/products'],['Flexible payments for your shop','See payment plan','/lipa-mdogo-mdogo'],['Find your showroom','Visit us','/contact'],...ticker.filter(x=>x.text).map(x=>[x.text,/^(\/|https:\/\/)/.test(x.url||'')?'Learn more':null,x.url])]:[['Wholesale & Retail'],['Countrywide Delivery'],['Lipa Mdogo Mdogo'],['Visit us on Moi Avenue']];
- return <div className={'rg-strip '+(gold?'rg-gold':'rg-dark-strip')} aria-label={gold?'Store offers':'Store services'}><div className="rg-track">{[0,1].map(i=><div className="rg-strip-group" key={i} aria-hidden={i===1||undefined}>{items.map(([text,label,url])=><span key={text}>{text}{label&&<> · {url.startsWith('https://')?<a href={url} tabIndex={i===1?-1:undefined} target="_blank" rel="noopener noreferrer">{label}</a>:<Link tabIndex={i===1?-1:undefined} to={url}>{label}</Link>}</>}</span>)}</div>)}</div></div>;
+ const custom=ticker.filter(x=>x.text); const items=gold?(custom.length?custom.map(x=>[x.text,/^(\/|https:\/\/)/.test(x.url||'')?'Learn more':null,x.url,x]):[['Explore barber and salon equipment','Shop now','/products'],['Flexible payments for your shop','See payment plan','/lipa-mdogo-mdogo'],['Find your showroom','Visit us','/contact']]):[['Wholesale & Retail'],['Countrywide Delivery'],['Lipa Mdogo Mdogo'],['Visit us on Moi Avenue']];
+ return <div className={'rg-strip '+(gold?'rg-gold':'rg-dark-strip')} aria-label={gold?'Store offers':'Store services'} style={gold&&custom.length?{backgroundColor:custom[0].backgroundColor,color:custom[0].textColor,'--ticker-duration':`${custom[0].speedSeconds||48}s`}:undefined}><div className="rg-track">{[0,1].map(i=><div className="rg-strip-group" key={i} aria-hidden={i===1||undefined}>{items.map(([text,label,url,config])=><span key={config?._id||text}>{text}{label&&<> · {url.startsWith('https://')?<a href={url} tabIndex={i===1?-1:undefined} target="_blank" rel="noopener noreferrer">{label}</a>:<Link tabIndex={i===1?-1:undefined} to={url}>{label}</Link>}</>}</span>)}</div>)}</div></div>;
 }
 function Header({ticker,settings,categories=[]}) {
  const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[user,setUser]=useState(null);
@@ -190,8 +190,8 @@ function ShopPlanner({ products = [], config = {} }) {
 }
 function panelIsActive(config = {}) { const now=Date.now(); const start=config.startsAt?new Date(config.startsAt).getTime():0; const end=config.endsAt?new Date(config.endsAt).getTime():Infinity; return config.enabled!==false&&(!start||start<=now)&&(!end||end>now); }
 
-function HomeBannerCarousel({ads}) {
- const slides=ads.filter(ad=>ad.placement==='home-hero'&&ad.desktopImage);
+function HomeBannerCarousel({ads,placement='home-hero'}) {
+ const slides=ads.filter(ad=>ad.placement===placement&&ad.desktopImage);
  const [index,setIndex]=useState(0),[paused,setPaused]=useState(false);
  const touch=useRef(0);
  useEffect(()=>{const ad=slides[index];if(ad?._id)track('ad-impression',location.pathname,ad._id);},[slides[index]?._id]);
@@ -234,8 +234,8 @@ function HomePage({ products, categories, services, ads, settings, loading }) {
   <section className="rg-home" style={{order:sectionOrder('hero')}}>
    <HomeBannerNavigation>
     <div className="home-banner-main">{ads.some(ad=>ad.placement==='home-hero'&&ad.desktopImage)?<HomeBannerCarousel ads={ads}/>:panelIsActive(live)&&<LiveProductPanel products={spotlight} config={live}/>}</div>
-    {panelIsActive(flip)&&<div className="home-banner-discover"><FlipProductPanel products={spotlight} config={flip}/></div>}
-    {panelIsActive(planner)&&<div className="home-planner"><ShopPlanner products={spotlight} config={planner}/></div>}
+    {(ads.some(ad=>ad.placement==='home-spotlight'&&ad.desktopImage)||panelIsActive(flip))&&<div className="home-banner-discover">{ads.some(ad=>ad.placement==='home-spotlight'&&ad.desktopImage)?<HomeBannerCarousel ads={ads} placement="home-spotlight"/>:<FlipProductPanel products={spotlight} config={flip}/>}</div>}
+    {(ads.some(ad=>ad.placement==='home-planner'&&ad.desktopImage)||panelIsActive(planner))&&<div className="home-planner">{ads.some(ad=>ad.placement==='home-planner'&&ad.desktopImage)?<HomeBannerCarousel ads={ads} placement="home-planner"/>:<ShopPlanner products={spotlight} config={planner}/>}</div>}
    </HomeBannerNavigation>
   </section>
   <AdPlacement ads={ads} placement="below-hero"/>
@@ -719,7 +719,7 @@ function AdminEditor({ tab, items, categories, save, remove, has, busy, setBusy,
           availability: ['unknown', 'available', 'unavailable'],
           'product-status': ['draft', 'published', 'archived'],
           'ad-status': canApproveAds ? ['draft', 'scheduled', 'active', 'inactive'] : ['draft','scheduled','inactive'],
-          placement: ['home-hero', 'below-hero', 'catalogue', 'services', 'footer']
+          placement: ['home-hero', 'home-spotlight', 'home-planner', 'below-hero', 'catalogue', 'services', 'footer']
         }[type];
         control = <select name={key} defaultValue={type==='ad-status'&&!canApproveAds&&val(key)==='active'?'draft':val(key)} required>{choices.map((choice) => <option key={choice} value={choice}>{choice}</option>)}</select>;
       } else if (type === 'ticker-color') {
