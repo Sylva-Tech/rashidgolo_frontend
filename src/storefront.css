@@ -968,3 +968,24 @@
 
 /* Admin-managed public promotion strip */
 .public-site .rg-gold{display:block}.public-site .rg-gold .rg-track{animation-duration:var(--ticker-duration,32s)}
+
+/* Promotion navigation and customer-facing banner presentation */
+.admin-sidebar nav .admin-promotion-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px}
+.admin-sidebar nav .admin-promotion-heading{display:flex;justify-content:space-between;align-items:center;min-width:0}
+.admin-sidebar nav .admin-promotion-toggle{padding:8px 12px;font-size:1rem;border-radius:6px}
+.admin-sidebar nav .admin-promotion-links{grid-column:1/-1;display:grid;gap:3px;padding:3px 0 8px 12px;border-left:1px solid #5b5031;margin-left:12px}
+.admin-sidebar nav .admin-promotion-links button{width:100%;padding:9px 12px;border-radius:6px;font-size:.76rem}
+.admin-promotion-guide{width:100%;padding:16px;border:1px solid #e1d9c8;border-radius:8px;background:#faf8f2}
+.admin-promotion-guide strong{color:#29241a}
+.admin-promotion-guide>div{display:flex;flex-wrap:wrap;gap:8px}
+.admin-promotion-guide span{padding:6px 10px;background:#fff;border:1px solid #e1d9c8;border-radius:5px;font-size:.74rem}
+.public-site .home-market-layout-three .home-banner-carousel{width:100%;height:100%;min-height:440px;isolation:isolate;border-radius:12px}
+.public-site .home-market-layout-three .home-banner-carousel>a{min-height:inherit}
+.public-site .home-market-layout-three .home-banner-carousel picture{position:absolute;inset:0}
+.public-site .home-market-layout-three .home-banner-carousel img{object-fit:cover;object-position:center}
+.public-site .home-market-layout-three .home-banner-caption{z-index:1;max-width:min(78%,440px);margin:0 12px 12px;border-radius:8px;padding:14px 18px;background:#181610e8;color:#fff;box-shadow:0 4px 18px #0003}
+.public-site .home-market-layout-three .home-banner-caption strong{color:#fff;font-size:clamp(1.15rem,2vw,1.8rem)}
+.public-site .home-market-layout-three .home-banner-caption small{color:#f1eee6}
+.public-site .home-market-layout-three .home-banner-caption b{color:#f7c75e}
+.public-site .home-market-layout-three .home-banner-prev,.public-site .home-market-layout-three .home-banner-next,.public-site .home-market-layout-three .home-banner-dots{z-index:2}
+@media(max-width:760px){.admin-sidebar nav .admin-promotion-nav{flex:0 0 auto;min-width:190px}.admin-sidebar nav .admin-promotion-links{min-width:0}.public-site .home-market-layout-three .home-banner-carousel{min-height:250px}.public-site .home-market-layout-three .home-banner-caption{max-width:85%;margin:0 8px 8px;padding:10px 12px;gap:4px}.public-site .home-market-layout-three .home-banner-caption strong{font-size:1.05rem}}
