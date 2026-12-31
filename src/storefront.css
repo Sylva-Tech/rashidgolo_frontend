@@ -1160,3 +1160,23 @@
 .product-stock:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .product-stock.stock-low{color:#9a5700}.product-stock.stock-out{color:#b3261e}
 .product-image-discount{z-index:10!important;top:12px!important;right:12px!important}
+
+/* Product metadata and refined live offers */
+.product-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:5px 0 8px}
+.product-card-meta .product-stock{margin:0}
+.product-rating{display:inline-flex;align-items:center;gap:4px;color:inherit;font-size:.73rem;font-weight:650;white-space:nowrap}
+.product-rating-star{color:#e6a01b;font-size:1rem;line-height:1}
+.product-rating small{font-size:.68rem;opacity:.8}
+.public-site .home-market-layout-three .rg-live-panel{border:1px solid #e9e3d9;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 4px 14px #2b21100d}
+.public-site .home-market-layout-three .rg-live-panel .rg-panel-heading{padding:16px 16px 4px}
+.public-site .home-market-layout-three .rg-live-panel .rg-panel-heading>span{color:#936018;font-size:.68rem;letter-spacing:.12em;font-weight:750}
+.public-site .home-market-layout-three .rg-live-panel .rg-panel-heading h2{font-size:1.25rem;line-height:1.25}
+.public-site .home-market-layout-three .rg-live-panel .rg-live-content{border-radius:0}
+.public-site .home-market-layout-three .rg-live-panel .rg-live-copy{gap:7px;padding:12px 16px 16px!important}
+.public-site .home-market-layout-three .rg-live-panel .rg-live-copy h3{font-size:1.08rem!important;line-height:1.3}
+.public-site .home-market-layout-three .rg-live-panel .rg-offer-message{color:#5c5c5c;font-size:.82rem;line-height:1.45;margin:0}
+.public-site .home-market-layout-three .rg-live-panel .rg-live-prices{width:100%;padding:8px 0;border-top:1px solid #eee7dc}
+.public-site .home-market-layout-three .rg-live-panel .rg-banner-price>strong{font-size:1.3rem!important;color:#874800!important}
+.public-site .home-market-layout-three .rg-live-panel .rg-live-copy .button{min-height:42px;border-radius:5px}
+.public-site .home-market-layout-three .rg-live-panel .rg-slide-controls{border-top:1px solid #eee7dc;margin:0;padding:10px 12px}
+@media(max-width:600px){.public-site .home-market-layout-three .rg-live-panel .rg-panel-heading{padding:12px 12px 4px}.public-site .home-market-layout-three .rg-live-panel .rg-live-copy{padding:10px 12px 12px!important}.product-card-meta{gap:5px}.product-rating{font-size:.68rem}}
