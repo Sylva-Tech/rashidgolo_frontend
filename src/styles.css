@@ -156,3 +156,30 @@
 .product-page .specifications dt{color:var(--text);font-weight:700;font-size:.85rem}
 .product-page .specifications dd{color:#d2cdc2;font-size:.85rem;text-align:left;overflow-wrap:anywhere}
 @media(max-width:520px){.product-page .specifications>div{grid-template-columns:1fr;gap:4px;padding:10px 12px}}
+
+/* Admin category hierarchy */
+.category-tree-panel{min-width:0}
+.category-tree-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.category-tree-heading h2{margin:0}
+.category-tree-heading p{margin:5px 0 0;color:#777;font-size:.84rem}
+.category-tree-group{border:1px solid #e8e3dc;border-radius:9px;margin:10px 0;background:#fff;overflow:hidden}
+.category-tree-group>summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;padding:13px 14px;background:#faf8f5}
+.category-tree-group>summary::-webkit-details-marker{display:none}
+.category-tree-chevron{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#eee7dc;font-size:1.35rem;transition:transform .18s}
+.category-tree-group[open]>summary .category-tree-chevron{transform:rotate(90deg)}
+.category-tree-parent-name{font-weight:750;flex:1;min-width:0}
+.category-tree-count{font-size:.75rem;color:#777;white-space:nowrap}
+.category-status{font-size:.7rem;font-weight:700;white-space:nowrap}
+.category-status.is-published{color:#18764a}
+.category-status.is-draft{color:#9a6500}
+.category-tree-children{padding:4px 12px 10px 38px}
+.category-tree-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0ede8}
+.category-tree-row:last-child{border-bottom:0}
+.category-tree-row>button:first-child{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:4px;cursor:pointer}
+.category-tree-row>button:first-child strong,.category-tree-row>button:first-child small{display:block}
+.category-tree-row>button:first-child strong{font-weight:650}
+.category-tree-row>button:first-child small{font-size:.75rem;color:#777;margin-top:3px}
+.category-tree-empty{font-size:.82rem;color:#777;padding:8px 0}
+.category-tree-panel+.admin-panel .admin-form label:has(select[name=parent]){grid-column:1/-1}
+.category-tree-panel+.admin-panel select[name=parent]{min-height:44px;width:100%}
+@media(max-width:640px){.category-tree-group>summary{gap:7px;padding:11px 9px}.category-tree-count{font-size:.68rem}.category-tree-children{padding-left:18px}.category-tree-row{flex-wrap:wrap}.category-tree-row .category-status{margin-left:8px}}
