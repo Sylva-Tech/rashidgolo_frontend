@@ -1128,3 +1128,8 @@
 .rg-flip-caption .rg-banner-price{font-size:.8rem}
 .rg-flip-caption .rg-banner-price strong{font-size:1rem}
 @media(max-width:600px){.rg-live-copy .button{min-height:32px;padding:5px 9px;font-size:.72rem}.rg-live-copy .button svg{width:13px;height:13px}}
+
+.rg-banner-price-label{color:#fff;font-size:.7rem;font-weight:600}
+.rg-banner-price-meta{display:inline-flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:#fff;font-size:.72rem}
+.rg-banner-price-meta>span{color:#ffd28a;font-weight:700}
+.rg-banner-price-meta del{color:#dedede}
