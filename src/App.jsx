@@ -99,7 +99,7 @@ function SitemapPage() {
  return <><Seo title="Sitemap | Rashid Golo Beauty Company" path="/sitemap"/><main className="page-main"><div className="container narrow"><h1>Sitemap</h1><p>Quickly find the pages and services you need.</p>{sections.map(([heading,links])=><section key={heading}><h2>{heading}</h2><ul>{links.map(([label,path])=><li key={path}><Link to={path}>{label}</Link></li>)}</ul></section>)}</div></main></>;
 }
 
-function productDiscountPercent(product) { const price=Number(product?.price), original=Number(product?.originalPrice); return Number.isFinite(price)&&price>0&&Number.isFinite(original)&&original>price?Math.round((original-price)/original*100):0; }
+function productDiscountPercent(product) { const price=Number(product?.price), original=Number(product?.originalPrice); return Number.isFinite(price)&&price>0&&Number.isFinite(original)&&original>price?Math.max(1,Math.round(((original-price)/original)*100)):0; }
 function ProductPrice({product, showRequest = false}) {
  const price=Number(product.price), original=Number(product.originalPrice);
  const known=Number.isFinite(price)&&price>0;
@@ -131,7 +131,7 @@ function ProductCard({ product }) {
     <Link className="product-image" to={`/products/${product.slug}`} aria-label={`View ${product.name}`}>
       {image?.url ? <img src={image.url} alt={image.alt || `${product.name} at Rashid Golo Beauty Company, Nairobi`} loading="lazy" /> : <div className="image-placeholder"><Scissors size={35} strokeWidth={1.15} /><span>Photo coming soon</span></div>}
       {product.featured && <span className="image-tag">Featured</span>}
-      {productDiscountPercent(product)>0&&<span className="product-image-discount">-{productDiscountPercent(product)}% OFF</span>}
+      {productDiscountPercent(product)>0&&<span className="product-image-discount" aria-label={`${productDiscountPercent(product)} percent discount`} title={`Save ${productDiscountPercent(product)}%`}>-{productDiscountPercent(product)}% OFF</span>}
     </Link>
     <div className="product-card-info">{(product.brand||product.category?.name)&&<div className="product-brand-label">{product.brand||product.category.name}</div>}<Link to={`/products/${product.slug}`} className="product-name">{product.name}</Link>{(cardDescription||product.keyFeatures?.length>0)&&<p className="product-card-description">{cardDescription||product.keyFeatures.slice(0,2).join(' · ')}</p>}<ProductPrice product={product} showRequest/><div className="product-card-meta"><StockStatus product={product}/><ProductRating product={product}/></div><button type="button" className="save-product" aria-pressed={saved} onClick={toggleSaved}>{saved?'♥ Saved':'♡ Save product'}</button>{saveError&&<p role="alert">{saveError}</p>}<div className="shop-actions"><button className="button shop-add" type="button" disabled={['unavailable','out_of_stock'].includes(product.availability)} onClick={()=>addItem(product)}><ShoppingCart size={16}/> {product.availability === 'unavailable'?'Out of stock':'Add to cart'}</button><a className="button shop-whatsapp" href={WA_LINK(`Hello Rashid Golo, I would like to enquire about ${product.name}.`)} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Order via WhatsApp</a></div></div>
   </article>;
