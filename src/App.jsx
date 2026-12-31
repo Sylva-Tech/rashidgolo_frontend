@@ -1,3 +1,4 @@
+import { productPricing } from './lib/productPricing.js';
 import Turnstile from './Turnstile.jsx';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useId } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
@@ -99,24 +100,15 @@ function SitemapPage() {
  return <><Seo title="Sitemap | Rashid Golo Beauty Company" path="/sitemap"/><main className="page-main"><div className="container narrow"><h1>Sitemap</h1><p>Quickly find the pages and services you need.</p>{sections.map(([heading,links])=><section key={heading}><h2>{heading}</h2><ul>{links.map(([label,path])=><li key={path}><Link to={path}>{label}</Link></li>)}</ul></section>)}</div></main></>;
 }
 
-function priceNumber(value) { if(value===null||value===undefined||value==='') return NaN; const parsed=typeof value==='number'?value:Number(String(value).replace(/[^0-9.-]/g,'')); return Number.isFinite(parsed)?parsed:NaN; }
-function productPricing(product) {
- const price=priceNumber(product?.salePrice ?? product?.price);
- const original=priceNumber(product?.regularPrice ?? product?.originalPrice);
- const supplied=priceNumber(product?.discountPercent);
- const hasOriginal=Number.isFinite(price)&&price>0&&Number.isFinite(original)&&original>price;
- const discount=hasOriginal?Math.max(1,Math.min(99,Math.round(((original-price)/original)*100))):(Number.isFinite(supplied)&&supplied>0?Math.min(99,Math.round(supplied)):0);
- return {price,original:hasOriginal?original:null,discount,savings:hasOriginal?original-price:priceNumber(product?.savingsAmount)};
-}
 function productDiscountPercent(product) { return productPricing(product).discount; }
 function ProductPrice({product, showRequest = false}) {
  const {price,original,discount,savings}=productPricing(product),known=Number.isFinite(price)&&price>0;
  return <div className={'shop-price'+(discount>0?' has-product-discount':'')}>{known&&<strong>{money(price)}</strong>}{!known&&showRequest&&<strong className="price-request">Price on request</strong>}{discount>0&&<div className="shop-price-discount-line">{original!==null&&<del>{money(original)}</del>}<span className="shop-discount">-{discount}% OFF</span>{savings>0&&<span className="shop-you-save">You save {money(savings)}</span>}</div>}</div>;
 }
 function BannerPrice({ product }) {
- const price=Number(product?.price),original=Number(product?.originalPrice);
+ const { price, original, discount } = productPricing(product);
  const hasPrice=Number.isFinite(price)&&price>0;
- const hasDiscount=productDiscountPercent(product)>0;
+ const hasDiscount=discount>0;
  return <div className="rg-banner-price" aria-label={hasPrice?'Selling price '+money(price):'Price on request'}>
   <span className="rg-banner-price-label">{hasDiscount?'Special offer':'Selling price'}</span>
   <strong>{hasPrice?money(price):'Price on request'}</strong>
@@ -170,7 +162,7 @@ function money(value) {
   return Number.isFinite(amount) && amount > 0 ? 'KSh ' + amount.toLocaleString('en-KE', { maximumFractionDigits: 0 }) : null;
 }
 function productImage(product) { return (product?.images?.find((image) => image.isPrimary) || product?.images?.[0])?.url || product?.image || ''; }
-function validOffer(product) { const price=Number(product?.price),original=Number(product?.originalPrice);return Number.isFinite(price)&&price>0&&Number.isFinite(original)&&original>price; }
+function validOffer(product) { return productPricing(product).discount > 0; }
 function LiveProductPanel({ products = [], config = {} }) {
  const source=config.selectionMode==='selected'||(config.selectionMode!=='all'&&config.productIds?.length)?(config.productIds||[]).map(id=>products.find(p=>(p._id||p.slug)===id)).filter(Boolean):products;const slides=source.filter(p=>p.status==='published'&&(productImage(p)||p.name)).slice(0,12);
  const [index,setIndex]=useState(0),[hovered,setHovered]=useState(false),[manualPaused,setManualPaused]=useState(false),[reduced,setReduced]=useState(false),touch=useRef(0);const paused=hovered||manualPaused;
