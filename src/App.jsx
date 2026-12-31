@@ -232,8 +232,16 @@ function HomeBannerNavigation({children}) {
 }
 const isMainShopCategory=c=>!taxonomyId(c.parent)&&c.published!==false;
 const sortMainShopCategories=(a,b)=>(Number(a.sortOrder)||0)-(Number(b.sortOrder)||0)||String(a.name||'').localeCompare(String(b.name||''));
-const categoryProducts=(products,category)=>products.filter(p=>categorySlug(p)===category.slug||p.subcategory?.parent?.slug===category.slug||p.subcategory?.parent===category._id);
-const categoryPriceSummary=products=>{const prices=products.filter(p=>p.status==='published'&&!p.priceOnRequest&&Number.isFinite(Number(p.price))&&Number(p.price)>0).map(p=>Number(p.price));if(!prices.length)return 'Price on request';const money=n=>'KSh '+Math.round(n).toLocaleString('en-KE');const low=Math.min(...prices),high=Math.max(...prices);return low===high?money(low):money(low)+' – '+money(high);};
+const categoryRelationId=value=>value&&typeof value==='object'?String(value._id||value.id||''):value==null?'':String(value);
+const categoryProducts=(products=[],category={})=>{
+ const categoryId=categoryRelationId(category._id||category.id),slug=category.slug||'';
+ return products.filter(product=>{
+  if(product.status!=='published')return false;
+  const parent=product.subcategory?.parent,parentSlug=parent&&typeof parent==='object'?parent.slug:'';
+  return categorySlug(product)===slug||product.subcategory?.slug===slug||parentSlug===slug||Boolean(categoryId&&categoryRelationId(parent)===categoryId);
+ });
+};
+const categoryPriceSummary=products=>{const prices=products.filter(p=>p.status==='published'&&!p.priceOnRequest).map(p=>productPricing(p).price).filter(price=>Number.isFinite(price)&&price>0);if(!prices.length)return 'Price on request';const money=n=>'KSh '+Math.round(n).toLocaleString('en-KE');const low=Math.min(...prices),high=Math.max(...prices);return low===high?money(low):money(low)+' – '+money(high);};
 function HomeCategoryGrid({categories,products}) {
  const items=categories.length?categories.filter(isMainShopCategory).sort(sortMainShopCategories):[...new Map(products.map(p=>[categorySlug(p),{slug:categorySlug(p),name:categoryName(p)}])).values()].filter(isMainShopCategory).sort(sortMainShopCategories);
  if(!items.length)return null;
@@ -322,7 +330,7 @@ function ProductPage({ products, loading }) {
 }
 
 function CategoryPage({ products, categories }) {
-  const { slug } = useParams(); const legacy = {'barber-chairs-and-jumbo-seats':'barber-furniture','salon-styling-chairs':'salon-furniture','massage-beds-and-pedicure-chairs':'spa-and-massage','clippers-guards-and-barber-accessories':'clippers-and-barber-tools'}; const category = categories.find((item) => item.slug === slug) || { name: PLACEHOLDER_CATEGORIES.find((name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug) || slug.replaceAll('-', ' ') }; const filtered = products.filter((item) => categorySlug(item) === slug || item.subcategory?.slug === slug || (category._id && (item.subcategory?.parent === category._id || item.subcategory?.parent?._id === category._id)));
+  const { slug } = useParams(); const legacy = {'barber-chairs-and-jumbo-seats':'barber-furniture','salon-styling-chairs':'salon-furniture','massage-beds-and-pedicure-chairs':'spa-and-massage','clippers-guards-and-barber-accessories':'clippers-and-barber-tools'}; const category = categories.find((item) => item.slug === slug) || { name: PLACEHOLDER_CATEGORIES.find((name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug) || slug.replaceAll('-', ' '), slug }; const filtered = categoryProducts(products, category);
   if (legacy[slug]) return <Navigate to={'/categories/'+legacy[slug]} replace/>;
   return <><Seo title={`${category.name} | Rashid Golo Nairobi`} description={`Shop ${category.name.toLowerCase()} in Nairobi, Kenya. Ask Rashid Golo Beauty Company for current product details and prices.`} path={`/categories/${slug}`}/><main className="page-main"><div className="container"><div className="breadcrumbs"><Link to="/">Home</Link><span>/</span><Link to="/products">Products</Link><span>/</span><b>{category.name}</b></div><div className="page-title-row"><div><span className="eyebrow">Shop category</span><h1>{category.name}</h1><p>{filtered.length} {filtered.length===1?'item':'items'} available · {categoryPriceSummary(filtered)}</p></div></div><ProductGrid products={filtered}/></div></main></>;
 }
