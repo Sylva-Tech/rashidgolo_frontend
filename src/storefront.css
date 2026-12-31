@@ -1155,3 +1155,8 @@
 .public-site .home-market-layout-three .rg-live-photo{position:relative!important;padding:28px 30px 14px!important;box-sizing:border-box}
 .public-site .home-market-layout-three .rg-live-photo .rg-banner-discount{position:absolute;top:8px;right:8px;left:auto;z-index:4;display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:5px 8px;border:0;border-radius:4px;background:#a82b24;color:#fff!important;font-size:.72rem;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 1px 3px #0003;pointer-events:none}
 @media(max-width:600px){.public-site .home-market-layout-three .rg-live-photo{padding:24px 25px 10px!important}.public-site .home-market-layout-three .rg-live-photo .rg-banner-discount{top:5px;right:5px;min-width:46px;padding:4px 6px;font-size:.65rem}}
+
+.product-stock{display:inline-flex;align-items:center;gap:5px;width:max-content;margin:5px 0 8px;font-size:.75rem;font-weight:700;color:#18733b}
+.product-stock:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.product-stock.stock-low{color:#9a5700}.product-stock.stock-out{color:#b3261e}
+.product-image-discount{z-index:10!important;top:12px!important;right:12px!important}
