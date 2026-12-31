@@ -242,7 +242,7 @@ const categoryProducts=(products=[],category={})=>{
  });
 };
 const categoryPriceSummary=products=>{const prices=products.filter(p=>p.status==='published'&&!p.priceOnRequest).map(p=>productPricing(p).price).filter(price=>Number.isFinite(price)&&price>0);if(!prices.length)return 'Price on request';const money=n=>'KSh '+Math.round(n).toLocaleString('en-KE');const low=Math.min(...prices),high=Math.max(...prices);return low===high?money(low):money(low)+' – '+money(high);};
-const categoryImageUrl=url=>{if(typeof url!=='string'||!url)return '';return url.replace(/(https?:\\/\\/res\\.cloudinary\\.com\\/[^/]+\\/image\\/upload\\/)(?:(?:c_[^/]+|w_\\d+|h_\\d+|q_[^/]+|f_[^/]+|ar_[^/]+)\\/)?/i,'$1c_fit,w_900,h_900,q_auto,f_auto/');};
+const categoryImageUrl=url=>{if(typeof url!=='string'||!url)return '';return url.replace(/(https?:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?:(?:c_[^/]+|w_\d+|h_\d+|q_[^/]+|f_[^/]+|ar_[^/]+)\/)?/i,'$1c_fit,w_900,h_900,q_auto,f_auto/');};
 function HomeCategoryGrid({categories,products}) {
  const items=categories.length?categories.filter(isMainShopCategory).sort(sortMainShopCategories):[...new Map(products.map(p=>[categorySlug(p),{slug:categorySlug(p),name:categoryName(p)}])).values()].filter(isMainShopCategory).sort(sortMainShopCategories);
  if(!items.length)return null;
