@@ -1096,3 +1096,23 @@
 .public-site .home-market-layout-three .rg-flip-card:hover .rg-flip-inner{transform:none}
 .public-site .home-market-layout-three .rg-flip-card.is-flipped .rg-flip-inner,
 .public-site .home-market-layout-three .rg-flip-card.is-flipped:hover .rg-flip-inner{transform:rotateY(180deg)}
+
+/* Compact banner CTA and a moving black ribbon fading into the white surface. */
+.public-site .home-market-layout-three .home-banner-main>.rg-panel{position:relative;overflow:hidden;isolation:isolate}
+.public-site .home-market-layout-three .home-banner-main>.rg-panel::before{content:"";position:absolute;z-index:2;top:0;bottom:0;left:0;width:12px;pointer-events:none;background:linear-gradient(to right,#161616 0%,#252525 28%,#777 58%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 92%,transparent 100%)}
+.public-site .home-market-layout-three .home-banner-main>.rg-panel::after{content:"";position:absolute;z-index:2;left:0;top:0;bottom:0;width:6px;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 18px,#ffffffaa 30px,transparent 42px 70px);background-size:100% 140px;animation:offer-ribbon-run 3s linear infinite;opacity:.45}
+@keyframes offer-ribbon-run{from{background-position:0 0}to{background-position:0 140px}}
+.public-site .home-market-layout-three .rg-live-copy .button,
+.public-site .home-market-layout-three .rg-flip-back .button{width:auto!important;max-width:100%;min-height:34px;padding:6px 12px!important;font-size:.76rem!important;line-height:1.2;border-radius:5px;justify-content:center;align-self:flex-start}
+.public-site .home-market-layout-three .rg-live-copy .button svg,
+.public-site .home-market-layout-three .rg-flip-back .button svg{width:14px;height:14px}
+@media(prefers-reduced-motion:reduce){.public-site .home-market-layout-three .home-banner-main>.rg-panel::after{animation:none}}
+/* Featured product cards: dissolve white photo into the dark information panel. */
+.public-site .featured-products-section .product-card{border:0!important;overflow:hidden;background:#1b1b1b!important}
+.public-site .featured-products-section .product-image{position:relative;background:#fff;overflow:hidden}
+.public-site .featured-products-section .product-image img{object-fit:contain;object-position:center}
+.public-site .featured-products-section .product-image::after{content:"";position:absolute;inset:auto 0 0;height:26%;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,#ffffff33 22%,#b5b5b5 55%,#1b1b1b 100%)}
+.public-site .featured-products-section .product-card .product-card-info{position:relative;margin-top:0;background:linear-gradient(to bottom,#1b1b1b 0%,#222 100%)!important;color:#fff!important}
+.public-site .featured-products-section .product-card .product-name{color:#fff!important}
+.public-site .featured-products-section .product-card .product-card-description{color:#e5e5e5!important}
+@media(max-width:600px){.public-site .home-market-layout-three .rg-live-copy .button,.public-site .home-market-layout-three .rg-flip-back .button{min-height:32px;padding:5px 10px!important}.public-site .featured-products-section .product-image::after{height:22%}}
