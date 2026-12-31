@@ -1202,3 +1202,14 @@
 /* Product detail discount badge uses the same red treatment as shop cards. */
 .public-site .detail-image{position:relative}
 .public-site .detail-image .product-image-discount{top:14px;right:14px}
+
+/* Clear, persistent per-product sale presentation */
+.public-site .product-image{position:relative;isolation:isolate;overflow:hidden}
+.public-site .product-image>img{position:relative;z-index:0}
+.public-site .product-image>.product-image-discount,.public-site .detail-image>.product-image-discount{display:inline-flex!important;position:absolute!important;top:12px!important;right:12px!important;left:auto!important;z-index:20!important;visibility:visible!important;opacity:1!important;transform:none!important;min-width:58px;min-height:30px;padding:6px 9px!important;border:0!important;border-radius:5px!important;background:#c62828!important;color:#fff!important;font-size:.75rem!important;font-weight:850!important;line-height:1!important;box-shadow:0 3px 10px #0003!important;pointer-events:none}
+.public-site .shop-price.has-product-discount{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.public-site .shop-price-discount-line{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:2px}
+.public-site .shop-price-discount-line del{color:#777!important;font-size:.82rem}
+.public-site .shop-price .shop-discount{display:inline-flex;align-items:center;padding:4px 7px;border-radius:4px;background:#c62828!important;color:#fff!important;font-size:.72rem;font-weight:850}
+.public-site .shop-you-save{color:#277347;font-size:.72rem;font-weight:700}
+@media(max-width:600px){.public-site .product-image>.product-image-discount,.public-site .detail-image>.product-image-discount{top:8px!important;right:8px!important;min-width:52px;min-height:27px;font-size:.68rem!important}}
