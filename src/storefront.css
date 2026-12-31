@@ -1091,3 +1091,8 @@
 .public-site .home-market-layout-three .rg-flip-caption small{color:#625747;font-size:.72rem}
 .public-site .home-market-layout-three .rg-live-photo img{object-fit:contain!important;object-position:center}
 @media(max-width:600px){.public-site .home-market-layout-three .rg-flip-front>img{height:200px}.public-site .home-market-layout-three .rg-banner-price>strong{font-size:1.15rem!important}}
+
+/* Spotlight only flips after an explicit click, never merely on hover. */
+.public-site .home-market-layout-three .rg-flip-card:hover .rg-flip-inner{transform:none}
+.public-site .home-market-layout-three .rg-flip-card.is-flipped .rg-flip-inner,
+.public-site .home-market-layout-three .rg-flip-card.is-flipped:hover .rg-flip-inner{transform:rotateY(180deg)}
