@@ -1002,3 +1002,17 @@
 .public-site .home-market-layout-three .rg-live-prices{color:#76520b}
 .public-site .home-market-layout-three .rg-flip-front,.public-site .home-market-layout-three .rg-flip-front>img{background:#f7f5f0}
 .public-site .home-market-layout-three .rg-flip-front>img{mix-blend-mode:normal}
+
+/* Explicit white surfaces for the homepage product-photo banners only. */
+.public-site .home-market-layout-three .rg-live-panel .rg-live-content,
+.public-site .home-market-layout-three .rg-live-panel .rg-live-photo,
+.public-site .home-market-layout-three .rg-live-panel .rg-live-copy,
+.public-site .home-market-layout-three .rg-flip-panel .rg-flip-front,
+.public-site .home-market-layout-three .rg-flip-panel .rg-flip-front>img,
+.public-site .home-market-layout-three .rg-live-panel .rg-live-photo img {
+ background-color:#fff !important;
+}
+.public-site .home-market-layout-three .rg-live-panel .rg-live-photo img,
+.public-site .home-market-layout-three .rg-flip-panel .rg-flip-front>img {
+ mix-blend-mode:normal !important;
+}
