@@ -101,7 +101,7 @@ function SitemapPage() {
 
 function ProductPrice({product, showRequest = false}) {
  const price=Number(product.price), original=Number(product.originalPrice);
- const known=Number.isFinite(price)&&price>0&&!product.priceOnRequest;
+ const known=Number.isFinite(price)&&price>0;
  const discount=known&&original>price?Math.round((original-price)/original*100):0;
  return <div className="shop-price">{known&&<strong>{money(price)}</strong>}{!known&&showRequest&&<strong className="price-request">Price on request</strong>}{discount>0&&<div><del>{money(original)}</del> <span className="shop-discount">-{discount}%</span></div>}</div>;
 }
@@ -115,6 +115,7 @@ function BannerPrice({ product }) {
   {hasDiscount&&<span className="rg-banner-price-meta"><del>{money(original)}</del><span>Save {Math.max(1,Math.round((original-price)/original*100))}%</span></span>}
  </div>;
 }
+function StockStatus({product}) { const value=product.availability; const low=['low_stock','few_remaining'].includes(value); const out=['out_of_stock','unavailable'].includes(value); return <span className={'product-stock '+(out?'stock-out':low?'stock-low':'stock-in')}>{out?'Out of stock':low?'Few remaining':'In stock'}</span>; }
 function ProductCard({ product }) {
   const featuredDescriptions = {"barber-chairs-and-jumbo-seats":"Durable, comfortable seating for modern barbershops.","salon-styling-chairs":"Comfortable, stylish chairs designed for everyday salon use.","shampoo-and-backwash-units":"Professional shampoo and backwash equipment for your salon."};
   const categoryKey = product.category?.slug || '';
@@ -130,7 +131,7 @@ function ProductCard({ product }) {
       {product.featured && <span className="image-tag">Featured</span>}
       {Number(product.price)>0&&Number(product.originalPrice)>Number(product.price)&&<span className="product-image-discount">-{Math.max(1,Math.round((1-Number(product.price)/Number(product.originalPrice))*100))}% OFF</span>}
     </Link>
-    <div className="product-card-info">{(product.brand||product.category?.name)&&<div className="product-brand-label">{product.brand||product.category.name}</div>}<Link to={`/products/${product.slug}`} className="product-name">{product.name}</Link>{(cardDescription||product.keyFeatures?.length>0)&&<p className="product-card-description">{cardDescription||product.keyFeatures.slice(0,2).join(' · ')}</p>}<ProductPrice product={product} showRequest/><button type="button" className="save-product" aria-pressed={saved} onClick={toggleSaved}>{saved?'♥ Saved':'♡ Save product'}</button>{saveError&&<p role="alert">{saveError}</p>}<div className="shop-actions"><button className="button shop-add" type="button" disabled={product.availability === 'unavailable'} onClick={()=>addItem(product)}><ShoppingCart size={16}/> {product.availability === 'unavailable'?'Out of stock':'Add to cart'}</button><a className="button shop-whatsapp" href={WA_LINK(`Hello Rashid Golo, I would like to enquire about ${product.name}.`)} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Order via WhatsApp</a></div></div>
+    <div className="product-card-info">{(product.brand||product.category?.name)&&<div className="product-brand-label">{product.brand||product.category.name}</div>}<Link to={`/products/${product.slug}`} className="product-name">{product.name}</Link>{(cardDescription||product.keyFeatures?.length>0)&&<p className="product-card-description">{cardDescription||product.keyFeatures.slice(0,2).join(' · ')}</p>}<ProductPrice product={product} showRequest/><StockStatus product={product}/><button type="button" className="save-product" aria-pressed={saved} onClick={toggleSaved}>{saved?'♥ Saved':'♡ Save product'}</button>{saveError&&<p role="alert">{saveError}</p>}<div className="shop-actions"><button className="button shop-add" type="button" disabled={['unavailable','out_of_stock'].includes(product.availability)} onClick={()=>addItem(product)}><ShoppingCart size={16}/> {product.availability === 'unavailable'?'Out of stock':'Add to cart'}</button><a className="button shop-whatsapp" href={WA_LINK(`Hello Rashid Golo, I would like to enquire about ${product.name}.`)} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Order via WhatsApp</a></div></div>
   </article>;
 }
 
@@ -743,7 +744,7 @@ function AdminEditor({ tab, items, categories, save, remove, has, busy, setBusy,
         control = <select name={key} defaultValue={typeof val(key)==='object'?val(key)?._id:val(key)}><option value="">No subcategory</option>{children.map(c=><option key={c._id} value={c._id}>{c.name}</option>)}</select>;
       } else if (type === 'availability' || type === 'product-status' || type === 'ad-status' || type === 'placement') {
         const choices = {
-          availability: ['in_stock', 'out_of_stock'],
+          availability: ['in_stock', 'low_stock', 'out_of_stock'],
           'product-status': ['draft', 'published', 'archived'],
           'ad-status': canApproveAds ? ['draft', 'scheduled', 'active', 'inactive'] : ['draft','scheduled','inactive'],
           placement: ['home-hero', 'home-spotlight', 'home-planner', 'below-hero', 'catalogue', 'services', 'footer']
