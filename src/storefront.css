@@ -1016,3 +1016,25 @@
 .public-site .home-market-layout-three .rg-flip-panel .rg-flip-front>img {
  mix-blend-mode:normal !important;
 }
+
+/* Light, borderless merchandising cards with high-contrast copy. */
+.public-site .home-market-layout-three .home-banner-main>.rg-panel,
+.public-site .home-market-layout-three .home-banner-discover>.rg-panel{background:#fff!important;border:0!important;box-shadow:0 8px 26px #30240d18!important;color:#24211c}
+.public-site .home-market-layout-three .home-banner-main .rg-panel-heading h2,
+.public-site .home-market-layout-three .home-banner-discover .rg-panel-heading h2{color:#24211c}
+.public-site .home-market-layout-three .home-banner-main .rg-panel-heading>span,
+.public-site .home-market-layout-three .home-banner-discover .rg-panel-heading>span{color:#76520b}
+.public-site .home-market-layout-three .rg-live-content,
+.public-site .home-market-layout-three .rg-live-photo,
+.public-site .home-market-layout-three .rg-live-copy,
+.public-site .home-market-layout-three .rg-live-photo img,
+.public-site .home-market-layout-three .rg-flip-front,
+.public-site .home-market-layout-three .rg-flip-front>img{background:#fff!important;border:0!important}
+.public-site .home-market-layout-three .rg-live-copy h3{color:#211e17!important;opacity:1!important;visibility:visible!important}
+.public-site .home-market-layout-three .rg-live-copy .rg-product-kicker{color:#76520b!important;opacity:1!important}
+.public-site .home-market-layout-three .rg-live-prices strong{color:#76520b!important;opacity:1!important}
+.public-site .home-market-layout-three .rg-live-prices del{color:#625b50!important}
+.public-site .home-market-layout-three .rg-live-copy .button{color:#211e17!important;opacity:1!important}
+.public-site .home-market-layout-three .rg-slide-controls>button,
+.public-site .home-market-layout-three .rg-flip-nav button{background:#fff;color:#76520b;border:1px solid #b49b62}
+.public-site .home-market-layout-three .rg-flip-caption{color:#24211c;background:#fff}
