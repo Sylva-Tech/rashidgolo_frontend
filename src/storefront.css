@@ -1180,3 +1180,10 @@
 .public-site .home-market-layout-three .rg-live-panel .rg-live-copy .button{min-height:42px;border-radius:5px}
 .public-site .home-market-layout-three .rg-live-panel .rg-slide-controls{border-top:1px solid #eee7dc;margin:0;padding:10px 12px}
 @media(max-width:600px){.public-site .home-market-layout-three .rg-live-panel .rg-panel-heading{padding:12px 12px 4px}.public-site .home-market-layout-three .rg-live-panel .rg-live-copy{padding:10px 12px 12px!important}.product-card-meta{gap:5px}.product-rating{font-size:.68rem}}
+
+.product-rating-wrap{position:relative;margin-left:auto}
+.product-rating-wrap .product-rating{border:0;background:transparent;color:inherit;padding:3px 0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:.73rem;font-weight:650}
+.product-rating-wrap .product-rating:hover{text-decoration:underline}
+.product-rating-wrap .product-rating:focus-visible{outline:2px solid #c77b12;outline-offset:3px;border-radius:3px}
+.product-rating-details{position:absolute;right:0;top:calc(100% + 6px);z-index:12;width:max-content;max-width:220px;padding:10px 12px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#222;box-shadow:0 4px 12px #0002;font-size:.75rem;line-height:1.4}
+.product-rating-details strong,.product-rating-details span{display:block}
