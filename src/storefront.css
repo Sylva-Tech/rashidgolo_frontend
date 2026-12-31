@@ -1213,3 +1213,38 @@
 .public-site .shop-price .shop-discount{display:inline-flex;align-items:center;padding:4px 7px;border-radius:4px;background:#c62828!important;color:#fff!important;font-size:.72rem;font-weight:850}
 .public-site .shop-you-save{color:#277347;font-size:.72rem;font-weight:700}
 @media(max-width:600px){.public-site .product-image>.product-image-discount,.public-site .detail-image>.product-image-discount{top:8px!important;right:8px!important;min-width:52px;min-height:27px;font-size:.68rem!important}}
+
+/* Keep sale information visible and readable in narrow two-column cards. */
+@media (max-width: 767px) {
+  .public-site .product-card { min-width: 0; height: auto; }
+  .public-site .product-card-info { min-width: 0; height: auto; overflow: visible; }
+  .public-site .product-card .shop-price.has-product-discount,
+  .public-site .product-page .shop-price.has-product-discount {
+    display: flex !important; visibility: visible !important; opacity: 1 !important;
+    position: static; width: 100%; height: auto; min-height: 0;
+    flex-direction: column; align-items: flex-start; gap: 3px; overflow: visible;
+  }
+  .public-site .product-card .shop-price.has-product-discount > strong,
+  .public-site .product-page .shop-price.has-product-discount > strong {
+    display: block; color: #8a5a00 !important; font-size: .95rem; line-height: 1.3;
+    font-weight: 800; overflow-wrap: anywhere;
+  }
+  .public-site .product-card .shop-price-discount-line,
+  .public-site .product-page .shop-price-discount-line {
+    display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+    width: 100%; height: auto; overflow: visible; margin: 0;
+  }
+  .public-site .shop-price-discount-line del { color: #666 !important; font-size: .75rem; }
+  .public-site .shop-price-discount-line .shop-discount {
+    display: inline-flex !important; visibility: visible !important; opacity: 1 !important;
+    background: #b3261e !important; color: #fff !important; font-size: .7rem;
+    white-space: nowrap; line-height: 1.2;
+  }
+  .public-site .shop-you-save { flex-basis: 100%; font-size: .72rem; color: #555; }
+  .public-site .product-card .product-image { position: relative; }
+  .public-site .product-card .product-image > .product-image-discount {
+    display: inline-flex !important; visibility: visible !important; opacity: 1 !important;
+    top: 8px !important; right: 8px !important; left: auto !important;
+    min-width: 0; min-height: 0; font-size: .68rem !important; padding: 5px 7px !important;
+  }
+}
