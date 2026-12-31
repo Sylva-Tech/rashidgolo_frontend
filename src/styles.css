@@ -183,3 +183,5 @@
 .category-tree-panel+.admin-panel .admin-form label:has(select[name=parent]){grid-column:1/-1}
 .category-tree-panel+.admin-panel select[name=parent]{min-height:44px;width:100%}
 @media(max-width:640px){.category-tree-group>summary{gap:7px;padding:11px 9px}.category-tree-count{font-size:.68rem}.category-tree-children{padding-left:18px}.category-tree-row{flex-wrap:wrap}.category-tree-row .category-status{margin-left:8px}}
+
+.category-parent-help{display:block;margin-top:6px;color:#777;font-size:.78rem;line-height:1.45}
