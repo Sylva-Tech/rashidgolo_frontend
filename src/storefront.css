@@ -1271,3 +1271,6 @@
     font-size: .68rem !important; padding: 5px 7px !important;
   }
 }
+
+/* Category tiles retain equal rows and readable descriptions on every screen. */
+.public-site .home-category-grid{align-items:stretch}.public-site .home-category-tile small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.4;min-height:3em}.category-admin-preview{display:flex;flex-direction:column;gap:8px;max-width:240px;padding:12px;border:1px solid #ddd;border-radius:8px}.category-admin-preview img,.category-admin-preview .home-category-placeholder{width:100%;aspect-ratio:1.35;object-fit:contain;background:#f4f1eb}.category-admin-preview small{color:#555}
