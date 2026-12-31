@@ -99,12 +99,19 @@ function SitemapPage() {
  return <><Seo title="Sitemap | Rashid Golo Beauty Company" path="/sitemap"/><main className="page-main"><div className="container narrow"><h1>Sitemap</h1><p>Quickly find the pages and services you need.</p>{sections.map(([heading,links])=><section key={heading}><h2>{heading}</h2><ul>{links.map(([label,path])=><li key={path}><Link to={path}>{label}</Link></li>)}</ul></section>)}</div></main></>;
 }
 
-function productDiscountPercent(product) { const price=Number(product?.price), original=Number(product?.originalPrice); return Number.isFinite(price)&&price>0&&Number.isFinite(original)&&original>price?Math.max(1,Math.round(((original-price)/original)*100)):0; }
+function priceNumber(value) { if(value===null||value===undefined||value==='') return NaN; const parsed=typeof value==='number'?value:Number(String(value).replace(/[^0-9.-]/g,'')); return Number.isFinite(parsed)?parsed:NaN; }
+function productDiscountPercent(product) {
+ const supplied=priceNumber(product?.discountPercent);
+ if(Number.isFinite(supplied)&&supplied>0) return Math.min(99,Math.round(supplied));
+ const price=priceNumber(product?.price),original=priceNumber(product?.originalPrice);
+ return Number.isFinite(price)&&price>0&&Number.isFinite(original)&&original>price?Math.max(1,Math.min(99,Math.round(((original-price)/original)*100))):0;
+}
 function ProductPrice({product, showRequest = false}) {
- const price=Number(product.price), original=Number(product.originalPrice);
+ const price=priceNumber(product?.price), original=priceNumber(product?.originalPrice);
  const known=Number.isFinite(price)&&price>0;
  const discount=productDiscountPercent(product);
- return <div className="shop-price">{known&&<strong>{money(price)}</strong>}{!known&&showRequest&&<strong className="price-request">Price on request</strong>}{discount>0&&<div><del>{money(original)}</del> <span className="shop-discount">-{discount}%</span></div>}</div>;
+ const hasOriginal=Number.isFinite(original)&&original>price&&Number.isFinite(price);
+ return <div className={'shop-price'+(discount>0?' has-product-discount':'')}>{known&&<strong>{money(price)}</strong>}{!known&&showRequest&&<strong className="price-request">Price on request</strong>}{discount>0&&<div className="shop-price-discount-line">{hasOriginal&&<del>{money(original)}</del>}<span className="shop-discount">-{discount}% OFF</span><span className="shop-you-save">You save {hasOriginal?money(original-price):discount+'%'}</span></div>}</div>;
 }
 function BannerPrice({ product }) {
  const price=Number(product?.price),original=Number(product?.originalPrice);
