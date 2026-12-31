@@ -1069,3 +1069,25 @@
 .public-site .home-market-layout-three .rg-live-copy .button{display:inline-flex!important;opacity:1!important;visibility:visible!important;color:#211e17!important;background:#f5a623!important;font-weight:700}
 .public-site .home-market-layout-three .rg-banner-discount{z-index:3}
 @media(max-width:600px){.public-site .home-market-layout-three .rg-live-photo{aspect-ratio:1/1;padding:10px}.public-site .home-market-layout-three .rg-live-copy h3{font-size:1.05rem!important}}
+
+/* Shared offer presentation for both homepage product banners. */
+.public-site .home-market-layout-three .rg-live-content,
+.public-site .home-market-layout-three .rg-flip-front{background:#fff!important;color:#24211c!important}
+.public-site .home-market-layout-three .rg-live-copy,
+.public-site .home-market-layout-three .rg-flip-caption{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px;background:#fff!important;color:#24211c!important}
+.public-site .home-market-layout-three .rg-live-copy h3,
+.public-site .home-market-layout-three .rg-flip-caption>b{display:block!important;color:#211e17!important;font-size:1.12rem!important;font-weight:750;line-height:1.3;margin:0;opacity:1!important;visibility:visible!important}
+.public-site .home-market-layout-three .rg-offer-message{display:block!important;color:#40382b!important;font-size:.84rem;line-height:1.4;opacity:1!important}
+.public-site .home-market-layout-three .rg-banner-price{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px 9px;color:#3d2b05!important;opacity:1!important;visibility:visible!important}
+.public-site .home-market-layout-three .rg-banner-price-label{flex-basis:100%;font-size:.7rem;font-weight:700;color:#51493b;text-transform:uppercase;letter-spacing:.04em}
+.public-site .home-market-layout-three .rg-banner-price>strong{display:inline-block!important;font-size:1.3rem!important;font-weight:800!important;line-height:1.2;color:#684400!important;opacity:1!important;visibility:visible!important}
+.public-site .home-market-layout-three .rg-banner-price-meta{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.78rem;color:#51493b}
+.public-site .home-market-layout-three .rg-banner-price-meta del{color:#51493b!important}
+.public-site .home-market-layout-three .rg-banner-price-meta>span{background:#fff1cc;color:#684400;border-radius:4px;padding:2px 6px;font-weight:700}
+.public-site .home-market-layout-three .rg-flip-card{min-height:0;flex:1}
+.public-site .home-market-layout-three .rg-flip-front{display:flex;flex-direction:column;overflow:hidden}
+.public-site .home-market-layout-three .rg-flip-front>img{display:block;flex:0 1 auto;width:100%;height:220px;min-height:0;object-fit:contain!important;object-position:center;mix-blend-mode:normal!important;background:#fff!important}
+.public-site .home-market-layout-three .rg-flip-caption{flex:1}
+.public-site .home-market-layout-three .rg-flip-caption small{color:#625747;font-size:.72rem}
+.public-site .home-market-layout-three .rg-live-photo img{object-fit:contain!important;object-position:center}
+@media(max-width:600px){.public-site .home-market-layout-three .rg-flip-front>img{height:200px}.public-site .home-market-layout-three .rg-banner-price>strong{font-size:1.15rem!important}}
