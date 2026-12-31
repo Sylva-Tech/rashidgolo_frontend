@@ -230,10 +230,8 @@ function HomeBannerNavigation({children}) {
  const names=['Featured Finds','Discover Something New','Build Your Setup'];
  return <div className="container home-banner-navigation"><div ref={rail} className="home-market-layout home-market-layout-three" onTouchStart={pause} onPointerDown={pause} onWheel={pause} onFocus={pause}>{children}</div><div className="home-banner-direction" aria-label="Choose a homepage banner"><div className="home-banner-indicators">{Array.from({length:count},(_,i)=><button type="button" key={i} className={active===i?'active':''} aria-label={'View '+(names[i]||'banner '+(i+1))} aria-pressed={active===i} onClick={()=>{pause();go(i);}}><span/></button>)}</div><button type="button" className="home-banner-motion" aria-label={paused?'Resume automatic banner movement':'Pause automatic banner movement'} onClick={()=>setPaused(v=>!v)}>{paused?'Play':'Pause'}</button></div></div>;
 }
-const MAIN_CATEGORY_SLUGS=['barber-chairs','barber-furniture','barber-stations','blades','brushes','capes','clippers','combs','conditioner','curlers','disposables','facial-beds'];
-const mainCategoryRank=c=>MAIN_CATEGORY_SLUGS.indexOf(c.slug);
-const isMainShopCategory=c=>!taxonomyId(c.parent)&&mainCategoryRank(c)>=0;
-const sortMainShopCategories=(a,b)=>mainCategoryRank(a)-mainCategoryRank(b);
+const isMainShopCategory=c=>!taxonomyId(c.parent)&&c.published!==false;
+const sortMainShopCategories=(a,b)=>(Number(a.sortOrder)||0)-(Number(b.sortOrder)||0)||String(a.name||'').localeCompare(String(b.name||''));
 function HomeCategoryGrid({categories,products}) {
  const items=categories.length?categories.filter(isMainShopCategory).sort(sortMainShopCategories):[...new Map(products.map(p=>[categorySlug(p),{slug:categorySlug(p),name:categoryName(p)}])).values()].filter(isMainShopCategory).sort(sortMainShopCategories);
  if(!items.length)return null;
@@ -688,9 +686,8 @@ function ProductTaxonomy({item,categories,products,onReady}) {
 }
 function CategoryTreeList({items,setSelected,remove,canDelete}) {
  const parents=items.filter(c=>!taxonomyId(c.parent)).sort(taxonomySort);
- const canonicalCount=new Set(parents.map(mainCategoryRank).filter(rank=>rank>=0)).size;
  const row=item=>{const count=items.filter(c=>taxonomyId(c.parent)===item._id).length;return <div className="record-row category-tree-row" key={item._id}><button type="button" onClick={()=>setSelected(item)}><strong>{item.name}</strong><small>{count} {count===1?'subcategory':'subcategories'} · Edit category</small></button><span className={'category-status '+(item.published?'is-published':'is-draft')}>{item.published?'Published':'Draft'}</span>{canDelete&&<button type="button" className="delete-button" onClick={()=>remove('/admin/categories',item._id)} aria-label={'Delete '+item.name}>Delete</button>}</div>;};
- return <section className="admin-panel record-list category-tree-panel"><div className="category-tree-heading"><div><h2>Main categories</h2><p>{parents.length} main categories · Manage subcategories inside each category</p></div></div>{parents.map(row)}{MAIN_CATEGORY_SLUGS.length>canonicalCount&&<p role="status">{MAIN_CATEGORY_SLUGS.length-canonicalCount} of the 12 shop categories are missing from the loaded records. Add or restore them before assigning products.</p>}{!parents.length&&<p>No main categories yet.</p>}</section>;
+ return <section className="admin-panel record-list category-tree-panel"><div className="category-tree-heading"><div><h2>Main categories</h2><p>{parents.length} main categories · Manage subcategories inside each category</p></div></div>{parents.map(row)}{!parents.length&&<p>No main categories yet.</p>}</section>;
 }
 function AdminEditor({ tab, items, categories, save, remove, has, busy, setBusy, setMessage, setData, setCategories }) {
   const [productSearch,setProductSearch] = useState('');
