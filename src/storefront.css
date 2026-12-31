@@ -1198,3 +1198,7 @@
 .rg-spotlight-shop{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;min-height:40px;padding:8px 16px;border-radius:6px;background:#171717;color:#fff!important;text-decoration:none;font-size:.84rem;font-weight:750;box-shadow:0 2px 6px #0002}
 .rg-spotlight-shop:hover,.rg-spotlight-shop:focus-visible{background:#9b5800;color:#fff!important;outline:2px solid #c77b12;outline-offset:2px}
 @media(max-width:600px){.public-site .home-market-layout-three .rg-live-panel .rg-live-copy{padding:11px 12px 14px!important}.rg-spotlight-shop{min-height:38px;padding:7px 13px}}
+
+/* Product detail discount badge uses the same red treatment as shop cards. */
+.public-site .detail-image{position:relative}
+.public-site .detail-image .product-image-discount{top:14px;right:14px}
