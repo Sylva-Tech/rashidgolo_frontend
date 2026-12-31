@@ -1116,3 +1116,15 @@
 .public-site .featured-products-section .product-card .product-name{color:#fff!important}
 .public-site .featured-products-section .product-card .product-card-description{color:#e5e5e5!important}
 @media(max-width:600px){.public-site .home-market-layout-three .rg-live-copy .button,.public-site .home-market-layout-three .rg-flip-back .button{min-height:32px;padding:5px 10px!important}.public-site .featured-products-section .product-image::after{height:22%}}
+
+/* Catalogue and banner hierarchy */
+.product-card-info .product-brand-label,.rg-live-copy .rg-product-kicker{display:block;color:#c77b12;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.rg-live-copy .button{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;min-height:36px;padding:7px 13px;white-space:nowrap;line-height:1.2}
+.rg-live-copy .button svg{width:15px;height:15px;flex-shrink:0}
+.rg-banner-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;color:#fff;line-height:1.25}
+.rg-banner-price strong{color:#ffc05a;font-size:1.15rem;font-weight:800}
+.rg-banner-price del{color:#dedede;font-size:.78rem}
+.rg-banner-price .rg-banner-discount,.rg-banner-price>span:not(.rg-price-request){color:#fff}
+.rg-flip-caption .rg-banner-price{font-size:.8rem}
+.rg-flip-caption .rg-banner-price strong{font-size:1rem}
+@media(max-width:600px){.rg-live-copy .button{min-height:32px;padding:5px 9px;font-size:.72rem}.rg-live-copy .button svg{width:13px;height:13px}}
