@@ -1670,3 +1670,35 @@
   .public-site .category-page .product-card .shop-price>strong,
   .public-site .category-page .product-card .shop-price>.price-request{font-size:.98rem!important}
 }
+
+
+/* Category product cards use a dark information panel. Keep every price
+   element high-contrast on that panel on desktop and mobile. */
+.public-site .category-page .product-card .shop-price,
+.public-site .category-page .product-card .shop-price>strong,
+.public-site .category-page .product-card .shop-price>.price-request{
+  color:#FFE08A!important;
+  -webkit-text-fill-color:#FFE08A!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+.public-site .category-page .product-card .shop-price>strong,
+.public-site .category-page .product-card .shop-price>.price-request{
+  font-size:1.08rem!important;
+  font-weight:700!important;
+}
+.public-site .category-page .product-card .shop-price-discount-line del{
+  color:#F2B8B5!important;
+  -webkit-text-fill-color:#F2B8B5!important;
+  opacity:1!important;
+}
+.public-site .category-page .product-card .shop-price-discount-line .shop-discount{
+  background:#B3261E!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.public-site .category-page .product-card .shop-you-save{
+  color:#A8E6BE!important;
+  -webkit-text-fill-color:#A8E6BE!important;
+  opacity:1!important;
+}
