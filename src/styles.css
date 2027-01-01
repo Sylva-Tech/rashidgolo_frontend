@@ -185,3 +185,7 @@
 @media(max-width:640px){.category-tree-group>summary{gap:7px;padding:11px 9px}.category-tree-count{font-size:.68rem}.category-tree-children{padding-left:18px}.category-tree-row{flex-wrap:wrap}.category-tree-row .category-status{margin-left:8px}}
 
 .category-parent-help{display:block;margin-top:6px;color:#777;font-size:.78rem;line-height:1.45}
+
+
+/* Admin help manual action in the dashboard header */
+.admin-topbar-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.admin-topbar .admin-manual-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#6f5420;border-color:#cbb77f;background:#fffdf8}.admin-topbar .admin-manual-link:hover{background:#f8f1df;border-color:#a87920;color:#62470e}@media(max-width:600px){.admin-topbar-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.admin-topbar-actions>.button{width:100%;min-width:0;white-space:normal;text-align:center;font-size:.68rem;padding:8px 6px}}@media(max-width:380px){.admin-topbar-actions{grid-template-columns:1fr}.admin-topbar-actions>.button{justify-content:center}}
