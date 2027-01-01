@@ -835,7 +835,7 @@ export default function App({ initialData = {} }) {
     setCartItems((current) => {
       const existing = current.find((item) => item.slug === product.slug);
       if (existing) return current.map((item) => item.slug === product.slug ? { ...item, quantity: Math.min(100, item.quantity + 1) } : item);
-      return [...current, { slug: product.slug, name: product.name, category: categoryName(product), quantity: 1, price: product.price ?? null, priceOnRequest: product.priceOnRequest !== false || product.price == null, image: (product.images?.find((image) => image.isPrimary) || product.images?.[0])?.url || '' }];
+      return [...current, { slug: product.slug, name: product.name, category: categoryName(product), quantity: 1, price: product.price ?? null, priceOnRequest: product.priceOnRequest !== false || product.price == null, description: product.shortDescription || product.description || product.keyFeatures?.slice(0, 2).join(' · ') || '', image: (product.images?.find((image) => image.isPrimary) || product.images?.[0])?.url || '' }];
     });
   };
   const setQuantity = (slug, quantity) => setCartItems((current) => current.map((item) => item.slug === slug ? { ...item, quantity: Math.max(1, Math.min(100, Number(quantity) || 1)) } : item));
