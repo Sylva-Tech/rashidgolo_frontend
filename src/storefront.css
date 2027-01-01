@@ -1583,3 +1583,18 @@
   opacity:1!important;
   visibility:visible!important;
 }
+
+
+/* Match the category label beneath product photos to the Featured Finds banner gold. */
+.public-site .product-card .product-card-info .product-brand-label,
+.public-site .product-card .product-brand-label,
+.public-site .category-page .product-card .product-brand-label,
+.public-site .featured-products-section .product-card .product-brand-label,
+.public-site .home-sections .products-section .product-card .product-brand-label,
+.public-site .home-product-rail .product-card .product-brand-label {
+  color:#F1CF70!important;
+  -webkit-text-fill-color:#F1CF70!important;
+  font-weight:600!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
