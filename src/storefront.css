@@ -1542,3 +1542,29 @@
   opacity:1!important;
   visibility:visible!important;
 }
+
+
+/* Product names remain one champagne-gold colour; underline signals the
+   clickable link to the full product page and its description. */
+.public-site .product-card .product-card-info a.product-name,
+.public-site .product-card a.product-name,
+.public-site .category-page .product-card .product-card-info a.product-name,
+.public-site .category-page .product-card a.product-name,
+.public-site .product-card .product-card-info a.product-name:hover,
+.public-site .product-card .product-card-info a.product-name:focus,
+.public-site .product-card .product-card-info a.product-name:focus-visible,
+.public-site .product-card a.product-name:hover,
+.public-site .product-card a.product-name:focus-visible,
+.public-site .category-page .product-card .product-card-info a.product-name:hover,
+.public-site .category-page .product-card .product-card-info a.product-name:focus-visible{
+  color:#FFE08A!important;
+  -webkit-text-fill-color:#FFE08A!important;
+  font-weight:500!important;
+  text-decoration:underline!important;
+  text-decoration-color:#FFE08A!important;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  text-shadow:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
