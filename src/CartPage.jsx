@@ -73,7 +73,7 @@ export default function CartPage({ cart }) {
                 {items.map((item) => (
                   <article className="cart-item" key={item.slug}>
                     <Link className="cart-thumb" to={`/products/${item.slug}`}>{item.image ? <img src={item.image} alt={item.name} loading="lazy"/> : <span aria-hidden="true">✦</span>}</Link>
-                    <div className="cart-item-copy"><span>{item.category}</span><Link to={`/products/${item.slug}`}><h2>{item.name}</h2></Link><strong>{item.priceOnRequest || item.price == null ? 'Price on request' : formatPrice(item.price)}</strong></div>
+                    <div className="cart-item-copy"><span>{item.category}</span><Link className="cart-item-title-link" to={`/products/${item.slug}`}><h2>{item.name}</h2></Link>{item.description && <p className="cart-item-description">{item.description}</p>}<strong>{item.priceOnRequest || item.price == null ? 'Price on request' : formatPrice(item.price)}</strong><Link className="cart-item-view-link" to={`/products/${item.slug}`}>View full product details <ArrowRight size={14}/></Link></div>
                     <div className="quantity-control" aria-label={`Quantity for ${item.name}`}><button type="button" onClick={() => setQuantity(item.slug, item.quantity - 1)} aria-label={`Reduce ${item.name} quantity`}><Minus size={15}/></button><output>{item.quantity}</output><button type="button" onClick={() => setQuantity(item.slug, item.quantity + 1)} aria-label={`Add one ${item.name}`}><Plus size={15}/></button></div>
                     <button className="remove-item" type="button" onClick={() => removeItem(item.slug)} aria-label={`Remove ${item.name}`}><Trash2 size={17}/></button>
                   </article>
