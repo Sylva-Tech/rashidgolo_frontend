@@ -1450,3 +1450,35 @@
     margin:6px 0 8px!important;
   }
 }
+
+
+/* Product names: elegant gold/white colour with regular (non-bold) weight.
+   Dark product panels use soft gold; light catalogue panels use deep gold
+   so the name remains readable without changing card backgrounds. */
+.public-site .product-card .product-card-info .product-name{
+  color:#e5bd58!important;
+  font-weight:400!important;
+  text-decoration:none!important;
+}
+.public-site .product-card .product-card-info .product-name:hover,
+.public-site .product-card .product-card-info .product-name:focus-visible{
+  color:#fff!important;
+  font-weight:400!important;
+  text-decoration:underline!important;
+  text-underline-offset:3px;
+}
+.public-site .category-page .product-card .product-card-info .product-name{
+  color:#805b12!important;
+  font-weight:400!important;
+}
+.public-site .category-page .product-card .product-card-info .product-name:hover,
+.public-site .category-page .product-card .product-card-info .product-name:focus-visible{
+  color:#a06c08!important;
+  font-weight:400!important;
+}
+.public-site .featured-products-section .product-card .product-name,
+.public-site .home-sections .products-section .product-card .product-name,
+.public-site .home-product-rail .product-card .product-name{
+  color:#e5bd58!important;
+  font-weight:400!important;
+}
