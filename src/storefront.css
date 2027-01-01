@@ -1482,3 +1482,89 @@
   color:#e5bd58!important;
   font-weight:400!important;
 }
+
+
+/* Final storefront product-name contrast: bright champagne gold on dark cards,
+   with a deeper gold on pale category cards. Keep a medium/regular weight. */
+.public-site .product-card .product-card-info a.product-name,
+.public-site .product-card a.product-name{
+  color:#ffe08a!important;
+  font-weight:500!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+  -webkit-text-fill-color:#ffe08a!important;
+}
+.public-site .product-card .product-card-info a.product-name:hover,
+.public-site .product-card .product-card-info a.product-name:focus-visible,
+.public-site .product-card a.product-name:hover,
+.public-site .product-card a.product-name:focus-visible{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-decoration:underline!important;
+  text-underline-offset:3px;
+}
+.public-site .category-page .product-card .product-card-info a.product-name,
+.public-site .category-page .product-card a.product-name{
+  color:#805600!important;
+  -webkit-text-fill-color:#805600!important;
+  text-shadow:none!important;
+  font-weight:500!important;
+}
+.public-site .category-page .product-card .product-card-info a.product-name:hover,
+.public-site .category-page .product-card .product-card-info a.product-name:focus-visible{
+  color:#563900!important;
+  -webkit-text-fill-color:#563900!important;
+}
+
+
+/* One consistent product-title colour and no hover colour/decoration change. */
+.public-site .product-card .product-card-info,
+.public-site .category-page .product-card .product-card-info{
+  background:#171717!important;
+}
+.public-site .product-card .product-card-info a.product-name,
+.public-site .product-card a.product-name,
+.public-site .category-page .product-card .product-card-info a.product-name,
+.public-site .category-page .product-card a.product-name,
+.public-site .product-card .product-card-info a.product-name:hover,
+.public-site .product-card .product-card-info a.product-name:focus,
+.public-site .product-card .product-card-info a.product-name:focus-visible,
+.public-site .product-card a.product-name:hover,
+.public-site .product-card a.product-name:focus-visible,
+.public-site .category-page .product-card .product-card-info a.product-name:hover,
+.public-site .category-page .product-card .product-card-info a.product-name:focus-visible{
+  color:#FFE08A!important;
+  -webkit-text-fill-color:#FFE08A!important;
+  font-weight:500!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+
+
+/* Product names remain one champagne-gold colour; underline signals the
+   clickable link to the full product page and its description. */
+.public-site .product-card .product-card-info a.product-name,
+.public-site .product-card a.product-name,
+.public-site .category-page .product-card .product-card-info a.product-name,
+.public-site .category-page .product-card a.product-name,
+.public-site .product-card .product-card-info a.product-name:hover,
+.public-site .product-card .product-card-info a.product-name:focus,
+.public-site .product-card .product-card-info a.product-name:focus-visible,
+.public-site .product-card a.product-name:hover,
+.public-site .product-card a.product-name:focus-visible,
+.public-site .category-page .product-card .product-card-info a.product-name:hover,
+.public-site .category-page .product-card .product-card-info a.product-name:focus-visible{
+  color:#FFE08A!important;
+  -webkit-text-fill-color:#FFE08A!important;
+  font-weight:500!important;
+  text-decoration:underline!important;
+  text-decoration-color:#FFE08A!important;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  text-shadow:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
