@@ -1388,3 +1388,26 @@
  .public-site .cart-item{grid-template-columns:76px minmax(0,1fr) auto;gap:9px;padding:10px}
  .public-site .cart-item-description{font-size:.78rem}
 }
+
+
+/* Category catalogue product titles: explicit high-contrast treatment. */
+.public-site .category-page .product-card{background:#f5f1e8!important;color:#211f1a!important}
+.public-site .category-page .product-card-info{background:#f5f1e8!important}
+.public-site .category-page .product-card .product-brand-label{color:#704700!important;font-weight:850!important}
+.public-site .category-page .product-card .product-name{
+ display:block!important;
+ color:#171612!important;
+ font-size:1rem!important;
+ font-weight:850!important;
+ line-height:1.4!important;
+ opacity:1!important;
+ visibility:visible!important;
+}
+.public-site .category-page .product-card .product-name:hover,
+.public-site .category-page .product-card .product-name:focus-visible{color:#8a4700!important}
+.public-site .category-page .product-card .product-card-description{color:#38352e!important;font-weight:500!important;opacity:1!important}
+.public-site .category-page .product-card .shop-price>strong{color:#171612!important;font-weight:900!important}
+@media(max-width:600px){
+ .public-site .category-page .product-card .product-name{font-size:.88rem!important;line-height:1.35!important}
+ .public-site .category-page .product-card .product-card-info{padding:9px!important}
+}
