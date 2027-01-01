@@ -1598,3 +1598,75 @@
   opacity:1!important;
   visibility:visible!important;
 }
+
+
+/* Category shop cards: keep selling prices and genuine discount details visible. */
+.public-site .category-page .product-card .shop-price{
+  display:flex!important;
+  position:static!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:26px!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:4px!important;
+  margin:7px 0 4px!important;
+  padding:0!important;
+  overflow:visible!important;
+  visibility:visible!important;
+  opacity:1!important;
+  color:#171612!important;
+  line-height:1.4!important;
+}
+.public-site .category-page .product-card .shop-price>strong,
+.public-site .category-page .product-card .shop-price>.price-request{
+  display:block!important;
+  color:#805600!important;
+  font-size:1.08rem!important;
+  font-weight:850!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.public-site .category-page .product-card .shop-price-discount-line{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:5px 8px!important;
+  margin:0!important;
+  overflow:visible!important;
+  visibility:visible!important;
+}
+.public-site .category-page .product-card .shop-price-discount-line del{
+  display:inline!important;
+  color:#a12d2d!important;
+  font-size:.82rem!important;
+  text-decoration:line-through!important;
+  opacity:1!important;
+}
+.public-site .category-page .product-card .shop-price-discount-line .shop-discount{
+  display:inline-flex!important;
+  padding:4px 7px!important;
+  border-radius:4px!important;
+  background:#b3261e!important;
+  color:#fff!important;
+  font-size:.72rem!important;
+  font-weight:850!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.public-site .category-page .product-card .shop-you-save{
+  display:block!important;
+  flex-basis:100%!important;
+  color:#277347!important;
+  font-size:.72rem!important;
+  font-weight:700!important;
+}
+@media(max-width:600px){
+  .public-site .category-page .product-card .shop-price>strong,
+  .public-site .category-page .product-card .shop-price>.price-request{font-size:.98rem!important}
+}
