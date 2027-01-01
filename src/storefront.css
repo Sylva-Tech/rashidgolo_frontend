@@ -1516,3 +1516,29 @@
   color:#563900!important;
   -webkit-text-fill-color:#563900!important;
 }
+
+
+/* One consistent product-title colour and no hover colour/decoration change. */
+.public-site .product-card .product-card-info,
+.public-site .category-page .product-card .product-card-info{
+  background:#171717!important;
+}
+.public-site .product-card .product-card-info a.product-name,
+.public-site .product-card a.product-name,
+.public-site .category-page .product-card .product-card-info a.product-name,
+.public-site .category-page .product-card a.product-name,
+.public-site .product-card .product-card-info a.product-name:hover,
+.public-site .product-card .product-card-info a.product-name:focus,
+.public-site .product-card .product-card-info a.product-name:focus-visible,
+.public-site .product-card a.product-name:hover,
+.public-site .product-card a.product-name:focus-visible,
+.public-site .category-page .product-card .product-card-info a.product-name:hover,
+.public-site .category-page .product-card .product-card-info a.product-name:focus-visible{
+  color:#FFE08A!important;
+  -webkit-text-fill-color:#FFE08A!important;
+  font-weight:500!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
