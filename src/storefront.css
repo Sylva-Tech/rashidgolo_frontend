@@ -1702,3 +1702,12 @@
   -webkit-text-fill-color:#A8E6BE!important;
   opacity:1!important;
 }
+
+
+/* Google AdSense: normal document-flow placements only; never fixed or overlaid. */
+.public-site .google-ad-slot{display:block;box-sizing:border-box;width:min(100% - 32px,1100px);margin:22px auto;padding:10px 0;clear:both;position:relative;z-index:0;overflow:hidden;text-align:center;background:transparent}
+.public-site .google-ad-label{display:block;margin:0 0 6px;color:#8b8375;font:500 .65rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.public-site .google-ad-slot ins.adsbygoogle{display:block;width:100%;min-height:90px;max-width:100%;margin:0 auto}
+.public-site .google-ad-banner{margin-top:18px;margin-bottom:26px}
+.public-site .google-ad-bottom{margin-top:30px;margin-bottom:14px}
+@media(max-width:600px){.public-site .google-ad-slot{width:calc(100% - 24px);margin:16px auto;padding:8px 0}.public-site .google-ad-slot ins.adsbygoogle{min-height:90px}}
