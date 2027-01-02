@@ -182,7 +182,7 @@ function GoogleAdUnit({ placement = 'bottom' }) {
   }, []);
   return <aside className={`google-ad-slot google-ad-${placement}`} aria-label="Advertisement">
     <span className="google-ad-label">Advertisement</span>
-    <ins ref={adRef} className="adsbygoogle" style={{ display: 'block' }} data-ad-client="ca-pub-4459388885087688" data-ad-slot="6213044659" data-ad-format="auto" data-full-width-responsive="true" />
+    <ins ref={adRef} className="adsbygoogle" style={{ display: 'block' }} data-ad-client="ca-pub-4459388885087688" data-ad-slot="6213044659" data-ad-format={placement === 'banner' ? 'horizontal' : 'auto'} data-full-width-responsive="true" />
   </aside>;
 }
 
