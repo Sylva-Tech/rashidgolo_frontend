@@ -1001,7 +1001,160 @@ function AdminEditor({ tab, items, categories, save, remove, has, busy, setBusy,
       </div>
     );
   }
-  return <div className="admin-content"><div className="admin-toolbar">{tab==='advertisements'&&<div className="admin-promotion-guide"><strong>Homepage promotion placements</strong><p>Choose a placement when creating an advertisement. Active banners appear on the public homepage.</p><div><span>01 · Main banner — home-hero</span><span>02 · Spotlight — home-spotlight</span><span>03 · Shop planner — home-planner</span></div></div>}<p>{items.length} records · {tab==='advertisements'?'Save as draft or submit for review. Only the super administrator can publish.':'Changes publish to the connected website'}</p>{canCreate && <button className="button button-orange" onClick={() => {setSelected({});if(tab==='categories')window.requestAnimationFrame(()=>document.getElementById('category-editor')?.scrollIntoView({behavior:'smooth',block:'start'}));}}>Add {names[tab]}</button>}</div>{tab==='categories'&&selected&&<div id="category-editor" className="admin-panel" role="region" aria-label="Category editor"><h2>{selected._id?'Edit '+selected.name:'Add category'}</h2><button type="button" onClick={()=>setSelected(null)}>Close editor</button>{form(selected)}{selected._id&&!taxonomyId(selected.parent)&&<section className="record-list"><div className="admin-toolbar"><h3>Subcategories</h3><button type="button" className="button button-outline" onClick={()=>setSelected({parent:selected._id})}>+ Add subcategory</button></div>{items.filter(c=>taxonomyId(c.parent)===selected._id).sort(taxonomySort).map(c=><div className="record-row" key={c._id}><button type="button" onClick={()=>setSelected(c)}>{c.name}</button>{canDelete&&<button type="button" className="delete-button" onClick={()=>remove('/admin/categories',c._id)}>Delete</button>}</div>)}<button type="button" onClick={()=>setSelected({})}>Back to main category creation</button></section>}{taxonomyId(selected.parent)&&<button type="button" onClick={()=>setSelected(items.find(c=>c._id===taxonomyId(selected.parent))||null)}>Back to parent category</button>}</div>}{tab==='categories'&&canCreate&&<button type="button" className="button button-orange" disabled={categoryPublishBusy||!items.some(item=>item.published!==true)} onClick={publishAllCategories}>{categoryPublishBusy?'Publishing categories…':'Publish all draft categories ('+items.filter(item=>item.published!==true).length+')'}</button>}<div className="admin-manage-grid">{tab==='categories'?<CategoryTreeList items={items} selected={selected} setSelected={item=>{setSelected(item);setRaw('');window.requestAnimationFrame(()=>document.getElementById('category-editor')?.scrollIntoView({behavior:'smooth',block:'start'}));}} remove={remove} canDelete={canDelete}/>:<><div className="admin-panel record-list"><h2>{names[tab]} list</h2>{items.filter(item=>tab!=='products'||((!productCategory||(item.category?._id||item.category)===productCategory||(item.subcategory?._id||item.subcategory)===productCategory)&&(!productBrand||item.brand===productBrand))).map((item) => <div className="record-row" key={item._id}><button onClick={() => { setSelected(item); setRaw(''); }}>{item.name || item.title || item.text || item.businessName || 'Untitled'}{item.brand && <small>{item.brand}</small>}<small>{item.status || (item.published ? 'Published' : 'Draft')}</small></button>{tab==='products' && has('products.edit') && <button type="button" onClick={()=>toggleFeatured(item)}>{item.featured?'Remove from featured':'Add to featured'}</button>}{canDelete && item._id && <button className="delete-button" onClick={() => remove(endpoint,item._id)} aria-label={`Delete ${item.name || item.title || 'item'}`}>Delete</button>}</div>)}{!items.length && <p className="empty-admin">No records yet.</p>}</div>}<div className="admin-panel" hidden={tab==='categories'}><h2>{selected ? `Edit ${names[tab]}` : `Select or add ${names[tab]}`}</h2>{tab==='advertisements'&&selected&&<div style={{marginBottom:16}}><h3>Advertisement preview</h3>{selected.desktopImage&&<img src={selected.desktopImage} alt={selected.title||'Advertisement preview'} style={{maxWidth:'100%',maxHeight:220,objectFit:'contain'}}/>}<p>{selected.title}</p><p>{selected.description}</p>{selected.destinationUrl&&<p>{selected.buttonText||'Visit'}: {selected.destinationUrl}</p>}</div>}{selected ? form(selected) : <p className="empty-admin">Choose an item from the list, or add a new one.</p>}</div></>}</div></div></div>;
+  return (
+    <div className="admin-content">
+      <div className="admin-toolbar">
+        {tab === 'advertisements' && (
+          <div className="admin-promotion-guide">
+            <strong>Homepage promotion placements</strong>
+            <p>Choose a placement when creating an advertisement. Active banners appear on the public homepage.</p>
+            <div>
+              <span>01 · Main banner — home-hero</span>
+              <span>02 · Spotlight — home-spotlight</span>
+              <span>03 · Shop planner — home-planner</span>
+            </div>
+          </div>
+        )}
+        <p>
+          {items.length} records · {tab === 'advertisements'
+            ? 'Save as draft or submit for review. Only the super administrator can publish.'
+            : 'Changes publish to the connected website'}
+        </p>
+        {canCreate && (
+          <button
+            className="button button-orange"
+            onClick={() => {
+              setSelected({});
+              if (tab === 'categories') {
+                window.requestAnimationFrame(() => document.getElementById('category-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+              }
+            }}
+          >
+            Add {names[tab]}
+          </button>
+        )}
+      </div>
+
+      {tab === 'categories' && selected && (
+        <div id="category-editor" className="admin-panel" role="region" aria-label="Category editor">
+          <h2>{selected._id ? 'Edit ' + selected.name : 'Add category'}</h2>
+          <button type="button" onClick={() => setSelected(null)}>Close editor</button>
+          {form(selected)}
+          {selected._id && !taxonomyId(selected.parent) && (
+            <section className="record-list">
+              <div className="admin-toolbar">
+                <h3>Subcategories</h3>
+                <button type="button" className="button button-outline" onClick={() => setSelected({ parent: selected._id })}>
+                  + Add subcategory
+                </button>
+              </div>
+              {items
+                .filter((category) => taxonomyId(category.parent) === selected._id)
+                .sort(taxonomySort)
+                .map((category) => (
+                  <div className="record-row" key={category._id}>
+                    <button type="button" onClick={() => setSelected(category)}>{category.name}</button>
+                    {canDelete && (
+                      <button type="button" className="delete-button" onClick={() => remove('/admin/categories', category._id)}>
+                        Delete
+                      </button>
+                    )}
+                  </div>
+                ))}
+              <button type="button" onClick={() => setSelected({})}>Back to main category creation</button>
+            </section>
+          )}
+          {taxonomyId(selected.parent) && (
+            <button
+              type="button"
+              onClick={() => setSelected(items.find((category) => category._id === taxonomyId(selected.parent)) || null)}
+            >
+              Back to parent category
+            </button>
+          )}
+        </div>
+      )}
+
+      {tab === 'categories' && canCreate && (
+        <button
+          type="button"
+          className="button button-orange"
+          disabled={categoryPublishBusy || !items.some((item) => item.published !== true)}
+          onClick={publishAllCategories}
+        >
+          {categoryPublishBusy
+            ? 'Publishing categories…'
+            : 'Publish all draft categories (' + items.filter((item) => item.published !== true).length + ')'}
+        </button>
+      )}
+
+      <div className="admin-manage-grid">
+        {tab === 'categories' ? (
+          <CategoryTreeList
+            items={items}
+            selected={selected}
+            setSelected={(item) => {
+              setSelected(item);
+              setRaw('');
+              window.requestAnimationFrame(() => document.getElementById('category-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+            }}
+            remove={remove}
+            canDelete={canDelete}
+          />
+        ) : (
+          <>
+            <div className="admin-panel record-list">
+              <h2>{names[tab]} list</h2>
+              {items.map((item) => (
+                <div className="record-row" key={item._id}>
+                  <button type="button" onClick={() => { setSelected(item); setRaw(''); }}>
+                    {item.name || item.title || item.text || item.businessName || 'Untitled'}
+                    {item.brand && <small>{item.brand}</small>}
+                    <small>{item.status || (item.published ? 'Published' : 'Draft')}</small>
+                  </button>
+                  {canDelete && item._id && (
+                    <button
+                      type="button"
+                      className="delete-button"
+                      onClick={() => remove(endpoint, item._id)}
+                      aria-label={'Delete ' + (item.name || item.title || 'item')}
+                    >
+                      Delete
+                    </button>
+                  )}
+                </div>
+              ))}
+              {!items.length && <p className="empty-admin">No records yet.</p>}
+            </div>
+
+            <div className="admin-panel" hidden={tab === 'categories'}>
+              <h2>{selected ? 'Edit ' + names[tab] : 'Select or add ' + names[tab]}</h2>
+              {tab === 'advertisements' && selected && (
+                <div style={{ marginBottom: 16 }}>
+                  <h3>Advertisement preview</h3>
+                  {selected.desktopImage && (
+                    <img
+                      src={selected.desktopImage}
+                      alt={selected.title || 'Advertisement preview'}
+                      style={{ maxWidth: '100%', maxHeight: 220, objectFit: 'contain' }}
+                    />
+                  )}
+                  <p>{selected.title}</p>
+                  <p>{selected.description}</p>
+                  {selected.destinationUrl && (
+                    <p>{selected.buttonText || 'Visit'}: {selected.destinationUrl}</p>
+                  )}
+                </div>
+              )}
+              {selected
+                ? form(selected)
+                : <p className="empty-admin">Choose an item from the list, or add a new one.</p>}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export default function App({ initialData = {} }) {
